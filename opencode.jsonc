@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // ---------------------------------------------------------------------
+  // AI Workspace — cấu hình project
+  // Chỉ khai báo phần cần thiết. Agent / command / skill được tự động
+  // phát hiện trong .opencode/ (không cần liệt kê ở đây).
+  // ---------------------------------------------------------------------
+
+  // Agent mặc định khi mở session mới trong workspace này.
+  "default_agent": "orchestrator",
+
+  // Thư viện skill dùng chung, nằm ở repo riêng (không copy vào workspace).
+  // Dùng ~/ để đường dẫn đúng dù mở OpenCode ở thư mục nào.
+  "skills": ["~/Documents/skills/skills"],
+
+  // Luật an toàn tối thiểu. Rule sau ghi đè rule trước (last match wins).
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git push", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "ask" },
+    { "action": "edit", "resource": "**/.env", "effect": "deny" },
+    { "action": "edit", "resource": "**/.env.*", "effect": "deny" }
+  ]
+}

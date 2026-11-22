@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets — tuyệt đối không commit
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+service.json
+secrets/
+credentials*
+*.token
+*.secret
+.netrc
+.npmrc
+id_rsa*
+auth.json
+*.session
+
+# Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Temp / log
+*.log
+tmp/
+.cache/
+node_modules/
