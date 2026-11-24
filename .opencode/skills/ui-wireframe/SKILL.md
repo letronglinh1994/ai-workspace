@@ -112,8 +112,11 @@ Xác định và ghi ra giấy trước:
 | IA | Nhóm nội dung theo khu vực, mức ưu tiên |
 | Hành động | 1 primary + các secondary/tertiary cho từng khu vực |
 | Trạng thái | default / rỗng / loading / lỗi / disabled / phân quyền |
+| Mã + tên frame | `<Code> <Tên màn>` lấy từ `ux/sitemap.md` (bắt buộc — xem `ui-naming`) |
 
-Không có đủ 6 mục trên → **hỏi trước khi vẽ**.
+Không có đủ 7 mục trên → **hỏi trước khi vẽ**.
+
+**Naming layer (bắt buộc):** trước khi vẽ, đọc `.opencode/skills/design-system/references/layer-naming.md`. Frame màn phải mang mã khớp sitemap (`B4 Đặt lịch`), khối dùng `Section/Header` · `Section/Body`, text/icon/image dùng `Label` · `Icon/<Name>` · `Img/<Vai trò>`; không để `Frame 123`, `Rectangle 45`, `image 4`. Đo lại bằng `ui-naming/scripts/audit-naming.js`.
 
 ---
 
@@ -255,6 +258,7 @@ Không đọc toàn bộ tài liệu không liên quan; chỉ đọc phần ph�
 
 **Kỹ thuật (đo bằng số, không bằng mắt)**
 
+- [ ] Naming: `defaultNameRate = 0%`, frame màn có mã khớp sitemap, 0 sibling trùng tên khác vai trò (`ui-naming/scripts/audit-naming.js`).
 - [ ] `height` cộng dồn của các con ≤ chiều cao frame (không overflow).
 - [ ] Số frame `layoutMode = 'NONE'` chỉ gồm chart/hàng order book; còn lại phải auto layout.
 - [ ] 100% text có `textStyleId`.

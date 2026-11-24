@@ -1,7 +1,7 @@
 # Figma Comment Workflow — comment → sửa → dấu check
 
 > **Vai trò:** quy trình chuẩn khi làm việc theo comment trên Figma, và quy ước dấu check trên canvas.
-> **Áp dụng cho:** mọi agent sửa Figma (ui-designer, design-system, design-reviewer, figma-comment-orchestrator).
+> **Áp dụng cho:** mọi agent sửa Figma (ui-designer, ui-design-system, qa-ux-ui-audit, pm-figma-comment-orchestrator).
 
 ---
 
@@ -62,12 +62,12 @@ Quy tắc đọc:
 
 | Dấu hiệu trong comment | Owner | Skill bắt buộc |
 |---|---|---|
-| màu, token, variable, bind, mode, contrast, "sai màu brand" | `design-system` | `ds-token-builder` / `ds-dark-mode` / `references/contrast-adaptive-color.md` |
-| component, variant, property, anatomy, instance, spacing trong component | `design-system` | `ds-component-builder` |
+| màu, token, variable, bind, mode, contrast, "sai màu brand" | `ui-design-system` | `ds-token-builder` / `ds-dark-mode` / `references/contrast-adaptive-color.md` |
+| component, variant, property, anatomy, instance, spacing trong component | `ui-design-system` | `ds-component-builder` |
 | layout màn hình, hierarchy, typography trình bày, icon, copy | `ui-designer` | `figma-designer` |
 | bảng dữ liệu, cột, phân trang, filter | `ui-designer` | `ui-data-table` |
-| accessibility, contrast review, QA | `design-reviewer` | — |
-| motion, transition, prototype | `motion-designer` | — |
+| accessibility, contrast review, QA | `qa-ux-ui-audit` | — |
+| motion, transition, prototype | `ui-motion-designer` | — |
 
 Một comment có thể cần 2 owner → tách thành 2 việc, ghi rõ thứ tự (token trước, component sau).
 
@@ -107,7 +107,7 @@ Lưu trạng thái đã xử lý ở `projects/<slug>/review/figma-comments-<fil
   "fileKey": "…",
   "updatedAt": "2026-11-24T10:00:00Z",
   "handled": {
-    "2020491816": { "status": "AI_DONE", "node": "8248:176739", "agent": "design-system", "at": "…" }
+    "2020491816": { "status": "AI_DONE", "node": "8248:176739", "agent": "ui-design-system", "at": "…" }
   }
 }
 ```

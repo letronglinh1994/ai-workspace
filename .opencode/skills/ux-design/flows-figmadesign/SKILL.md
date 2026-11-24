@@ -1,9 +1,24 @@
 ---
 name: flows-figmadesign
-description: "Render Mermaid flowcharts / state diagrams / sequence / ERD as NATIVE Figma Design nodes (frames + text styles + vector arrows) instead of FigJam. Use whenever the user asks to draw, generate, wire up, connect, or update a user flow, screen flow, decision tree, state machine, architecture map, or ERD inside a .figma DESIGN file, or asks to keep a diagram on the design system (same text styles, paint colours, radius). Also use when the user wants arrows between existing screens in a Figma file, or asks to convert a `generate_diagram` / FigJam Mermaid flow into editable design layers. Triggers: 'vẽ flow', 'nối flow', 'flows', 'sơ đồ màn hình', 'luồng từ màn A sang màn B', 'Mermaid to Figma Design'."
+description: "Dựng workflow / user flow trong file Figma Design. Hai chế độ: (A) BOARD BẰNG COMPONENT CÓ SẴN — dùng Task Card, Avatar AI/Human, Role chip, connector master của file, dựng board 5 phase có legend (style đã duyệt); (B) MERMAID AUTO-LAYOUT — sinh frame/text/vector từ Mermaid khi file chưa có kit. Use when the user asks to draw, wire up, connect, or update a user flow, screen flow, decision tree, state machine, architecture map, workflow board, or ERD inside a .figma DESIGN file, or wants arrows between existing screens. Triggers: 'vẽ flow', 'nối flow', 'flows', 'workflow board', 'sơ đồ màn hình', 'luồng từ màn A sang màn B', 'Mermaid to Figma Design'."
 ---
 
 # flows-figmadesign
+
+Dựng flow trong file Figma Design, **không dùng FigJam**.
+
+## Chọn cách dựng (đọc trước)
+
+| Chế độ | Dùng khi | File |
+|---|---|---|
+| **A — Board bằng component** (ưu tiên) | File đã có flow kit: Task Card, Avatar `Role=AI/Human`, Role chip, connector master | [`references/workflow-board-kit.md`](./references/workflow-board-kit.md) |
+| **B — Mermaid auto-layout** | File chưa có kit, cần nhanh, hoặc diagram kỹ thuật (state machine, ERD) | phần dưới của file này |
+
+Quy tắc: **có kit thì luôn dùng A.** Không vẽ lại card bằng rectangle khi file đã có component; không tự tạo connector khi đã có connector mẫu.
+
+Chế độ A tóm tắt: 5 cột `Section/Phase` (584 rộng, cách 310) · header board 256 có legend · Container Task 444×476 / Checkpoint 444×78 / Gate 444×192 · Task Card 7 field · AI task ring **Blue `#4E8CE0`**, Human xám, PASS `#4ECB71`, FAIL `#CB4E4E`, optional `#8C8A88` nét đứt · connector clone từ master, label ngắn (`Gửi Brief`, `APPROVED`, `PASS`, `Fail`). Chi tiết + checklist: reference ở trên.
+
+---
 
 Mermaid in, **native Figma Design layers** out. No FigJam, no third-party renderer:
 the script parses the Mermaid subset, lays the graph out, and executes `use_figma`

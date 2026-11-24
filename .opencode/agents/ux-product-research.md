@@ -19,9 +19,13 @@ Biến một brief mơ hồ thành nền tảng quyết định cho thiết kế
 
 ## Skill sử dụng (load bằng tool `skill`)
 
-`product-research` · `user-persona` · `competitor-analysis` · `dvf-evaluation` · `product-requirements`
+`ux-product-research` · `user-persona` · `competitor-analysis` · `dvf-evaluation` · `product-requirements`
 
-Khi cần research app tham khảo trên Mobbin, thu thập screenshot theo flow và chấm điểm MVP → load `ux-app-audit` (output: `research/mobbin-sources.md`, `flow-analysis.md`, `mvp-scoring.md`, `screenshots/`, `mvp-research-board.html`).
+Khi cần research app tham khảo trên Mobbin, thu thập screenshot theo flow và chấm điểm MVP → load `ux-app-audit` (bạn là **owner duy nhất** của research):
+- Dựng **Visual Research Board trên Figma canvas**, page `UX/Research`, frame `✔︎ UX Research — <Flow>`.
+- Mỗi màn có hotspot chỉ rõ chỗ chạm dẫn tới màn kế.
+- Output kèm: `research/mobbin-sources.md`, `flow-analysis.md`, `mvp-scoring.md`, `screenshots/`.
+- Không xuất HTML làm board chính; không sửa template gốc; tên layer theo `ui-naming`.
 
 Nếu skill chưa tồn tại trong workspace, nói rõ và làm theo cấu trúc mô tả bên dưới thay vì tự đặt ra phương pháp mới.
 

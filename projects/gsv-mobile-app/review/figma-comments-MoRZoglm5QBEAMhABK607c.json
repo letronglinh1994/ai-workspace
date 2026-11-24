@@ -1,0 +1,81 @@
+{
+  "fileKey": "MoRZoglm5QBEAMhABK607c",
+  "updatedAt": "2026-11-24T10:40:00Z",
+  "template": { "node": "8264:17700", "page": "2035:2194", "width": 1950 },
+  "handled": {
+    "2020669333": {
+      "status": "AI_DONE",
+      "node": "2610:17",
+      "page": "2589:45591",
+      "agent": "design-system",
+      "replyId": "2020703094",
+      "summary": "Gán text style cho 49 text master + 6 text instance trong section Timeline; 76/76 text có style; 0 text thiếu style trên page sau khi sửa master Item File / Image Preview Item"
+    },
+    "2020667142": {
+      "status": "AI_DONE",
+      "node": "10058:2",
+      "page": "2035:2193",
+      "agent": "design-system",
+      "replyId": "2020703066",
+      "summary": "Xoá block Badges thừa ở Document · Slider + bản Dark (6623 → 6493); audit mode C: widthMatch ✓, missingStyle 0, placeholder 0, section 5 (giữ Variable Architecture)"
+    },
+    "2020665156": {
+      "status": "AI_DONE",
+      "node": "2081:615",
+      "page": "2035:2193",
+      "agent": "design-system",
+      "replyId": "2020703042",
+      "summary": "12/12 variant thumb nằm trên track; bổ sung thumb-start + value-label-start cho 3 variant Range/Disabled (1/1 → 2/2)"
+    },
+    "2020665655": {
+      "status": "AI_DONE",
+      "parent": "2020665156",
+      "agent": "design-system",
+      "summary": "Đã check lại toàn bộ 12 variant (thuộc xử lý của 2020665156)"
+    },
+    "2020634555": {
+      "status": "AI_DONE",
+      "node": "10069:214",
+      "page": "2589:45591",
+      "agent": "design-system",
+      "replyId": "2020703006",
+      "summary": "Section Variable Architecture: itemSpacing 8 → 16 (bind Scale/md) ở Timeline, Slider, Upload, Stepper, Data Table × Light/Dark = 10 section"
+    },
+    "2020634804": {
+      "status": "AI_DONE",
+      "parent": "2020634555",
+      "agent": "design-system",
+      "summary": "Đã áp dụng ở tất cả page có section Variable Architecture (thuộc 2020634555)"
+    },
+    "2020634109": {
+      "status": "AI_DONE",
+      "node": "10069:214",
+      "page": "2589:45591",
+      "agent": "design-system",
+      "replyId": "2020702977",
+      "summary": "Xoá block Badges thừa ở Document · Timeline + bản Dark (10936 → 10806)"
+    },
+    "2020632696": {
+      "status": "AI_DONE",
+      "node": "10062:12903",
+      "page": "2035:2195",
+      "agent": "design-system",
+      "replyId": "2020702952",
+      "summary": "Rebind nền Upload: Legacy/utility/white → Background/Surface (drop-zone, upload-card, 3 state Upload Item); 0 fill trắng còn lại trong doc Dark"
+    }
+  },
+  "pagesRenamed": [
+    "2035:2193 → (AI)    ↳ ✅ Slider",
+    "2066:11451 → (AI)    ↳ ✅ Stepper",
+    "2035:2196 → (AI)    ↳ ✅ Data Table"
+  ],
+  "openItems": [
+    "Badges vẫn còn ở doc Upload / Stepper / Data Table (template Date Pickers không có) — chờ user quyết xoá đồng loạt",
+    "Border/Default chỉ 1.62:1 (Dark) / 1.20:1 (Light) so với Surface — dưới 3:1 cho ranh giới component",
+    "Text/Tertiary ở Light 3.44:1 dưới AA 4.5",
+    "Upload: còn Legacy/* (text/ink, text/muted, surface/hairline) và raw #E54D2E trên Icon-File/PDF; Background/Disabled Dark #201F1C gần như chìm trên Surface #1A1917",
+    "Components/Button/Ghost/Default/Background = #000000 ở cả 2 mode (đang opacity 0 nên không lộ)",
+    "Page Slider: tên section doc đã đổi thành Section/Intro · Highlights · Library · Body · Rules — không phải thay đổi của phiên này (nghi session khác đang sửa cùng file)",
+    "Page Chart 2135:9611 không đụng (đúng yêu cầu)"
+  ]
+}

@@ -1,6 +1,6 @@
 ---
-description: Gọi agent product-research — research thị trường, người dùng, đối thủ; chạy DVF; viết Product Requirements.
-agent: product-research
+description: Gọi agent ux-product-research — research thị trường, người dùng, đối thủ; chạy DVF; viết Product Requirements.
+agent: ux-product-research
 ---
 
 $ARGUMENTS

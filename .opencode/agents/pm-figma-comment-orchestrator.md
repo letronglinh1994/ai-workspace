@@ -55,7 +55,7 @@ Bạn là **Figma Comment Orchestrator** — người điều phối công việ
 Loại → owner theo §4 của workflow. Comment mơ hồ/thiếu dữ kiện → đánh `✕` + câu hỏi cho user, không tự suy.
 
 ### 4. Giao việc
-- Mỗi nhóm việc → **một** subagent (`design-system` · `ui-designer` · `motion-designer` · `design-reviewer`), tuần tự để tránh ghi đè.
+- Mỗi nhóm việc → **một** subagent (`ui-design-system` · `ui-designer` · `ui-motion-designer` · `qa-ux-ui-audit`), tuần tự để tránh ghi đè.
 - Prompt cho agent con phải có: `fileKey` + sessionId, node id, nguyên văn comment, phạm vi được sửa, skill phải load, yêu cầu **không dùng `✅`**, và yêu cầu trả về: node đã sửa · trước → sau · số liệu kiểm.
 - Thứ tự khi một comment cần nhiều lớp: token/variable → component → màn hình.
 

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-24",
+  "source_of_truth": "workflows/ux-ui/registry.json",
+  "groups": [
+    {
+      "id": "PM",
+      "name": "PM"
+    },
+    {
+      "id": "UX",
+      "name": "UX"
+    },
+    {
+      "id": "UI",
+      "name": "UI"
+    },
+    {
+      "id": "QA",
+      "name": "QA"
+    },
+    {
+      "id": "HUMAN",
+      "name": "Human",
+      "special": true
+    }
+  ],
+  "roles": [
+    {
+      "id": "human",
+      "name": "Human",
+      "group": "HUMAN",
+      "color": "#D4D4D4",
+      "special": true,
+      "agents": [],
+      "purpose": "Phê duyệt, quyết định của người dùng. Không tự động chạy."
+    },
+    {
+      "id": "pm",
+      "name": "PM / Orchestrator",
+      "group": "PM",
+      "color": "#A78BFA",
+      "agents": [
+        "pm-orchestrator"
+      ],
+      "purpose": "Điều phối, chấm gate, báo cáo, giữ phạm vi."
+    },
+    {
+      "id": "research",
+      "name": "UX Product Research",
+      "group": "UX",
+      "color": "#38BDF8",
+      "agents": [
+        "ux-product-research"
+      ],
+      "purpose": "Nghiệp vụ, người dùng, đối thủ, business rules."
+    },
+    {
+      "id": "ux",
+      "name": "UX Architect",
+      "group": "UX",
+      "color": "#2DD4BF",
+      "agents": [
+        "ux-architect"
+      ],
+      "purpose": "Sitemap, user flow, IA, UX spec."
+    },
+    {
+      "id": "ui",
+      "name": "UI Designer",
+      "group": "UI",
+      "color": "#F472B6",
+      "agents": [
+        "ui-designer"
+      ],
+      "purpose": "Wireframe, high-fidelity UI, screen spec."
+    },
+    {
+      "id": "ds",
+      "name": "Design System",
+      "group": "UI",
+      "color": "#F59E0B",
+      "agents": [
+        "ui-design-system"
+      ],
+      "purpose": "Token, component, theme, tài liệu component."
+    },
+    {
+      "id": "motion",
+      "name": "Motion Designer",
+      "group": "UI",
+      "color": "#A3E635",
+      "agents": [
+        "ui-motion-designer"
+      ],
+      "purpose": "Motion, animation, interaction spec."
+    },
+    {
+      "id": "qa",
+      "name": "QA / Reviewer",
+      "group": "QA",
+      "color": "#FB7185",
+      "agents": [
+        "qa-ux-ui-audit"
+      ],
+      "purpose": "Audit, quality gate evidence, regression."
+    },
+    {
+      "id": "comment",
+      "name": "Figma Comment Orchestrator",
+      "group": "PM",
+      "color": "#818CF8",
+      "agents": [
+        "pm-figma-comment-orchestrator"
+      ],
+      "purpose": "Điều phối công việc theo comment Figma."
+    }
+  ],
+  "connections": {
+    "main": {
+      "color": "#8B8B8B",
+      "dash": null,
+      "label": "Main flow"
+    },
+    "pass": {
+      "color": "#4ADE80",
+      "dash": null,
+      "label": "PASS"
+    },
+    "revision": {
+      "color": "#F59E0B",
+      "dash": [
+        6,
+        4
+      ],
+      "label": "Revision / FAIL"
+    },
+    "approval": {
+      "color": "#A78BFA",
+      "dash": null,
+      "label": "Human approval"
+    },
+    "optional": {
+      "color": "#64748B",
+      "dash": [
+        4,
+        4
+      ],
+      "label": "Optional"
+    }
+  },
+  "node_types": {
+    "task": {
+      "shape": "rect",
+      "note": "Task Node — role color chỉ ở accent/badge"
+    },
+    "condition": {
+      "shape": "diamond",
+      "note": "Quality Gate"
+    },
+    "approval": {
+      "shape": "rect",
+      "note": "Có icon Human"
+    },
+    "revision": {
+      "shape": "rect",
+      "note": "Viền đứt, màu revision"
+    },
+    "start": {
+      "shape": "stadium",
+      "note": "Start"
+    },
+    "end": {
+      "shape": "stadium",
+      "note": "End"
+    }
+  },
+  "rules": [
+    "Task không có role hoặc agent không tồn tại → status CONFIGURATION_REQUIRED, không được chạy.",
+    "Màu role chỉ dùng để nhận diện agent, không dùng cho connection.",
+    "Connection mặc định trung tính; PASS/FAIL chỉ ở nhánh tương ứng.",
+    "Revision quay về đúng task gây lỗi, không về đầu workflow."
+  ]
+}

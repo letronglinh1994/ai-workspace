@@ -4,14 +4,14 @@
 
 | Agent | Mode | Việc |
 | --- | --- | --- |
-| `orchestrator` | primary | Phân tích yêu cầu, lập kế hoạch, điều phối. **Không** tự làm việc chuyên môn. |
-| `product-research` | subagent | Research thị trường, người dùng, đối thủ, DVF, product requirements |
+| `pm-orchestrator` | primary | Phân tích yêu cầu, lập kế hoạch, điều phối. **Không** tự làm việc chuyên môn. |
+| `ux-product-research` | subagent | Research thị trường, người dùng, đối thủ, DVF, product requirements |
 | `ux-architect` | subagent | Business logic, user flow, IA, sitemap, wireframe |
 | `ui-designer` | subagent | Visual concept, layout, typography, UI chi tiết |
-| `design-system` | subagent | Foundation, token, variable, component, theme |
-| `motion-designer` | subagent | Motion, animation, micro-interaction, interaction spec |
-| `design-reviewer` | subagent | Review UI/UX, accessibility, QA |
-| `figma-comment-orchestrator` | all | Đọc comment Figma, phân loại, giao agent chuyên môn, kiểm lại, báo cáo |
+| `ui-design-system` | subagent | Foundation, token, variable, component, theme |
+| `ui-motion-designer` | subagent | Motion, animation, micro-interaction, interaction spec |
+| `qa-ux-ui-audit` | subagent | Review UI/UX, accessibility, QA |
+| `pm-figma-comment-orchestrator` | all | Đọc comment Figma, phân loại, giao agent chuyên môn, kiểm lại, báo cáo |
 
 ## Nguyên tắc bắt buộc
 
@@ -51,7 +51,9 @@ projects/<slug>/    — context & kết quả công việc của dự án (khôn
 - AI **không bao giờ** dùng `✅`; không sửa/xoá `✅` của user.
 - Tên page không set được màu → AI dùng `✔︎`, không dùng emoji xanh.
 
-**Làm theo comment:** đọc comment chưa resolve bằng `get_comments` (MCP), phân loại, giao agent chuyên môn, kiểm lại node rồi đánh dấu `✔︎`. Không resolve comment thay user. Quy trình đầy đủ: `.opencode/skills/design-system/references/figma-comment-workflow.md`. Agent điều phối: `figma-comment-orchestrator` (`/agent/figma-comment-orchestrator`).
+**Naming layer:** mọi layer AI tạo/sửa theo `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: skill `ui-naming`). Tên vai trò, tiếng Anh, `/` phân cấp: `Section/Header`, `Header Cell`, `Components/Card`, `Icon/Chevron Down`; trạng thái là variant property, không nằm trong tên. Cấm `Frame 123`, `Group 45`, `Rectangle 12`, `Text 01`, `image 4`. Đo bằng `ui-naming/scripts/audit-naming.js` trước khi báo xong.
+
+**Làm theo comment:** đọc comment chưa resolve bằng `get_comments` (MCP), phân loại, giao agent chuyên môn, kiểm lại node rồi đánh dấu `✔︎`. Không resolve comment thay user. Quy trình đầy đủ: `.opencode/skills/design-system/references/figma-comment-workflow.md`. Agent điều phối: `pm-figma-comment-orchestrator` (`/agent/pm-figma-comment-orchestrator`).
 
 ## Design System
 
@@ -91,7 +93,7 @@ design-systems/
 ## Thứ tự bàn giao mặc định
 
 ```
-product-research → ux-architect → ui-designer → design-system → motion-designer → design-reviewer
+ux-product-research → ux-architect → ui-designer → ui-design-system → ui-motion-designer → qa-ux-ui-audit
 ```
 
 Orchestrator được rút gọn thứ tự nếu dự án không cần (ví dụ: chỉ review một màn hình có sẵn).
@@ -102,9 +104,9 @@ Orchestrator được rút gọn thứ tự nếu dự án không cần (ví d�
 projects/<slug>/
 ├─ AGENTS.md              # context dự án (copy từ projects/_template)
 ├─ brief.md               # yêu cầu gốc
-├─ plan.md                # orchestrator lập
+├─ plan.md                # pm-orchestrator lập
 ├─ decisions.md           # nhật ký quyết định
-├─ research.md            # product-research
+├─ research.md            # ux-product-research
 ├─ ux/                    # flows.md, ia.md, sitemap.md, wireframe.md
 ├─ ui/                    # concept.md, screens/*.md
 ├─ motion/                # spec.md

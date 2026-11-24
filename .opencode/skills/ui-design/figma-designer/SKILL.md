@@ -25,6 +25,7 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 
 - **Load `figma-use` before any `use_figma` call.** It holds the Plugin API rules (color ranges, font loading, layout sizing). This skill only adds design rules.
 - For full screens and pages, also load `figma-generate-design`. For component libraries and tokens, also load `figma-generate-library`.
+- **Load `ui-naming` before you name anything.** Mọi layer tạo/sửa theo chuẩn `.opencode/skills/design-system/references/layer-naming.md`: tiếng Anh, tên theo vai trò, `/` cho phân cấp, trạng thái dùng variant property. Đo lại bằng `ui-naming/scripts/audit-naming.js` trước khi báo xong.
 - Exact token names and values are in [Token reference](#token-reference) at the end of this file. **Chỉ dùng khi file chưa có DS** (xem §Phạm vi). Nếu file đã có DS, đọc token/style từ chính file đó rồi bind theo nó.
 
 ## Workflow
@@ -185,7 +186,7 @@ When the task is a landing page, also follow the user's `landing-page-design` sk
 
 ## File hygiene
 
-- Name every layer meaningfully (`Pricing / Card / Pro`). Never leave `Frame 427`, `Group 3`, `Vector` or `Rectangle 1`.
+- **Name every layer as you create it**, theo `.opencode/skills/design-system/references/layer-naming.md`: `Section/Header`, `Header Cell`, `Components/Card`, `Icon/Chevron Down`. Never leave `Frame 427`, `Group 3`, `Vector`, `Rectangle 1`, `image 4`. Không nhồi trạng thái vào tên component — dùng property `State=`.
 - Variable collections: `spacing`, `radius`, `Core Colors` and `Color System`, with `Light` and `Dark` modes on `Color System`.
 - Text styles use the names above, grouped in folders by type.
 - One page per area: `Foundations`, `Components`, `Screens`.
@@ -203,6 +204,7 @@ When the task is a landing page, also follow the user's `landing-page-design` sk
 - [ ] No background gradients, no single-side borders, no italics
 - [ ] Hero heading and subheading capped at 680, the hero heading has no periods, and there are no eyebrow tags unless asked for or shown in an uploaded inspiration image
 - [ ] Interactive components have all state variants, and buttons have all 5 types × 5 states
+- [ ] Tên layer theo `references/layer-naming.md`: 0 tên mặc định (`Frame 123`, `Rectangle`, `image 4`), component có path `Components/<Group>/<Name>`, trạng thái nằm trong property — đo bằng `ui-naming/scripts/audit-naming.js`
 - [ ] Icons from Phosphor, Solar or Iconamoon at one stroke weight
 - [ ] No placeholder copy, no layer named `Frame` or `Group`
 

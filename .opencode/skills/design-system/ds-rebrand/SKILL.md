@@ -181,7 +181,6 @@ Nếu khách chưa chốt: đề xuất **2–3 hướng**, mỗi hướng 5 dò
 - Đếm: `số semantic đã map / tổng semantic` — **phải = 100%** trước khi sang bước sau.
 
 ### 4.4 Contrast & Adaptive Color — bắt buộc, không chờ được nhắc
-
 Chuẩn đầy đủ: `.opencode/skills/design-system/references/contrast-adaptive-color.md`.
 
 Đổi Primary/Brand ⇒ agent **tự** cập nhật các variable sau, rồi mới verify (không hỏi lại "có cần kiểm contrast không"):
@@ -212,6 +211,26 @@ Bảng báo cáo bắt buộc:
 | | | | | |
 
 ---
+
+### 4.5 Quét màu thương hiệu cũ (bắt buộc)
+
+Sau khi map màu, quét toàn bộ `Themes` tìm giá trị **không thuộc ramp nào trong `Colors`** — đây là dấu vết brand cũ còn sót trong semantic token (đã gặp: Dark của Segment chứa `#FDBD06` của brand vàng cũ, trong khi UI đã chuyển xanh).
+
+```js
+// use_figma — liệt kê semantic token có value không alias primitive
+const cols = await figma.variables.getLocalVariableCollectionsAsync();
+const vars = await figma.variables.getLocalVariablesAsync();
+const themes = cols.find(c => /themes|color system/i.test(c.name));
+const bad = [];
+for (const v of vars.filter(v => v.variableCollectionId === themes.id && v.resolvedType === 'COLOR')) {
+  for (const [modeId, val] of Object.entries(v.valuesByMode)) {
+    if (val && val.type !== 'VARIABLE_ALIAS') bad.push({ name: v.name, modeId, value: val });
+  }
+}
+return bad;
+```
+
+Mọi hit → repoint về primitive đúng, không chỉ ghi chú. Không xoá token đang được dùng; nếu token là bản trùng vai trò thì giữ 1, alias cái còn lại, deprecate cái kia.
 
 ## 5. Mapping Typography
 
@@ -392,6 +411,7 @@ Chưa giải quyết: <danh sách>
 - [ ] `registry.md` có entry DS dự án `status: active`, `derived_from: my-design-system`.
 - [ ] 100% semantic token có value light + dark; 100% text style gốc có style đích.
 - [ ] Đã chạy **Adaptive Color** (§4.4): 8 nhóm variable cập nhật, contrast đo trên 3 nhóm nền × 5 state, có bảng Background/Foreground/Ratio; 0 cặp fail chưa giải thích.
+- [ ] Đã quét màu brand cũ (§4.5): 0 semantic token chứa hex ngoài ramp `Colors`.
 - [ ] Mọi component `Create` có bằng chứng "không có tương đương".
 - [ ] Số liệu QA ở §10 đã đo và ghi, kèm nguyên nhân cho mục chưa đạt.
 - [ ] **Không** file nào trong `design-systems/my-design-system/` bị sửa (đối chiếu git status / hash).
@@ -400,8 +420,8 @@ Chưa giải quyết: <danh sách>
 ### 11.3 Bàn giao
 
 - Cho `ui-designer`: token + component được phép dùng, kèm 1 ví dụ màn hình.
-- Cho `design-reviewer`: bảng QA + ngưỡng để review lại.
-- Cho `design-system` (agent): danh sách delta để bảo trì về sau.
+- Cho `qa-ux-ui-audit`: bảng QA + ngưỡng để review lại.
+- Cho `ui-design-system` (agent): danh sách delta để bảo trì về sau.
 
 ---
 

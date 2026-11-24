@@ -1,6 +1,6 @@
 ---
-description: Gọi agent design-reviewer — review UI/UX, accessibility, QA chất lượng thiết kế.
-agent: design-reviewer
+description: Gọi agent ui-design-system — foundation, design token, biến Figma, component, theme, tài liệu hoá.
+agent: ui-design-system
 ---
 
 $ARGUMENTS

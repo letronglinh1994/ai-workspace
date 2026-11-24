@@ -8,7 +8,7 @@
   // ---------------------------------------------------------------------
 
   // Agent mặc định khi mở session mới trong workspace này.
-  "default_agent": "orchestrator",
+  "default_agent": "pm-orchestrator",
 
   // Thư viện skill dùng chung, nằm ở repo riêng (không copy vào workspace).
   // Dùng ~/ để đường dẫn đúng dù mở OpenCode ở thư mục nào.

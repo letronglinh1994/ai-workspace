@@ -5,7 +5,7 @@ Workspace quản lý **AI Agent** và **AI Skill** cho công việc thiết kế
 ## Bắt đầu
 
 1. Mở OpenCode **tại thư mục này** (hoặc `File → Open Folder` trong VS Code rồi mở OpenCode).
-2. Session mới sẽ tự chọn agent **`orchestrator`**.
+2. Session mới sẽ tự chọn agent **`pm-orchestrator`**.
 3. Giao việc bằng tiếng Việt, ví dụ:
 
 ```
@@ -19,13 +19,13 @@ Tôi cần thiết kế app học tập cho doanh nghiệp.
 AGENTS.md            luật chung (tự nạp)
 opencode.jsonc       cấu hình: default_agent, skills ngoài, permissions
 .opencode/
-  agents/            7 agent (1 primary + 6 subagent)
+  agents/            8 agent (pm-orchestrator · 6 subagent · pm-figma-comment-orchestrator mode all)
   commands/          workflow dạng /command
   skills/            skill riêng, chia nhóm:
     design-router/   định tuyến skill (cấp cao nhất)
     design-system/   ds-* (token, component, theme, typography, doc)
-    ui-design/       figma-designer, ui-data-table
-    ux-design/       flows-figmadesign
+    ui-design/       figma-designer, ui-data-table, ui-audit, ui-naming
+    ux-design/       flows-figmadesign, ux-app-audit
 references/          tiêu chuẩn dùng chung
 design-systems/      nguồn dữ liệu Design System DUY NHẤT
   registry.md        danh sách DS + trạng thái + DS mặc định
@@ -52,13 +52,14 @@ projects/
 
 | Agent | Dùng khi |
 | --- | --- |
-| `orchestrator` | Mọi đầu việc mới — phân tích, lập plan, điều phối |
-| `product-research` | Cần research, persona, đối thủ, DVF, requirements |
+| `pm-orchestrator` | Mọi đầu việc mới — phân tích, lập plan, điều phối |
+| `ux-product-research` | Cần research, persona, đối thủ, DVF, requirements |
 | `ux-architect` | Cần flow, IA, sitemap, wireframe |
 | `ui-designer` | Cần concept thị giác, layout, typography, đặc tả UI |
-| `design-system` | Cần token, variable, component, theme |
-| `motion-designer` | Cần motion, micro-interaction, interaction spec |
-| `design-reviewer` | Cần review UI/UX, accessibility, QA |
+| `ui-design-system` | Cần token, variable, component, theme |
+| `ui-motion-designer` | Cần motion, micro-interaction, interaction spec |
+| `qa-ux-ui-audit` | Cần review UI/UX, accessibility, QA |
+| `pm-figma-comment-orchestrator` | Cần xử lý comment Figma: triage → giao agent → kiểm lại → đánh `✔︎` |
 
 Subagent không tự chạy: orchestrator (hoặc bạn) gọi qua tool `subagent`.
 
@@ -75,11 +76,11 @@ Sau đó mở OpenCode **tại `projects/<slug>`** nếu muốn context chỉ c�
 
 Trong OpenCode:
 
-1. Gõ `/agent` (hoặc mở danh sách agent) → phải thấy `orchestrator` + 6 subagent.
+1. Gõ `/agent` (hoặc mở danh sách agent) → phải thấy `pm-orchestrator` + 6 subagent.
 2. Hoặc hỏi trực tiếp: `Liệt kê các agent bạn thấy và mô tả ngắn từng cái.`
 3. Kiểm tra subagent chạy được:
    ```
-   Dùng subagent design-reviewer để review projects/_template/brief.md
+   Dùng subagent qa-ux-ui-audit để review projects/_template/brief.md
    ```
 4. Xem log nếu agent không xuất hiện: `~/.local/share/opencode/log/opencode.log`.
 
@@ -88,6 +89,15 @@ Trong OpenCode:
 - Skill riêng: `.opencode/skills/<nhóm>/<id>/SKILL.md` — `<nhóm>` = `design-system` · `ui-design` · `ux-design`; `design-router` nằm trực tiếp dưới `.opencode/skills/`. ID skill = tên thư mục cuối, không đổi khi thêm nhóm.
 - Skill dùng chung (repo ngoài): `~/Documents/skills/skills` — khai báo trong `opencode.jsonc` → `skills`
 - Gọi skill trong prompt: `@skill-id` hoặc để agent tự load theo `description`.
+
+## Naming layer
+
+Chuẩn duy nhất: `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: skill `ui-naming`, lệnh `/skills/ui/ui-naming`).
+
+- Áp dụng **bắt buộc** khi dựng UI, wireframe, component, sửa layer, và khi audit.
+- Tên theo vai trò, tiếng Anh, `/` phân cấp: `Section/Header`, `Header Cell`, `Components/Card`, `Icon/Chevron Down`.
+- Trạng thái dùng variant property (`State=`), không nhồi vào tên. Cấm `Frame 123`, `Group 45`, `Rectangle 12`, `image 4`.
+- Đo trước khi báo xong: `ui-naming/scripts/audit-naming.js` (3 số: `defaultNameRate` · `screenCodeCoverage` · `componentPathCoverage`).
 
 ## Quy ước an toàn
 

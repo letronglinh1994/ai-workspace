@@ -1,47 +1,47 @@
-# Report Board — bố cục chuẩn
+# Report Board — cấu trúc trên Figma canvas
 
-Bám template Figma **UX Research** (file `MoRZoglm5QBEAMhABK607c`, node `10052:41077`).
+Board là **frame thật trên page `UX/Research`**, clone từ template `Template UX Research MVP` (file GSV: node `10052:41077`). Không dùng ảnh chụp board, không dùng HTML làm bản chính.
 
-## Khung trang
+## Cấu trúc frame
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│ UX Research              ●(avatar)          Nguồn Mobbin  ▓▓ │  header, viền dưới 1px
-├──────────────────────────────────────────────────────────────┤
-│ Tên flow hoặc module                                         │  H1 ~40px, đậm
-│ Mô tả 1–2 dòng                                               │  14px, xám
-│                                                              │
-│ [ảnh 1] → [ảnh 2] → [ảnh 3] → [ảnh 4]                        │  cao ~500px, bo góc
-│ 1. Tên màn hình      2. ...        3. ...        4. ...      │  caption đậm 14px
-│ Mô tả 1–2 dòng        ...          ...           ...         │  caption 12px xám
-├───────────────────────┬──────────────────────┬───────────────┤
-│ Mong muốn của User    │ Hiệu quả doanh nghiệp│ Đáp ứng kỹ thuật│
-│ 4/5                   │ 5/5                  │ 3/5           │  số 32px đậm
-│ nhận xét 1–2 câu      │ ...                  │ ...           │
-├───────────────────────┴──────────────────────┴───────────────┤
-│ Tổng điểm MVP                                                │
-│ 4.0 — Nên có trong MVP — đặt tại: Lịch hẹn hôm nay            │  28px đậm
-│ Lý do + phạm vi tối thiểu                                    │
-└──────────────────────────────────────────────────────────────┘
+✔︎ UX Research — <Flow>
+├─ Section/Header            UX Research · avatar · Nguồn Mobbin
+├─ Section/Flow Research
+│  ├─ Title                   <flow>
+│  ├─ Description             1–2 dòng + khác biệt bối cảnh
+│  ├─ Legend                  ① = điểm chạm · mũi tên = bước tiếp
+│  └─ Screens Row (auto-layout ngang)
+│     ├─ Screen/01 → Image/01, Caption/01 (tiêu đề + mô tả + "① chạm X → màn 2")
+│     ├─ Arrow/01
+│     ├─ Screen/02 …
+│     └─ Overlay (absolute): Hotspot/NN, Badge/NN, Label/NN
+├─ Section/MVP Evaluation
+│  ├─ Score/User      <điểm>/5 + nhận xét
+│  ├─ Score/Business  <điểm>/5 + nhận xét
+│  └─ Score/Technical <điểm>/5 + nhận xét (+ mức tin cậy)
+└─ Section/Conclusion
+   ├─ Tổng điểm + khuyến nghị + màn hình đặt
+   └─ Lý do + phạm vi tối thiểu
 ```
 
-## Quy tắc trình bày
+## Quy tắc
 
-- Mỗi flow một khối; nhiều flow xếp dọc, mỗi khối có `id` để nhảy neo.
-- 3–5 ảnh/flow, **đúng thứ tự**, mũi tên `→` giữa các ảnh (ẩn trên mobile).
-- Ảnh hiển thị trọn khung, không crop thanh "curated by Mobbin".
-- Điểm luôn kèm `/5`; tổng điểm 1 chữ số thập phân.
-- Câu kết luận phải trả lời đủ 3 ý: **bao nhiêu điểm · có vào MVP không · đặt ở màn nào**.
-- Nền trắng, chữ gần đen `#111`, xám `#6b6b6b`, viền `#ececec`; không dùng màu thương hiệu (board là tài liệu research, không phải UI).
-- In A4/A3: mỗi flow không bị cắt giữa 2 trang (`break-inside: avoid`).
+- Mỗi flow **3–5 màn** (6 nếu flow dài); ảnh đúng thứ tự, không lặp.
+- Mỗi ảnh có **đúng 1 hotspot** khoanh phần tử dẫn tới màn kế; nhãn không che phần tử đó.
+- Caption luôn có dòng hành động: `① chạm "<nút>" → màn N` (màn cuối: `→ hoàn tất`).
+- Điểm luôn ghi `/5`; tổng 1 chữ số thập phân.
+- Câu kết luận trả lời đủ: **bao nhiêu điểm · có vào MVP không · đặt ở màn nào**.
+- Board đặt cạnh template/board cũ, không đè; template gốc không bị sửa.
+- Tên layer theo `ui-naming`; không để `Frame 8`, `image 4`.
 
-## Ánh xạ dữ liệu
+## Ánh xạ nội dung
 
 | Vị trí board | Nguồn |
 | --- | --- |
-| H1 + mô tả | `flow-analysis.md` mục flow tương ứng |
-| Ảnh + caption | `screenshots/` + `screenshots/README.md` |
+| Title + mô tả + legend | `flow-analysis.md` |
+| Ảnh + caption + hotspot | `screenshots/` + `screenshots/README.md` |
 | 3 cột điểm | `mvp-scoring.md` |
-| Tổng điểm + kết luận | `mvp-scoring.md` mục khuyến nghị |
+| Kết luận | `mvp-scoring.md` mục khuyến nghị |
 
-Board **không** chứa dữ liệu không có trong 3 file markdown — nếu lệch, sửa markdown trước.
+Board **không** chứa dữ liệu không có trong 3 file markdown — lệch thì sửa markdown trước rồi dựng lại.

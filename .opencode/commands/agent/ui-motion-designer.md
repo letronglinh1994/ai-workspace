@@ -1,6 +1,6 @@
 ---
-description: Gọi agent motion-designer — motion, animation, micro-interaction, interaction spec.
-agent: motion-designer
+description: Gọi agent ui-motion-designer — motion, animation, micro-interaction, interaction spec.
+agent: ui-motion-designer
 ---
 
 $ARGUMENTS

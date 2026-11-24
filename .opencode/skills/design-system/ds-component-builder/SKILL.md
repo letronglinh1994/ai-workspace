@@ -87,15 +87,17 @@ Before construction, define:
 - Interactive areas.
 - Responsive behavior.
 
-Use semantic layer names that describe each layer's role.
+Use semantic layer names that describe each layer's role — chuẩn đầy đủ ở `.opencode/skills/design-system/references/layer-naming.md` (§3 từ vựng, §4 cú pháp, §7 danh sách cấm). Đặt tên **ngay khi tạo** layer, không để `Frame 123` rồi dọn sau.
 
-Example — Button:
+Example — Button (`Components/Button`):
 
 - Container
 - Leading Icon
 - Label
 - Trailing Icon
 - Loading Indicator
+
+Component/Set name: `Components/<Group>/<Name>` (`Components/Button`, `Components/Table/Cell`). Trạng thái là property `State=`, không nằm trong tên layer/component.
 
 ### Copied assets are read-only — never repaint them
 
@@ -261,6 +263,18 @@ Rules:
 - Avoid redundant variants.
 - Do not create variants for text-only differences.
 - Ensure naming is consistent across the library.
+
+### Variant axes come from design intent, not from the current set
+
+Before building, list the axes the design needs (role/type/style/size/state), then compare with what the set already has. A missing axis is the most expensive defect: it forces a rebuild of every instance.
+
+Real case: `Tab` had **one** Active colour (brand) for every tab. The design needs `Active × {Primary, Secondary}`, with Secondary active = neutral, not brand. Adding `Type=Primary|Secondary` after ship meant 18 new variants and remapping every active instance.
+
+Rules:
+
+- If the design differentiates a state **by role** (primary / secondary / neutral / danger), the role must be an **axis**, not a colour baked into the state.
+- Never encode a second meaning by overriding an instance fill — the override is lost on theme switch, instance swap and library update.
+- Each `(Type, State)` pair must resolve its **own** token pair. Sharing one state token across types is valid only when the design truly looks identical.
 
 ### One component per concept, `Type` as a variant
 
@@ -435,6 +449,8 @@ Rules:
 - A `Disabled` state is exempt from text ratios but must stay visible and be distinguishable from the enabled state.
 - If a pair fails: fix the **variable or its semantic mapping** first (see `ds-token-builder` §variable-first) — never patch the component with a hex override.
 - Never assume `#FFFFFF` is the correct foreground on a brand fill; compute it.
+- On a solid brand/semantic fill, the foreground must come from an **on-solid token** (`Brand/On Brand` or `Text/On …`), not from a neutral text token and never a raw `#FFFFFF` typed into the layer.
+- Verify the pair on **every** state (Default / Hover / Active / Focus / Disabled) and **both** modes. A fill that aliases a primitive instead of a semantic token will not change step in Dark — check resolved values, not token names.
 - If the component paints a pair that fails because the *design system itself* is wrong, report it as a DS defect — do not repaint the component to hide it.
 
 ## 10. FIGMA CONSTRUCTION
@@ -564,6 +580,7 @@ Order of operations when all four are involved: tokens first (`ds-token-builder`
 - [ ] No copied asset (`Component N`, detached frame, imported SVG/icon, foreign palette) was repainted — each one listed in the report as untouched
 - [ ] Related sets sharing anatomy consolidated into one component with a `Type` variant — not shipped as N separate assets
 - [ ] Semantic layer names; no unnecessary nested frames; no duplicated components
+- [ ] Naming đúng `.opencode/skills/design-system/references/layer-naming.md`: `Components/<Group>/<Name>`, layer con theo vai trò, 0 tên mặc định — đo bằng `ui-naming/scripts/audit-naming.js`
 - [ ] Nested components stay editable; instances remain easy to customize
 - [ ] Long text, icon toggles and content variation tested — no clipping, no overflow
 - [ ] Variants switch correctly and properties work, verified in the file (not assumed)

@@ -63,15 +63,28 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 │   ├── ds-token-builder/SKILL.md
 │   ├── ds-typography/SKILL.md
 │   └── references/                    ← chuẩn dùng chung, KHÔNG phải skill (không có SKILL.md)
-│       └── contrast-adaptive-color.md (3 nhóm nền · adaptive color · variable-first)
+│       ├── contrast-adaptive-color.md (3 nhóm nền · adaptive color · variable-first)
+│       ├── figma-comment-workflow.md  (comment → triage → sửa → dấu ✔︎)
+│       └── layer-naming.md            (chuẩn đặt tên layer: page → section → frame → component)
 ├── ui-design/                         ← nhóm UI Design (dựng màn, dựng thành phần giao diện)
 │   ├── figma-designer/SKILL.md        ← skill bổ trợ, cài ngoài
+│   ├── ui-audit/                      ← audit màn hình + DS health (rubric, 2 script đo)
+│   │   ├── SKILL.md
+│   │   ├── references/audit-rubric.md
+│   │   └── scripts/audit-screen.js · audit-ds.js
+│   ├── ui-naming/                     ← chuẩn đặt tên layer (trỏ references/layer-naming.md)
+│   │   ├── SKILL.md
+│   │   └── scripts/audit-naming.js · rename-apply.js
 │   └── ui-data-table/SKILL.md
 └── ux-design/                         ← nhóm UX Design (luồng, sơ đồ quyết định)
-    └── flows-figmadesign/
+    ├── flows-figmadesign/
+    │   ├── SKILL.md
+    │   ├── scripts/                   (mermaid2figma.py, render.py, …)
+    │   └── references/                (flowchart.md, troubleshooting.md)
+    └── ux-app-audit/                  ← research Mobbin + MVP scoring + board Figma
         ├── SKILL.md
-        ├── scripts/                   (mermaid2figma.py, render.py, …)
-        └── references/                (flowchart.md, troubleshooting.md)
+        ├── references/                (mobbin-playbook.md, scoring-rubric.md, report-board.md)
+        └── assets/board-sample.json
 ```
 
 **Quy ước**
@@ -97,7 +110,9 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 | `.opencode/skills/design-system/ds-typography/SKILL.md` | Design System | **Con số typography**: bậc size, công thức line-height, tracking, gap title↔body. Khi size lẻ, line-height tự chọn, title sát body. |
 | `.opencode/skills/design-system/ds-component-documentation/SKILL.md` | Design System | **Trang tài liệu cho 1 component**: điền template doc (Description · thư viện variant thật · kích thước · luật cho AI), sửa block ↔ Type, matrix State sai, thêm section size, viết Usage Guidelines for AI. Kèm `doc_tool.py` (audit · plan · fill). |
 | `.opencode/skills/ui-design/ui-data-table/SKILL.md` | UI Design | Dựng/sửa **bảng dữ liệu**: kiến trúc `Table/Cell` · `Header Cell` · `Pagination`, khung FILL, nền theo row, căn chỉnh text/số/action, 4 kiểu lọc, chip `Tag`, phân trang, chi tiết bằng drawer, checklist kiểm tra. |
-| `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` | UX Design | **Nối luồng màn hình trong file Figma Design**: Mermaid → frame/text style/vector arrow thật (không FigJam). Dùng khi cần trả lời "màn A action gì thì sang màn B", có nhánh `<Điều kiện>` Yes/No, back-edge, subgraph. Script: `.opencode/skills/ux-design/flows-figmadesign/scripts/mermaid2figma.py`. |
+| `.opencode/skills/ui-design/ui-audit/SKILL.md` | UI Design | **Audit UI trong Figma**: 2 chế độ — màn hình/page (structure, layout, typography, instance ratio, states, contrast 3 nền, light/dark) và DS health (token, alias, mode, legacy, variant thừa, doc lệch). Đo bằng `use_figma`, thang 25 điểm + severity, ghi `projects/<slug>/review/`. |
+| `.opencode/skills/ui-design/ui-naming/SKILL.md` | UI Design | **Đặt tên layer trong Figma**: page · section · layout · frame màn · container · component/set/instance · auto layout · text · icon · image · input · button · navigation · table · card · form · chart · overlay · modal · sidebar · header · footer. Bắt buộc khi dựng/sửa màn, component, wireframe và khi audit; kèm script đo tỉ lệ tên đạt chuẩn + rename an toàn. Chuẩn nội dung: `design-system/references/layer-naming.md`. |
+| `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` | UX Design | **Nối luồng trong file Figma Design**: (A) board workflow bằng **component có sẵn** (Task Card, Avatar AI/Human, Role chip, connector master; 5 phase + legend; style đã duyệt) — dùng khi file có kit; (B) Mermaid → frame/text/vector khi chưa có kit. Dùng khi cần trả lời "màn A action gì thì sang màn B", hoặc dựng lại board workflow. Script: `scripts/mermaid2figma.py`. |
 | `.opencode/skills/ui-design/figma-designer/SKILL.md` | Figma (bổ trợ) | **Dựng UI trong Figma**: màn hình, landing, mockup, dashboard. Đọc **trước mọi lần gọi `use_figma`**. Có 2 vai trò: (a) **khởi tạo** foundations khi file **chưa có DS**; (b) **trình bày** (Layout, Copy, Icons, Contrast, Motion) cho mọi file. Token/thang chữ của nó **không** thay DS đã có — xem §Luật phạm vi. |
 
 ### Từ khoá nhận diện nhanh
@@ -114,7 +129,9 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 | "tài liệu component", "doc template", "thư viện variant", "Usage Guidelines for AI", "điền content cho template", "luật cho AI" | `.opencode/skills/design-system/ds-component-documentation/SKILL.md` |
 | "dựng màn", "thiết kế page", "mockup", "redesign", link `figma.com/file/…` | `.opencode/skills/ui-design/figma-designer/SKILL.md` |
 | "bảng", "table", "danh sách bản ghi", "lọc", "phân trang", "dòng tổng", "cột số" | `.opencode/skills/ui-design/ui-data-table/SKILL.md` |
-| "flow", "nối flow", "luồng", "sơ đồ màn hình", "màn A sang màn B", "điều kiện Yes/No", "mermaid", "state machine" | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
+| "audit UI", "review màn hình", "kiểm tra chất lượng thiết kế", "DS health", "chấm điểm UI", "soi lỗi màn" | `.opencode/skills/ui-design/ui-audit/SKILL.md` |
+| "đặt tên layer", "naming", "rename layer", "Frame 123", "tên layer", "cấu trúc layer", "section/container/header đặt tên sao", "dọn tên frame" | `.opencode/skills/ui-design/ui-naming/SKILL.md` |
+| "flow", "nối flow", "luồng", "sơ đồ màn hình", "màn A sang màn B", "điều kiện Yes/No", "mermaid", "state machine", "workflow board", "board 5 phase" | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
 
 ## Ranh giới sở hữu (tránh làm sai thẩm quyền)
 
@@ -128,6 +145,8 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 | Component gồm lớp nào, variant/property nào, có nên tách? | `.opencode/skills/design-system/ds-component-builder/SKILL.md` |
 | Trang tài liệu của component viết gì, thư viện variant lắp ra sao, AI bị cấm làm gì? | `.opencode/skills/design-system/ds-component-documentation/SKILL.md` |
 | Bảng dữ liệu lắp thế nào cho đúng: khung, cột FILL, căn chỉnh, action, lọc, phân trang? | `.opencode/skills/ui-design/ui-data-table/SKILL.md` |
+| Màn hình này có ship được không, sai chỗ nào, nặng bao nhiêu? DS còn sạch không? | `.opencode/skills/ui-design/ui-audit/SKILL.md` |
+| Layer/page/section/frame/component đặt tên thế nào, tên nào bị cấm, rename có an toàn không? | `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: `ui-design/ui-naming`) |
 | Luồng đi từ màn nào sang màn nào, action nào, điều kiện rẽ nhánh ra sao? | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
 | Trong file cụ thể này dùng token/value nào, thứ tự dựng màn, luật trình bày? | **File đó** (Design System của file). Nếu file chưa có DS → `.opencode/skills/ui-design/figma-designer/SKILL.md` |
 
@@ -138,6 +157,7 @@ Ví dụ: `ds-typography.md` cho công thức line-height; `figma-designer.md` c
 
 1. Đọc `Design.md` (file này) → xác định **file đã có DS chưa** (§Luật phạm vi), rồi chọn skill.
 2. Đụng tới Figma → `.opencode/skills/ui-design/figma-designer/SKILL.md` trước (luật thi công; token reference chỉ dùng khi file trắng).
+2a. Trước khi tạo/sửa **layer, frame màn, section, component** → `.opencode/skills/ui-design/ui-naming/SKILL.md` (đặt tên ngay khi tạo, không dọn sau).
 2b. Dự án cần **DS mang thương hiệu riêng** → `.opencode/skills/design-system/ds-rebrand/SKILL.md` trước khi dựng UI (làm xong token/component mới sang bước 3).
 3. Tạo/sửa component → `.opencode/skills/design-system/ds-component-builder/SKILL.md`.
 3b. Trang tài liệu của component (template doc, luật cho AI) → `.opencode/skills/design-system/ds-component-documentation/SKILL.md`.
@@ -154,7 +174,7 @@ Ví dụ: `ds-typography.md` cho công thức line-height; `figma-designer.md` c
 - **Contrast trước, màu sau.** Mọi cặp màu tạo/sửa phải qua `.opencode/skills/design-system/references/contrast-adaptive-color.md` (3 nhóm nền · 5 state). Đổi Primary/Brand → tự chạy mục **Adaptive Color**, không chờ người dùng nhắc kiểm contrast.
 - **Variant thay cho overlay.** Muốn trạng thái khác thì đổi variant/property của component, không chồng layer tuyệt đối lên instance.
 - **Auto layout thay cho toạ độ tay.** Cha quyết định, con `FILL`/`HUG`; đúng **một** lớp co giãn mỗi trục.
-- **Đặt tên theo nghĩa.** `Header Cell`, `RowsInfo`, `grid-border` — không `Frame 123`, `Rectangle 45`.
+- **Đặt tên theo chuẩn chung.** Mọi layer AI tạo/sửa theo `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: `ui-design/ui-naming`): `Header Cell`, `Section/Body`, `Components/Table/Cell` — không `Frame 123`, `Rectangle 45`, `image 4`; trạng thái dùng variant property, không nhồi vào tên.
 - **Không báo "xong" khi chưa verify.** Verify = script đếm được + ảnh chụp/giá trị đo được.
 
 ## Khi nào KHÔNG dùng thư mục này

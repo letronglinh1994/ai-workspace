@@ -22,17 +22,17 @@ Bỏ trống tham số với lệnh `/agent/*` → agent hỏi lại trước kh
 
 | Lệnh | Agent | Mode | Việc |
 | --- | --- | --- | --- |
-| `/agent/orchestrator` | orchestrator | primary | Phân tích, lập kế hoạch, điều phối |
-| `/agent/product-research` | product-research | subagent | Research, DVF, Product Requirements |
+| `/agent/pm-orchestrator` | pm-orchestrator | primary | Phân tích, lập kế hoạch, điều phối |
+| `/agent/ux-product-research` | ux-product-research | subagent | Research, DVF, Product Requirements |
 | `/agent/ux-architect` | ux-architect | subagent | Business logic, flow, IA, sitemap, wireframe |
 | `/agent/ui-designer` | ui-designer | subagent | Visual concept, layout, đặc tả UI |
-| `/agent/design-system` | design-system | subagent | Foundation, token, component, theme |
-| `/agent/motion-designer` | motion-designer | subagent | Motion, animation, interaction spec |
-| `/agent/design-reviewer` | design-reviewer | subagent | Review UI/UX, accessibility, QA |
-| `/agent/figma-comment-orchestrator` | figma-comment-orchestrator | all | Điều phối công việc theo comment Figma |
+| `/agent/ui-design-system` | ui-design-system | subagent | Foundation, token, component, theme |
+| `/agent/ui-motion-designer` | ui-motion-designer | subagent | Motion, animation, interaction spec |
+| `/agent/qa-ux-ui-audit` | qa-ux-ui-audit | subagent | Review UI/UX, accessibility, QA |
+| `/agent/pm-figma-comment-orchestrator` | pm-figma-comment-orchestrator | all | Điều phối công việc theo comment Figma |
 
 Agent `mode: subagent` chạy trong session con (background), kết quả trả về session hiện tại.
-`/agent/orchestrator` chạy ngay trong session hiện tại. `figma-comment-orchestrator` dùng được cả hai cách.
+`/agent/pm-orchestrator` chạy ngay trong session hiện tại. `pm-figma-comment-orchestrator` dùng được cả hai cách.
 
 ## Skill
 
@@ -48,8 +48,9 @@ Agent `mode: subagent` chạy trong session con (background), kết quả trả 
 | ui | `/skills/ui/figma-designer` | `figma-designer` |
 | ui | `/skills/ui/ui-data-table` | `ui-data-table` |
 | ui | `/skills/ui/ui-wireframe` | `ui-wireframe` |
-| ux | `/skills/ux/flows-figmadesign` | `flows-figmadesign` |
-| ux | `/skills/ux/ux-app-audit` | `ux-app-audit` |
+| ui | `/skills/ui/ui-audit` | `ui-audit` |
+| ui | `/skills/ui/ui-naming` | `ui-naming` |
+| ux | `/skills/ux/flows-figmadesign` | `flows-figmadesign` || ux | `/skills/ux/ux-app-audit` | `ux-app-audit` |
 | figma | `/skills/figma/figma-asset-export` | `figma-asset-export` |
 | figma | `/skills/figma/figma-detail-page` | `figma-detail-page` |
 
@@ -58,7 +59,7 @@ Lệnh skill **không** đổi agent: skill được load bằng tool `skill` ng
 ## Làm theo comment Figma
 
 ```text
-/agent/figma-comment-orchestrator file MoRZoglm5QBEAMhABK607c — xử lý comment chưa resolve
+/agent/pm-figma-comment-orchestrator file MoRZoglm5QBEAMhABK607c — xử lý comment chưa resolve
 ```
 
 Quy trình + quy ước dấu check: `.opencode/skills/design-system/references/figma-comment-workflow.md`.

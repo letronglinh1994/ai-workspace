@@ -4,7 +4,7 @@
 > **Áp dụng cho:** mọi Design System trong workspace, cả Light và Dark mode.
 > **Không thay thế:** DS của file. Nếu DS đã có ngưỡng/bảng riêng thì DS thắng; file này dùng khi DS thiếu hoặc khi cần quy trình.
 
-**Được gọi từ:** `design-router` (§Ranh giới sở hữu) · `ds-token-builder` (§Variable-first) · `ds-component-builder` (§Token integration) · `ds-rebrand` (§Mapping màu) · `ds-dark-mode` (§Contrast targets) · agent `design-system`.
+**Được gọi từ:** `design-router` (§Ranh giới sở hữu) · `ds-token-builder` (§Variable-first) · `ds-component-builder` (§Token integration) · `ds-rebrand` (§Mapping màu) · `ds-dark-mode` (§Contrast targets) · agent `ui-design-system`.
 
 ---
 
@@ -151,6 +151,7 @@ Kèm: danh sách token đã đổi (tên · mode · trước → sau · lý do) 
 | Tên/biến/alias/mode, rebind | `ds-token-builder` |
 | Value dark của từng token, cách suy | `ds-dark-mode` |
 | Chọn màu cho 1 component, state màu semantic | `ds-component-builder` |
+| Cách audit màn hình + DS, thang điểm, severity | `ui-audit` |
 | Mapping brand → semantic khi rebrand | `ds-rebrand` |
 | **Ma trận 3 nền + adaptive color + variable-first** | **file này** |
 

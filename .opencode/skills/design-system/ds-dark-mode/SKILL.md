@@ -237,6 +237,7 @@ What to look for in the screenshot: any chip that is brighter than the page (a c
 
 - [ ] 0 unbound SOLID paints in the component under review (or a documented reason).
 - [ ] 0 missing dark values in `Themes`.
+- [ ] 0 semantic value is a raw hex (all aliases) — a raw hex, especially from the previous brand ramp, silently ignores the mode switch.
 - [ ] Every copied dark value triaged: legit (on-solid / overlay / transparent) or fixed.
 - [ ] Text-on-background ≥ 4.5, on-solid ≥ 4.5, border-on-background 1.8–2.8, interactive boundary ≥ 3.0.
 - [ ] Full 3-background × 5-state check run per `.opencode/skills/design-system/references/contrast-adaptive-color.md` when the change touches brand or shared semantic colours.

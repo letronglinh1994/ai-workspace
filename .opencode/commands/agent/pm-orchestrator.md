@@ -1,6 +1,6 @@
 ---
-description: Gọi agent design-system — foundation, design token, biến Figma, component, theme, tài liệu hoá.
-agent: design-system
+description: Gọi agent pm-orchestrator — phân tích yêu cầu, lập kế hoạch, điều phối agent chuyên môn.
+agent: pm-orchestrator
 ---
 
 $ARGUMENTS

@@ -96,6 +96,25 @@ python3 doc_tool.py fill   --file-key <KEY> --session <SID> --template <FRAME_ID
 
 Record the audit result in your output. Do not start writing until the matrix dump is understood — a wrong block↔type mapping silently duplicates a style across two blocks.
 
+### 3b. Template provenance gate (blocking)
+
+Trước khi ghi bất cứ thứ gì, điền đủ bảng này. Thiếu 1 dòng → **dừng và báo thiếu**, không tự dựng layout tài liệu mới.
+
+| Trường | Giá trị |
+|---|---|
+| Doc node cần dựng/sửa | `<node id>` |
+| Template node id (trang mẫu đã được user duyệt) | `<node id>` |
+| Template width | `<px>` (mẫu Hải Vân = 1950) |
+| Danh sách section theo đúng thứ tự | `header · badges · structure · variants · variable architecture · AI rules` |
+| Nguồn chốt template | comment của user ("đây mới là kiểu tài liệu đúng quy chuẩn") hoặc user chỉ định |
+
+Quy tắc:
+
+- **Không có template → không có doc.** Trang tài liệu dựng không theo mẫu là đúng loại lỗi user đã comment "tài liệu không đúng quy chuẩn" và phải dựng lại.
+- **Không trộn 2 template trong 1 file.** Nếu file có cả bản 1950 và bản 1100 cũ → hỏi user chọn, không tự chọn.
+- Ghi template id + width vào báo cáo cuối. Doc không nêu template = chưa nghiệm thu.
+- Sau khi dựng: chạy `ui-audit` mode C (`scripts/audit-doc.js`) so doc với template; lệch khổ/section/block phải sửa trước khi báo xong.
+
 ## 4. CONTENT WRITING RULES
 
 Hard line budgets, derived from the slot widths. Vietnamese copy, sentence case, no marketing adjectives.
@@ -533,6 +552,9 @@ The doc page never defines values — it **quotes** them. If a quoted value is w
 
 ## Checklist
 
+- [ ] Template provenance recorded: template node id + width + section order (§3b) — no doc without a template
+- [ ] Doc conformance checked with `ui-audit` mode C (`audit-doc.js`): width/section/block counts match the template
+- [ ] Page marker `(AI) …` after an AI pass; `✅` never used by AI
 - [ ] Audit run, matrix dumped, block↔Type mapping decided
 - [ ] Placeholders = 0 (including `Dissable` → `Disabled`)
 - [ ] One block per `Type`; 2 rows × every `State`; `Button Size` set on every cell

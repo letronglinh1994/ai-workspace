@@ -1,6 +1,6 @@
 ---
-description: Gọi agent orchestrator — phân tích yêu cầu, lập kế hoạch, điều phối agent chuyên môn.
-agent: orchestrator
+description: Gọi agent qa-ux-ui-audit — review UI/UX, accessibility, QA chất lượng thiết kế.
+agent: qa-ux-ui-audit
 ---
 
 $ARGUMENTS

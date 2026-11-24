@@ -120,6 +120,9 @@ Traps that bite here:
 - Filter by `resolvedType === 'COLOR'` so stray BOOLEAN/STRING/FLOAT variables in the same collection don't get created as colors.
 - Values can be paint-shaped (`{ color: {r,g,b}, opacity }`) — drop `opacity`, keep `r,g,b`.
 - Same-name variables across collections must be matched by name **and** expected collection; otherwise a primitive silently aliases a semantic token.
+- **Raw hex inside a semantic token** survives silently and breaks the mode switch: a Dark value of `#FDBD06` (previous brand) looks like a theme token but ignores Light/Dark and ships the old brand. Assert every value in `Themes` is a `VARIABLE_ALIAS`.
+- **Old-brand residue:** scan the whole `Themes` collection for colours that belong to no ramp in `Colors`. Every hit is a defect — repoint it, do not just note it.
+- **Role duplication:** two semantic tokens resolving to the same colour in both modes (e.g. `Brand/Primary` vs `Brand/Default`) will drift on the next edit. Keep one, alias the other, deprecate the loser.
 
 ### 3. Build `Typo` and `Spacing`
 
@@ -602,4 +605,7 @@ Báo cáo phải có bảng `Background | Foreground | Contrast Ratio | Expected
 - [ ] Every colour pair checked on light / dark / brand background with a measured ratio; 0 failing pairs, or each exception documented with reason
 - [ ] Foreground on brand was computed from the real background (not hardcoded `#FFFFFF`); chosen shade recorded
 - [ ] Any Primary/Brand change ran the Adaptive Color list (scale → on-primary → text/icon/border → button states → related semantic) and was re-checked in both modes
+- [ ] 0 raw hex inside `Themes` — every semantic value is a `VARIABLE_ALIAS`
+- [ ] 0 colour from a previous brand ramp left in `Themes` (residue sweep run)
+- [ ] 0 duplicate-role tokens resolving to the same value in both modes (kept / aliased / deprecated explicitly)
 - [ ] Report written: structure table, mapping summary, frozen spots with node ids

@@ -1,6 +1,6 @@
 ---
-description: Gọi agent figma-comment-orchestrator — điều phối công việc theo comment Figma (đọc, phân loại, giao agent, kiểm, báo cáo).
-agent: figma-comment-orchestrator
+description: Gọi agent pm-figma-comment-orchestrator — điều phối công việc theo comment Figma (đọc, phân loại, giao agent, kiểm, báo cáo).
+agent: pm-figma-comment-orchestrator
 ---
 
 $ARGUMENTS
