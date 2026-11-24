@@ -11,3 +11,4 @@ Mỗi quyết định quan trọng một dòng. Không xoá dòng cũ — nếu 
 | 2026-11-24 | Chia 3 lô, duyệt từng lô trước khi sang lô tiếp | ~28 màn hình, giảm rủi ro sửa lan | Orchestrator |
 | 2026-11-24 | Dùng Mobbin làm nguồn reference pattern; Shopify admin là proxy cho app staff-facing | Tài khoản Mobbin user cấp; Mobbin không có app quản lý phòng khám | User + Orchestrator |
 | 2026-11-24 | Không lưu ảnh Mobbin vào repo, chỉ lưu link + ghi chú pattern | Tránh commit nội dung có bản quyền | Orchestrator |
+| 2026-11-24 | Ảnh Mobbin **không commit** (thêm vào `.gitignore`); bản research chính thức là board trên Figma — file `MoRZoglm5QBEAMhABK607c`, node `10052:43878` | Đã có nguồn trên Figma, repo chỉ cần link | User |

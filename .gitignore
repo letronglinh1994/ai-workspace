@@ -27,6 +27,12 @@ auth.json
 !.vscode/settings.json
 !.vscode/extensions.json
 
+# Research assets — không commit ảnh chụp từ Mobbin (bản quyền); giữ link nguồn + board Figma
+projects/*/research/screenshots/*.webp
+projects/*/research/screenshots/*.png
+projects/*/research/screenshots/*.jpg
+projects/*/research/screenshots/*.jpeg
+
 # Temp / log
 *.log
 tmp/

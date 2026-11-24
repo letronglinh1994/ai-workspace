@@ -2,6 +2,11 @@
 
 Ảnh chụp từ **Mobbin**, tài khoản do user cấp, ngày 2026-11-24. Chỉ dùng nội bộ để research; không xuất bản lại. Giữ nguyên thanh "curated by Mobbin" trong ảnh.
 
+> **Không commit ảnh vào repo** (`.gitignore`: `projects/*/research/screenshots/*.webp`).
+> Bản chính thức của research nằm trên Figma: file `MoRZoglm5QBEAMhABK607c`, page **UX/Research**,
+> frame `✔︎ UX Research — Đặt lịch hẹn` (node `10052:43878`) — ảnh đã được nhúng trong frame.
+> File trong thư mục này chỉ là bản tạm trên máy để render `mvp-research-board.html`.
+
 | File | App | Flow | Vị trí trong gallery |
 | --- | --- | --- | --- |
 | `01-zocdoc-appointment-select-slot.webp` | Zocdoc (iOS) | Making a doctor appointment | ảnh 1 |
