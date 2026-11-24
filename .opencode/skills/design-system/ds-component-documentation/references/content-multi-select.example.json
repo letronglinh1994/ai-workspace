@@ -1,0 +1,208 @@
+{
+  "_comment": "Multi Select doc — set Mutil Select 3644:12493 (18 variant = 6 State × 3 Size + props Label/Required/Icon). Template frame 8253:597 on page 3644:12492. Blocks = size, 4 rows × 3 states per block.",
+  "description": "Multi Select là control chọn nhiều giá trị: field chứa các tag đã chọn + chip +N, caret mở dropdown.\n\nCấu trúc 3 lớp: label-row (nhãn + dấu * bắt buộc) · field (tag list + caret, nền/viền/bo 8) · notice (chỉ Error/Success).\n\nGiới hạn hiển thị: field chỉ hiện 2 tag + chip +N; phần còn lại nằm trong dropdown. Dropdown > 7 mục bắt buộc có ô Search.\n\nMa trận: 18 variant (6 State × 3 Size) + 3 thuộc tính Label, Required, Icon. Tài liệu này dựng 3 block theo size × 4 hàng (Label true/false × 2 nhóm trạng thái) × 3 trạng thái = 36 ô.\n\nTag bên trong là instance của component Tag (Soft · Default · Square · Medium) — không tự vẽ chip.\n\nMàu đã bind token Components/Form/* (dùng chung với Form Field), dấu * dùng Components/Form/Required.",
+  "library": {
+    "titles": [
+      "6 trạng thái",
+      "3 kích thước",
+      "2 dạng nhãn"
+    ],
+    "intro": "18 variant: 6 trạng thái × 3 kích thước, cộng 3 thuộc tính Label, Required và Icon.",
+    "style": "6 trạng thái: Default · Focused · Filled · Error · Success · Disabled.",
+    "state": "3 kích thước: 40px form chính · 32px form phụ, filter · 28px inline trong bảng.",
+    "size": "2 dạng nhãn: có nhãn (Label = true) và không nhãn (Label = false) cho filter bar, ô trong bảng."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Multi Select",
+    "sub": "Multi Select dễ vỡ nhất ở hai chỗ: nhồi quá nhiều tag và danh sách dài không có tìm kiếm.",
+    "items": [
+      {
+        "title": "Tối đa 2 tag + chip +N",
+        "body": "Field chỉ hiển thị 2 tag đầu và chip +N cho phần còn lại; danh sách đầy đủ nằm trong dropdown. Không tăng chiều cao field để nhồi thêm tag — chiều cao đã khoá theo Size."
+      },
+      {
+        "title": "Quá 7 lựa chọn phải có Search",
+        "body": "Dropdown ≤ 7 mục thì danh sách phẳng là đủ. Trên 7 mục bắt buộc có ô Search ở đầu danh sách, item cao bằng nhau và không cắt chữ."
+      },
+      {
+        "title": "Lỗi chỉ đổi viền và notice",
+        "body": "Error/Success chỉ đổi màu viền 1px và thêm dòng notice bên dưới. Nền, nhãn và tag giữ token chuẩn — không tô nền đỏ, không đổi màu tag."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Multi Select · 6 trạng thái · 3 kích thước",
+    "sub": "Mỗi khối là một kích thước. Hai hàng đầu có nhãn (Label = true), hai hàng sau ẩn nhãn. Cột chia 2 nhóm: 3 trạng thái nền tảng và 3 trạng thái phản hồi."
+  },
+  "typeKey": false,
+  "rowProps": [
+    {
+      "Label": "true"
+    },
+    {
+      "Label": "true"
+    },
+    {
+      "Label": "false"
+    },
+    {
+      "Label": "false"
+    }
+  ],
+  "gridStates": [
+    [
+      "Default",
+      "Focused",
+      "Filled"
+    ],
+    [
+      "Error",
+      "Success",
+      "Disabled"
+    ],
+    [
+      "Default",
+      "Focused",
+      "Filled"
+    ],
+    [
+      "Error",
+      "Success",
+      "Disabled"
+    ]
+  ],
+  "stateLabels": {
+    "Default": "Default",
+    "Focused": "Focused",
+    "Filled": "Filled",
+    "Error": "Error",
+    "Success": "Success",
+    "Disabled": "Disabled"
+  },
+  "stateDesc": {
+    "Default": "Viền #BFBDBB, placeholder + caret #BFBDBB. Chưa chọn gì.",
+    "Focused": "Viền #FDBD06, caret #1F1F1D, tag đã hiện. Đang mở dropdown hoặc đang focus.",
+    "Filled": "Viền #D6D6D6, caret #1F1F1D. Đã chọn ≥ 1 giá trị.",
+    "Error": "Viền #CF1322 + notice #CF1322. Tag và nhãn giữ màu chuẩn.",
+    "Success": "Viền #237804 + notice #237804. Xác nhận sau khi validate.",
+    "Disabled": "Nền #EDEDED, viền #E8E6E4, chữ + caret #8C8A88. Không mở được."
+  },
+  "instanceSizing": "FILL",
+  "blocks": [
+    {
+      "type": "40px",
+      "props": {
+        "Size": "40px"
+      },
+      "title": "40px — form chính",
+      "desc": "Field cao 40, padding 7/12, tag cao 24, chữ 14/20. Dùng cho form chính, dialog, bộ lọc nhiều giá trị."
+    },
+    {
+      "type": "32px",
+      "props": {
+        "Size": "32px"
+      },
+      "title": "32px — form phụ, filter",
+      "desc": "Field cao 32, padding 3/10, chữ 13/20. Dùng cho form phụ, filter bar, panel hẹp."
+    },
+    {
+      "type": "28px",
+      "props": {
+        "Size": "28px"
+      },
+      "title": "28px — inline trong bảng",
+      "desc": "Field cao 28, padding 1/8, chữ 12/16. Dùng cho ô trong bảng, hàng cấu hình; tag vẫn cao 24."
+    }
+  ],
+  "sizes": {
+    "sectionTitle": "Các kích thước · 3 Size",
+    "sectionSub": "Cao 40/32/28 cùng padding và cỡ chữ đã khoá trong component; tag luôn cao 24. Chiều ngang FILL theo cột form, nhãn luôn ở trên.",
+    "blockTitle": "3 kích thước × 2 dạng nhãn",
+    "blockSub": "Hàng trên có nhãn (Label = true), hàng dưới ẩn nhãn (Label = false) cho filter bar và ô trong bảng.",
+    "sizeKey": "Size",
+    "propsBase": {
+      "State": "Filled"
+    },
+    "props": [
+      {
+        "Label": "true"
+      },
+      {
+        "Label": "false"
+      }
+    ],
+    "instanceSizing": "FILL",
+    "rows": [
+      [
+        {
+          "size": "40px",
+          "name": "40px",
+          "desc": "Cao 40 · padding 7/12/7/8 · chữ 14/20 · tag 24 · gap 8 · bo 8. Dùng cho form chính, dialog."
+        },
+        {
+          "size": "32px",
+          "name": "32px",
+          "desc": "Cao 32 · padding 3/10/3/3 · chữ 13/20 · tag 24 · bo 8. Dùng cho form phụ, filter bar."
+        },
+        {
+          "size": "28px",
+          "name": "28px",
+          "desc": "Cao 28 · padding 1/8/1/3 · chữ 12/16 · tag 24 · bo 8. Dùng inline trong ô bảng."
+        }
+      ],
+      [
+        {
+          "size": "40px",
+          "name": "40px · không nhãn",
+          "desc": "Ô cao 40, không nhãn · chữ 14/20. Dùng khi nhãn đã nằm ngoài (toolbar, filter bar)."
+        },
+        {
+          "size": "32px",
+          "name": "32px · không nhãn",
+          "desc": "Ô cao 32, không nhãn · chữ 13/20. Cho filter bar nhiều trường."
+        },
+        {
+          "size": "28px",
+          "name": "28px · không nhãn",
+          "desc": "Ô cao 28, không nhãn · chữ 12/16. Cho ô chọn nhiều trong dòng bảng."
+        }
+      ]
+    ]
+  },
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Multi Select. Vi phạm một trong bốn → coi như sai spec.",
+    "items": [
+      {
+        "title": "Chỉ dùng instance, không vẽ lại field",
+        "body": "createInstance() từ set Mutil Select (3644:12493) rồi set State / Size / Label / Required / Icon. Tag bên trong là instance Tag (Soft · Default · Square · Medium) — không tự vẽ chip, không thêm tag bằng frame. Màu sai → sửa token Components/Form/*."
+      },
+      {
+        "title": "Chọn nhiều nhưng hiển thị gọn",
+        "body": "Field chỉ hiện 2 tag + chip +N; không tăng chiều cao field để chứa thêm tag. Muốn xem đủ → mở dropdown. Không đổi tag sang style khác (Outline, Fill) trong cùng một field."
+      },
+      {
+        "title": "Dropdown > 7 mục phải có Search",
+        "body": "≤ 7 mục: danh sách phẳng. > 7 mục: thêm ô Search ở đầu, item cao bằng nhau, không cắt chữ; item đang chọn có dấu check và không biến mất khi đang tìm."
+      },
+      {
+        "title": "Ngang FILL, cao khoá, nhãn ở trên",
+        "body": "Field luôn FILL theo container (không set width cố định), chiều cao lấy từ Size (40/32/28). Nhãn ở trên, Required = dấu * đỏ; placeholder chỉ là gợi ý ngắn (Select)."
+      }
+    ]
+  },
+  "icons": {
+    "page": "2035:2184",
+    "highlights": [
+      "Tag",
+      "MagnifyingGlass",
+      "WarningCircle"
+    ],
+    "rules": [
+      "Cube",
+      "ListChecks",
+      "Faders",
+      "ArrowsOutLineHorizontal"
+    ]
+  }
+}

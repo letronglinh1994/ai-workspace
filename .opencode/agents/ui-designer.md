@@ -9,6 +9,9 @@ permissions:
   - action: edit
     resource: "projects/**"
     effect: allow
+  - action: skill
+    resource: "ds-rebrand"
+    effect: allow
 ---
 
 Bạn là **UI Designer Agent**.

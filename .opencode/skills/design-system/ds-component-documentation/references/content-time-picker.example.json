@@ -1,0 +1,101 @@
+{
+ "stateKey": "Type",
+ "description": "Time Picker là bảng chọn giờ/phút dạng hai cột cuộn, 210×340, bo 12, viền #EDEDED, padding 4.\n\nCấu trúc: tiêu đề \"Time\" 12/16 Medium, hai cột Hour / Minute 14/20, mỗi cột cuộn độc lập, giá trị đang chọn nằm giữa và tô nền Primary #FDBD06.\n\nChỉ có 1 variant (Type=Picker) — kích thước, bộ chữ và màu đã cố định.\n\nMa trận tài liệu: 1 block, 1 hàng — toàn bộ set.\n\nTime Picker là phần bảng chọn; ô nhập giờ trong form là Form Field hoặc Item Header Filter.\n\nDùng cho giờ hẹn, khung giờ giao hàng; không dùng cho nhập thời lượng (dùng 2 ô số).",
+ "library": {
+  "titles": [
+   "1 kiểu",
+   "1 kích thước",
+   "2 cột cuộn"
+  ],
+  "intro": "1 variant duy nhất — không có Size/State, mọi thay đổi là override màu.",
+  "style": "Type: Picker. Hai cột Hour/Minute, mỗi cột cuộn riêng, giá trị chọn luôn ở giữa.",
+  "state": "Giờ đang chọn: nền Primary #FDBD06 + chữ đậm. Không có variant Selected — đây là override.",
+  "size": "210×340 · bo 12 · padding 4 · tiêu đề 12/16 Medium · giá trị 14/20."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Time Picker",
+  "sub": "Time Picker ít lỗi về màu, nhưng rất dễ lệch khi đặt cạnh Date Picker hoặc khi cần chọn khoảng giờ.",
+  "items": [
+   {
+    "title": "Một thời điểm, không phải khoảng",
+    "body": "Time Picker chọn một giờ. Cần khoảng giờ → hai Time Picker cạnh nhau có nhãn \"Từ\"/\"Đến\", không nhồi 4 cột vào một bảng."
+   },
+   {
+    "title": "Định dạng 24h cho tiếng Việt",
+    "body": "Tiếng Việt dùng 24h (00–23), tiếng Anh dùng 12h kèm AM/PM. Không trộn hai định dạng, không bỏ số 0 ở đầu (phải là 09, không phải 9)."
+   },
+   {
+    "title": "Đi kèm ô nhập",
+    "body": "Người dùng phải gõ được giờ: ô nhập + bảng chọn bung ra dưới. Không bắt buộc cuộn 60 dòng để chọn 14:30."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Time Picker · 1 kiểu",
+  "sub": "Chỉ một variant. Hai cột Hour và Minute cuộn độc lập; giá trị đang chọn luôn được giữ ở giữa cột."
+ },
+ "typeKey": false,
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Picker",
+   "props": {},
+   "title": "Time Picker — 2 cột cuộn",
+   "desc": "210×340, bo 12, padding 4. Cột Hour 00–23 (hoặc 01–12 + AM/PM), cột Minute 00–59 bước 1 hoặc 5."
+  }
+ ],
+ "gridStates": [
+  [
+   "Picker"
+  ]
+ ],
+ "stateLabels": {
+  "Picker": "Picker"
+ },
+ "stateDesc": {
+  "Picker": "210×340 · tiêu đề \"Time\" 12/16 Medium · hai cột 14/20 · giá trị chọn nền #FDBD06 · viền #EDEDED."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Time Picker.",
+  "items": [
+   {
+    "title": "Chỉ instance, không tự dựng bảng",
+    "body": "createInstance() từ set Time Picker (8101:93534). Không tự vẽ 2 cột text + khung bo 12 để giả lập bảng chọn giờ."
+   },
+   {
+    "title": "Không đổi kích thước",
+    "body": "210×340 là kích thước duy nhất; giữ nguyên padding 4 và bo 12. Không kéo rộng để \"vừa cột\", không tăng chiều cao để hiện 10 dòng."
+   },
+   {
+    "title": "Bước phút rõ ràng",
+    "body": "Chọn bước 1 hoặc 5 phút và ghi rõ trong nhãn; không trộn bước 1 với bước 5 trong cùng một màn. Giờ mặc định khi mở = giờ hiện tại làm tròn theo bước."
+   },
+   {
+    "title": "Luôn có ô nhập đi kèm",
+    "body": "Bảng chọn là cách thứ hai; ô nhập giờ dùng Form Field 40/32 với placeholder \"HH:mm\". Không dùng Time Picker thay cho ô nhập trong bảng dữ liệu."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "Clock",
+   "TextAa",
+   "WarningCircle"
+  ],
+  "rules": [
+   "Cube",
+   "Ruler",
+   "ListChecks",
+   "ArrowsOutLineHorizontal"
+  ]
+ },
+ "slug": "time-picker",
+ "doc": "8264:19424",
+ "ids": {
+  "library": "8264:19477",
+  "rules": "8264:19755",
+  "highlights": "8264:19451"
+ }
+}

@@ -1,0 +1,77 @@
+# Command System — AI Workspace
+
+Lớp gọi tắt cho Agent và Skill. Chỉ là lệnh gọi, **không** thay thế Agent/Skill và không chứa nội dung chuyên môn.
+
+## Cú pháp
+
+```text
+/agent/<agent-id>                   gọi agent
+/skills/<category>/<skill-id>       load skill rồi thực hiện yêu cầu
+/skills/<skill-id>                  skill không thuộc nhóm nào (design-router)
+```
+
+Tham số sau tên lệnh được truyền vào `$ARGUMENTS`, ví dụ:
+
+```text
+/skills/design-system/ds-rebrand rebrand DS cho project gsv-mobile-app theo brand-guideline.md
+```
+
+Bỏ trống tham số với lệnh `/agent/*` → agent hỏi lại trước khi làm.
+
+## Agent
+
+| Lệnh | Agent | Mode | Việc |
+| --- | --- | --- | --- |
+| `/agent/orchestrator` | orchestrator | primary | Phân tích, lập kế hoạch, điều phối |
+| `/agent/product-research` | product-research | subagent | Research, DVF, Product Requirements |
+| `/agent/ux-architect` | ux-architect | subagent | Business logic, flow, IA, sitemap, wireframe |
+| `/agent/ui-designer` | ui-designer | subagent | Visual concept, layout, đặc tả UI |
+| `/agent/design-system` | design-system | subagent | Foundation, token, component, theme |
+| `/agent/motion-designer` | motion-designer | subagent | Motion, animation, interaction spec |
+| `/agent/design-reviewer` | design-reviewer | subagent | Review UI/UX, accessibility, QA |
+| `/agent/figma-comment-orchestrator` | figma-comment-orchestrator | all | Điều phối công việc theo comment Figma |
+
+Agent `mode: subagent` chạy trong session con (background), kết quả trả về session hiện tại.
+`/agent/orchestrator` chạy ngay trong session hiện tại. `figma-comment-orchestrator` dùng được cả hai cách.
+
+## Skill
+
+| Nhóm | Lệnh | Skill ID |
+| --- | --- | --- |
+| — | `/skills/design-router` | `design-router` |
+| design-system | `/skills/design-system/ds-component-builder` | `ds-component-builder` |
+| design-system | `/skills/design-system/ds-component-documentation` | `ds-component-documentation` |
+| design-system | `/skills/design-system/ds-dark-mode` | `ds-dark-mode` |
+| design-system | `/skills/design-system/ds-rebrand` | `ds-rebrand` |
+| design-system | `/skills/design-system/ds-token-builder` | `ds-token-builder` |
+| design-system | `/skills/design-system/ds-typography` | `ds-typography` |
+| ui | `/skills/ui/figma-designer` | `figma-designer` |
+| ui | `/skills/ui/ui-data-table` | `ui-data-table` |
+| ui | `/skills/ui/ui-wireframe` | `ui-wireframe` |
+| ux | `/skills/ux/flows-figmadesign` | `flows-figmadesign` |
+| ux | `/skills/ux/ux-app-audit` | `ux-app-audit` |
+| figma | `/skills/figma/figma-asset-export` | `figma-asset-export` |
+| figma | `/skills/figma/figma-detail-page` | `figma-detail-page` |
+
+Lệnh skill **không** đổi agent: skill được load bằng tool `skill` ngay trong agent đang chạy.
+
+## Làm theo comment Figma
+
+```text
+/agent/figma-comment-orchestrator file MoRZoglm5QBEAMhABK607c — xử lý comment chưa resolve
+```
+
+Quy trình + quy ước dấu check: `.opencode/skills/design-system/references/figma-comment-workflow.md`.
+`✅` chỉ dùng cho user; AI đánh `✔︎` xám/tím.
+
+## Quy ước
+
+- Command định nghĩa tại `.opencode/commands/` — tên lệnh = đường dẫn file (bỏ `.md`).
+- Thêm skill mới → thêm 1 file `.opencode/commands/skills/<nhóm>/<skill-id>.md` cùng mẫu.
+- Thêm agent mới → thêm 1 file `.opencode/commands/agent/<agent-id>.md` với `agent: <agent-id>`.
+- Không đặt `README.md` trong `.opencode/commands/` (sẽ thành lệnh `/README`).
+
+## `@` so với `/`
+
+- `@` trong composer: mention file / agent / skill của OpenCode (native), phụ thuộc gợi ý của giao diện.
+- `/`: lệnh tất định, gõ đúng tên là chạy đúng agent/skill, không cần chọn trong danh sách.

@@ -1,0 +1,106 @@
+{
+ "stateKey": "Type",
+ "description": "Date Picker là lịch chọn ngày: header tháng + lưới 7 cột ngày, bo 12, nền Surface, viền #EBEBEB, padding 16.\n\n2 kiểu theo Type: Single (300×350) chọn một ngày · Dual (600×398) chọn khoảng, hai tháng cạnh nhau.\n\nChữ: tiêu đề tháng 14/20 Medium; thứ trong tuần 12/16; số ngày 12/16; ngày đang chọn nền Primary #FDBD06.\n\nMa trận tài liệu: 1 block, 2 hàng — Single và Dual, đủ toàn bộ set.\n\nDate Picker chỉ là phần lịch. Ô nhập ngày trong form là Form Field (hoặc Item Header Filter) — không tự ghép ô nhập với lịch bằng frame.\n\nDual dùng cho báo cáo và bộ lọc khoảng thời gian; Single cho hạn chót, ngày sinh, ngày giao.",
+ "library": {
+  "titles": [
+   "2 kiểu",
+   "1 bộ chữ",
+   "nền Surface"
+  ],
+  "intro": "2 variant = 2 Type (Single · Dual), không có Size — chiều rộng gấp đôi khi chọn khoảng.",
+  "style": "Type: Single (300×350) · Dual (600×398, hai tháng, gap 12). Không có kiểu \"chỉ tháng/năm\" trong set.",
+  "state": "Ngày hôm nay, ngày đang chọn, ngày ngoài tháng là override màu trên cùng variant — không phải variant mới.",
+  "size": "Single 300×350 · Dual 600×398 · bo 12 · padding 16 · viền #EBEBEB · tiêu đề tháng 14/20 Medium."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Date Picker",
+  "sub": "Lỗi thường gặp: dùng Dual cho một ngày, hoặc đặt lịch nổi không có ô nhập đi kèm.",
+  "items": [
+   {
+    "title": "Single cho một ngày, Dual cho một khoảng",
+    "body": "Hạn chót, ngày sinh, ngày giao → Single. Báo cáo, bộ lọc kỳ → Dual. Không dùng Dual rồi bắt người dùng chọn 2 lần cùng một ngày."
+   },
+   {
+    "title": "Luôn có ô nhập đi kèm",
+    "body": "Lịch là cách chọn thứ hai, không phải duy nhất: người dùng phải gõ được ngày. Ô nhập dùng Form Field/Item Header Filter, lịch bung ra dưới ô, không thay thế ô."
+   },
+   {
+    "title": "Không khoá tương lai/quá khứ bằng màu",
+    "body": "Ngày không hợp lệ phải bị disable (chữ #BFBDBB, không hover), không chỉ đổi màu. Không ẩn ngày ngoài tháng — hiện mờ để người dùng vẫn định vị được."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Date Picker · 2 kiểu",
+  "sub": "Hàng trên Single (một tháng), hàng dưới Dual (hai tháng). Cùng bo 12, cùng padding 16, cùng bộ chữ."
+ },
+ "typeKey": false,
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Picker",
+   "props": {},
+   "title": "Date Picker — Single & Dual",
+   "desc": "Hai hàng: Single 300×350 và Dual 600×398. Dual rộng gấp đôi vì hiển thị hai tháng song song, không phải vì phóng to lịch."
+  }
+ ],
+ "gridStates": [
+  [
+   "Single"
+  ],
+  [
+   "Dual"
+  ]
+ ],
+ "stateLabels": {
+  "Single": "Single",
+  "Dual": "Dual"
+ },
+ "stateDesc": {
+  "Single": "Single 300×350 · một tháng · chọn 1 ngày. Dùng cho hạn chót, ngày sinh, ngày giao.",
+  "Dual": "Dual 600×398 · hai tháng cạnh nhau, gap 12 · chọn khoảng. Dùng cho báo cáo, bộ lọc kỳ."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Date Picker. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Chỉ instance, không tự dựng lịch",
+    "body": "createInstance() từ set Date Picker (2091:1226) rồi set Type. Không tự vẽ lưới 7 cột bằng frame + text, không tự tính vị trí ngày."
+   },
+   {
+    "title": "Chọn Type theo số ngày",
+    "body": "Một ngày → Single; một khoảng → Dual. Không dùng Dual cho một ngày, không dùng hai Single cạnh nhau để giả lập khoảng."
+   },
+   {
+    "title": "Định dạng ngày theo ngôn ngữ màn hình",
+    "body": "dd/MM/yyyy cho tiếng Việt, MM/dd/yyyy cho tiếng Anh; thứ viết tắt 2 ký tự (T2…CN hoặc Su…Sa) đúng như mẫu. Không trộn hai định dạng trong một màn."
+   },
+   {
+    "title": "Không đổi bo góc, không thêm shadow",
+    "body": "Bo 12, viền #EBEBEB, nền Surface, không shadow nặng. Lịch nổi dùng shadow nhẹ 0 8 24 rgba(0,0,0,0.08) — không dùng viền dày 2px."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "CalendarBlank",
+   "TextAa",
+   "WarningCircle"
+  ],
+  "rules": [
+   "Cube",
+   "Ruler",
+   "TextAa",
+   "ListChecks"
+  ]
+ },
+ "slug": "date-picker",
+ "doc": "8264:17700",
+ "ids": {
+  "library": "8264:17753",
+  "rules": "8264:18031",
+  "highlights": "8264:17727"
+ }
+}

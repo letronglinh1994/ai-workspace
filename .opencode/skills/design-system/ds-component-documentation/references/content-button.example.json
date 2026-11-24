@@ -1,0 +1,214 @@
+{
+  "_comment": "Reference content for the Hải Vân Button documentation template (8231:149574). The SHAPE is the spec; the token colours are the measured ones. Copy it, swap texts per component. Dry-run: python3 doc_tool.py fill --content content-button.example.json --dry-run",
+  "description": "Button là control cơ bản nhất của hệ thống: một khối auto-layout ngang, cao theo 3 bậc (40 / 32 / 28), bo góc đều 8, chứa nhãn hoặc icon.\n\nMọi thứ bên trong đến từ token, không có màu hardcode: nền, chữ, viền là Components/Button/{Type}/{State}/* trong collection Themes (2 mode Light / Dark).\n\nMa trận đầy đủ: 5 Type (Primary · Secondary · Outline · Neutral · Ghost) × 5 State (Default · Hover · Active · Focus · Disabled) × 3 Size (40 · 32 · 28) × 2 dạng (có nhãn / chỉ icon) = 150 variant.\n\nThứ tự chọn: Type trước (theo thứ bậc hành động), rồi State, rồi Size, cuối cùng là Only Icon.",
+  "library": {
+    "intro": "150 variant: 5 kiểu × 5 trạng thái × 3 kích thước × 2 dạng. Chọn kiểu trước, rồi kích thước.",
+    "style": "5 kiểu theo thứ bậc hành động: Primary → Secondary → Outline → Neutral → Ghost.",
+    "state": "5 trạng thái: Default · Hover · Active · Focus · Disabled. Focus có viền ring riêng.",
+    "size": "3 kích thước: 40px (form, dialog) · 32px (toolbar, bảng) · 28px (inline trong ô)."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Button",
+    "sub": "Ba luật dưới đây áp cho mọi màn hình. Sai một luật là sai spec, không phải sai gu.",
+    "items": [
+      {
+        "title": "Một Primary cho mỗi vùng hành động",
+        "body": "Primary là hành động chính của cả vùng. Chỉ 1 Primary trong một form, dialog hay page header — 2 Primary cạnh nhau làm người dùng không biết bấm cái nào."
+      },
+      {
+        "title": "Secondary chỉ dành cho hành động phụ",
+        "body": "Secondary dùng khi hành động phụ vẫn quan trọng (Lưu nháp, Xem trước). Nếu hành động không cần nhấn mạnh, dùng Neutral. Không dùng Primary cho hành động phá huỷ."
+      },
+      {
+        "title": "Không đổi màu, không thêm hiệu ứng",
+        "body": "Màu nút lấy từ token Components/Button/*. Không thêm gradient, shadow, glow hay opacity khi disabled — sai trạng thái nghĩa là sai variant."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Button · 5 kiểu · 5 trạng thái",
+    "sub": "Mỗi khối là một Type. Hàng trên là nút có nhãn, hàng dưới là nút chỉ icon. Bấm vào instance để xem token màu của từng trạng thái."
+  },
+  "propsBase": {
+    "Button Size": "40px"
+  },
+  "rowProps": [
+    {},
+    {
+      "Only Icon": "true"
+    }
+  ],
+  "extraProps": {
+    "Button Size": "40px"
+  },
+  "states": [
+    "Default",
+    "Hover",
+    "Active",
+    "Focus",
+    "Disabled"
+  ],
+  "stateLabels": [
+    "Default",
+    "Hover",
+    "Active",
+    "Focus",
+    "Disabled"
+  ],
+  "blocks": [
+    {
+      "type": "Primary",
+      "title": "Primary — hành động chính",
+      "desc": "Hành động chính của vùng: Gửi, Lưu, Tạo, Xác nhận. Nền vàng đặc, chữ đậm, tối đa 1 nút mỗi vùng.",
+      "stateDesc": [
+        "Nền #FDBD06, chữ #0D0900, viền 1px đen.",
+        "Nền #FDCA38 — sáng hơn khi rê chuột.",
+        "Trở về nền #FDBD06 khi nhấn xuống.",
+        "Giữ nền, viền 1px #000000 cho bàn phím.",
+        "Nền #EDEDED, chữ #BFBDBB, không click."
+      ]
+    },
+    {
+      "type": "Secondary",
+      "title": "Secondary — hành động phụ quan trọng",
+      "desc": "Hành động phụ nhưng vẫn quan trọng: Lưu nháp, Xem trước, Xuất file. Nền than, chữ trắng.",
+      "stateDesc": [
+        "Nền #333333, chữ #FFFFFF.",
+        "Nền #474747 — sáng hơn một bậc.",
+        "Nền #262626 — tối hơn khi nhấn.",
+        "Giữ nền, thêm viền focus token cho bàn phím.",
+        "Nền #E8E6E4, chữ #BFBDBB."
+      ]
+    },
+    {
+      "type": "Outline",
+      "title": "Outline — nhấn vừa, không cạnh tranh",
+      "desc": "Cần nổi nhưng không được tranh với Primary: Bộ lọc, Chọn tất cả. Nền nhạt, viền vàng 1px.",
+      "stateDesc": [
+        "Nền #FFF2CD, viền #FDBD06, chữ #1F1F1D.",
+        "Nền #FFE9A8, viền #FDBD06.",
+        "Nền #FFDF80, viền #FDBD06.",
+        "Nền #FFF2CD, viền #CA9705 dày 2px.",
+        "Nền #F5F5F3, viền #D6D6D6, chữ #BFBDBB."
+      ]
+    },
+    {
+      "type": "Neutral",
+      "title": "Neutral — trung tính, mặc định",
+      "desc": "Huỷ, Đóng, hoặc khi chưa chắc nên chọn kiểu nào. Nền trắng, viền xám 1px.",
+      "stateDesc": [
+        "Nền #FFFFFF, viền #D6D6D6, chữ #1F1F1D.",
+        "Nền #F5F5F3, viền #8C8A88.",
+        "Nền #EDEDED, viền #8C8A88.",
+        "Nền #FFFFFF, viền #595755 dày 2px.",
+        "Nền #F5F5F3, viền #E8E6E4, chữ #BFBDBB."
+      ]
+    },
+    {
+      "type": "Ghost",
+      "title": "Ghost — hành động nhẹ",
+      "desc": "Hành động nhẹ trong list, table, toolbar: Xem, Sửa, Chi tiết. Không nền, không viền.",
+      "stateDesc": [
+        "Không nền, chữ #1F1F1D.",
+        "Nền #F5F5F3 khi rê chuột.",
+        "Nền #F2F2F0 khi nhấn.",
+        "Viền #595755 cho bàn phím.",
+        "Chữ #BFBDBB, không click."
+      ]
+    }
+  ],
+  "sizes": {
+    "sectionTitle": "Các kích thước · 3 Size",
+    "sectionSub": "Chiều cao, padding, cỡ chữ, icon và bo góc đã khoá trong component — không chỉnh tay. Chiều ngang luôn HUG theo nội dung; chỉ dùng FILL khi nút phải dài hết container.",
+    "blockTitle": "3 kích thước × 2 dạng",
+    "blockSub": "Mỗi size có 2 dạng: có nhãn và chỉ icon. Không trộn 2 size trong cùng một hàng.",
+    "type": "Primary",
+    "rows": [
+      [
+        {
+          "size": "40px",
+          "name": "40px",
+          "label": "Lưu thay đổi",
+          "desc": "Cao 40 · padding-x 19 · chữ Inter SemiBold 14/20 · icon 16 · bo 8. Dùng cho form, dialog, page header."
+        },
+        {
+          "size": "32px",
+          "name": "32px",
+          "label": "Lưu thay đổi",
+          "desc": "Cao 32 · padding-x 13 · chữ 14/20 · icon 15 · bo 8. Dùng cho toolbar, filter bar, hàng bảng."
+        },
+        {
+          "size": "28px",
+          "name": "28px",
+          "label": "Lưu thay đổi",
+          "desc": "Cao 28 · padding-x 7 · chữ 12/16 · icon 14 · bo 8. Dùng inline trong ô bảng, chip."
+        }
+      ],
+      [
+        {
+          "size": "40px",
+          "name": "40px · chỉ icon",
+          "desc": "Ô 40×40 · padding 11 · icon 16 · bo 8. Chỉ dùng khi icon phổ quát và có tooltip."
+        },
+        {
+          "size": "32px",
+          "name": "32px · chỉ icon",
+          "desc": "Ô 32×32 · padding 7 · icon 15 · bo 8. Cho toolbar dày đặc."
+        },
+        {
+          "size": "28px",
+          "name": "28px · chỉ icon",
+          "desc": "Ô 28×28 · padding 6 · icon 14 · bo 8. Cho thao tác trong dòng bảng."
+        }
+      ]
+    ],
+    "sizeKey": "Button Size",
+    "propsBase": {
+      "Type": "Primary",
+      "State": "Default"
+    },
+    "props": [
+      {},
+      {
+        "Only Icon": "true"
+      }
+    ]
+  },
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Button. Vi phạm một trong bốn → coi như sai spec và phải sửa lại.",
+    "items": [
+      {
+        "title": "Chỉ dùng instance, không vẽ lại",
+        "body": "createInstance() từ set Components/Button (2048:5766) rồi set property Type / State / Button Size / Only Icon / Label. Không tạo frame hay rectangle tự vẽ; không sửa fills, strokes, cornerRadius trên instance. Màu sai → sửa token Components/Button/* trong collection Themes."
+      },
+      {
+        "title": "Chọn Type theo thứ bậc hành động",
+        "body": "Primary = hành động chính, tối đa 1 mỗi vùng · Secondary = phụ quan trọng · Outline = cần nhấn nhưng không cạnh tranh · Neutral = huỷ/đóng/lọc, mặc định khi chưa chắc · Ghost = hành động nhẹ trong list, table. Cấm: 2 Primary cạnh nhau; dùng Primary cho hành động phá huỷ."
+      },
+      {
+        "title": "Size, nhãn và trạng thái",
+        "body": "40px = form, dialog footer, page header · 32px = toolbar, filter bar, hàng bảng · 28px = inline trong ô bảng. Nhãn = động từ + đối tượng, ≤3 từ, không viết tắt, không ALL CAPS. Only Icon = true chỉ khi icon phổ quát + có tooltip. Luôn map state thật; không giả lập disabled bằng opacity."
+      },
+      {
+        "title": "Ưu tiên HUG — không set kích thước",
+        "body": "Instance tự hug theo content (nhãn + icon): không resize, không đặt width/height cố định cho component. Chỉ khi có chủ đích — ví dụ nút dài hết container hoặc nút trong grid 2 cột — mới dùng layout sizing = FILL (FILL theo trục ngang, chiều cao giữ nguyên)."
+      }
+    ]
+  },
+  "icons": {
+    "_comment": "Phosphor icon sets on the icon page. highlights[] = 3 quy tắc vàng, rules[] = the AI rules. The glyph must express the rule, never a selection-control glyph.",
+    "page": "2035:2184",
+    "highlights": [
+      "Target",
+      "TextAa",
+      "Ruler"
+    ],
+    "rules": [
+      "Cube",
+      "TreeStructure",
+      "Faders",
+      "ArrowsInSimple"
+    ]
+  }
+}

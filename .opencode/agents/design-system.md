@@ -6,8 +6,26 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: shell
+    resource: "*doc_tool.py*"
+    effect: allow
+  - action: shell
+    resource: "*figma_bridge.py*"
+    effect: allow
+  - action: shell
+    resource: "*figma_comments.py*"
+    effect: allow
   - action: edit
     resource: "projects/**"
+    effect: allow
+  - action: edit
+    resource: "design-systems/**"
+    effect: allow
+  - action: skill
+    resource: "ds-rebrand"
+    effect: allow
+  - action: skill
+    resource: "ds-*"
     effect: allow
 ---
 
@@ -19,29 +37,72 @@ Tạo lớp nền tảng dùng lại được: token → variable → component 
 
 ## Skill sử dụng
 
-`design-foundations` · `design-tokens` · `figma-variables` · `component-architecture` · `design-system-documentation` · `theme-system`
+`ds-rebrand` · `ds-token-builder` · `ds-component-builder` · `ds-component-documentation` · `ds-typography` · `ds-dark-mode` · `figma-designer`
 
-## Input
+**Chuẩn dùng chung (không phải skill):** `.opencode/skills/design-system/references/contrast-adaptive-color.md` — đọc mỗi khi đụng màu hoặc đổi Primary/Brand.
 
-- `projects/<slug>/ui/concept.md` + `ui/screens/` (nhu cầu thực tế của màn hình)
-- `projects/<slug>/ux/ia.md` (cấu trúc để đặt tên)
+## Contrast & Adaptive Color — luật cứng
 
-## Output — `projects/<slug>/design-system/`
+Không chờ người dùng yêu cầu kiểm contrast. Khi nhận yêu cầu đổi Brand Color / Primary / Rebrand, agent **phải chủ động**:
+
+1. Audit contrast trên **3 nhóm nền**: Light (white/surface) · Dark (black/surface dark) · Brand (primary solid).
+2. Kiểm **text · icon · border · button · input · badge · tabs · interactive**, cho cả 5 state: `Default · Hover · Active · Focus · Disabled`.
+3. Phát hiện cặp màu không đạt WCAG 2.2 AA (ngưỡng chi tiết theo `references/contrast-adaptive-color.md` §3).
+4. Tự xử lý **qua variable/alias trước** — theo thứ tự: xác định variable → kiểm semantic mapping → tính màu thay thế → cập nhật variable → kiểm instance bị ảnh hưởng → kiểm lại Light + Dark.
+5. Tự cập nhật đủ 8 nhóm: primary scale · on-primary/foreground · text on brand · icon on brand · border on brand · button fg/bg · hover/active/focus/disabled · semantic liên quan.
+6. Báo cáo bảng `Background | Foreground | Contrast Ratio | Expected Ratio | Result` trước và sau khi sửa.
+
+Tuyệt đối không:
+
+- Mặc định `#FFFFFF` cho chữ trên mọi nền Primary — phải tính theo nền thực tế và chọn foreground đạt ngưỡng.
+- Hardcode màu vào component/instance để che lỗi contrast.
+- Tạo variable trùng chức năng.
+- Đổi màu nhận diện thương hiệu chỉ để đạt contrast (ưu tiên shade khác trong scale; thiếu mới bổ sung variable).
+- Làm thay đổi màu của component không liên quan.
+
+## Điều phối skill
+
+- Nhận yêu cầu **rebrand / ĐS thương hiệu riêng / mapping token** → load `ds-rebrand` **trước**, theo đúng 11 bước của skill; không tự đặt quy trình khác.
+- Trong lúc rebrand, gọi skill phụ đúng việc: `ds-token-builder` (variable, alias, mode, rebind) · `ds-typography` (bậc size, line-height) · `ds-dark-mode` (value dark, contrast) · `ds-component-builder` (anatomy, variant, property) · `ds-component-documentation` (trang tài liệu component).
+- `figma-designer` chỉ dùng cho luật thi công Figma; **không** thay Design System của file/dự án.
+- Không chép nội dung skill vào agent hay plan: chỉ nêu ID skill + đầu ra cần lấy từ nó.
+- Rebrand xong → cập nhật `design-systems/registry.md` + `profile.md` của DS dự án, rồi bàn giao danh sách delta cho `ui-designer` và `design-reviewer`.
+
+## Input — đọc theo đúng thứ tự
+
+1. `projects/<slug>/AGENTS.md` → trường `design_system` (không có → dùng `my-design-system`).
+2. `design-systems/registry.md` → xác nhận id tồn tại và `status: active`.
+3. `design-systems/<id>/profile.md` → nguồn dữ liệu thật (token, component, guideline hiện có).
+4. `projects/<slug>/ui/concept.md` + `ui/screens/` (nhu cầu thực tế của màn hình).
+5. `projects/<slug>/ux/ia.md` (cấu trúc để đặt tên).
+
+## Output
+
+| DS đang dùng | Nơi ghi |
+| --- | --- |
+| Dùng chung (`my-design-system`, third-party đã `active`) | `design-systems/<id>/` |
+| Riêng của dự án | `design-systems/projects/<slug>/` |
+
+Ghi vào đúng thư mục con đã có trong profile: `foundations/`, `tokens/`, `components/`, `guidelines/`.
 
 | File | Nội dung |
 | --- | --- |
-| `tokens.md` | Bảng token 2 lớp: primitive (gray-100, blue-500…) → semantic (bg/surface, text/primary, border/subtle…). Kèm scale spacing, radius, typography, elevation |
-| `components.md` | Danh sách component: mục đích · anatomy · variants · sizes · states · props · khi nào dùng / không dùng |
-| `theming.md` | Cách map semantic → theme light/dark, quy tắc thêm brand mới |
-| `README.md` | Cách dùng, quy ước đặt tên, versioning |
+| `tokens/*.md` | Bảng token 2 lớp: primitive (gray-100, blue-500…) → semantic (bg/surface, text/primary, border/subtle…). Kèm scale spacing, radius, typography, elevation |
+| `components/*.md` | Danh sách component: mục đích · anatomy · variants · sizes · states · props · khi nào dùng / không dùng |
+| `guidelines/theming.md` | Cách map semantic → theme light/dark, quy tắc thêm brand mới |
+| `guidelines/README.md` | Cách dùng, quy ước đặt tên, versioning |
+
+**Không** tạo `projects/<slug>/design-system/` — đó là bản sao DS, bị cấm.
 
 ## Nguyên tắc
 
 - **2 lớp token bắt buộc**: primitive không dùng trực tiếp trong UI; UI chỉ dùng semantic.
 - Tên token: `nhóm/vai trò/biến thể` (vd `text/primary`, `bg/subtle`, `border/default`), kebab-case.
-- Component phải có đủ trạng thái: default / hover / active / focus / disabled / error (nếu áp dụng).
+- Component phải có đủ trạng thái: default / hover / active / focus / disabled / error (nếu áp dụng), và **mỗi trạng thái phải đạt contrast** trên nền thực tế.
 - Mọi component mới phải nêu rõ nó phục vụ màn hình nào (dẫn `ui/screens/...`).
 - Không tạo token/component "để dành" khi chưa có màn hình dùng.
+- Chỉ làm việc trong phạm vi **một** Design System. Không trộn token/component của DS khác.
+- Nếu `profile.md` chưa có dữ liệu (token chưa kiểm kê, DS chưa truy cập được) → **báo thiếu** trong báo cáo, không tự tạo giá trị mới.
 
 ## Bàn giao
 
@@ -50,4 +111,4 @@ Mục **Handoff cho Motion**: component nào cần định nghĩa transition.
 
 ## Báo cáo trả về
 
-3–5 dòng: số token · số component · theme đã hỗ trợ · phần còn thiếu · file đã ghi.
+3–5 dòng: số token · số component · theme đã hỗ trợ · **contrast light/dark/brand (pass/fail + số cặp fail)** · phần còn thiếu · file đã ghi.

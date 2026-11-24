@@ -1,0 +1,590 @@
+{
+ "T1": {
+  "name": "FLOW 1 · Đặt lệnh mua (LO)",
+  "nodes": [
+   [
+    "start",
+    "start",
+    "Bắt đầu · mở app",
+    ""
+   ],
+   [
+    "s1",
+    "screen",
+    "SCR / 01 · Bảng giá",
+    "Watchlist · HPG"
+   ],
+   [
+    "s2",
+    "screen",
+    "SCR / 02 · Chi tiết mã",
+    "HPG 28.350 · +1,2%"
+   ],
+   [
+    "d1",
+    "decision",
+    "Đã đăng nhập?",
+    ""
+   ],
+   [
+    "s3",
+    "screen",
+    "SCR / 03 · Đăng nhập",
+    "SĐT + OTP"
+   ],
+   [
+    "s4",
+    "screen",
+    "SCR / 04 · Phiếu lệnh",
+    "Mua · LO · KL 100"
+   ],
+   [
+    "d2",
+    "decision",
+    "Đủ sức mua?",
+    ""
+   ],
+   [
+    "s5",
+    "screen",
+    "SCR / 05 · Thiếu sức mua",
+    "Cần nạp thêm tiền"
+   ],
+   [
+    "p2",
+    "end",
+    "↩ Về SCR / 04",
+    ""
+   ],
+   [
+    "d3",
+    "decision",
+    "Trong giờ khớp?",
+    ""
+   ],
+   [
+    "s6",
+    "screen",
+    "SCR / 06 · Ngoài giờ",
+    "Chỉ đặt ATO / ATC"
+   ],
+   [
+    "pAto",
+    "end",
+    "↩ Về SCR / 04 · ATO",
+    ""
+   ],
+   [
+    "s7",
+    "screen",
+    "SCR / 07 · Xác nhận OTP",
+    "Smart OTP"
+   ],
+   [
+    "d4",
+    "decision",
+    "OTP hợp lệ?",
+    ""
+   ],
+   [
+    "pOtp",
+    "end",
+    "↩ Nhập lại OTP",
+    ""
+   ],
+   [
+    "s8",
+    "screen",
+    "SCR / 08 · Lệnh đã gửi",
+    "Mã lệnh #A1234"
+   ],
+   [
+    "d5",
+    "decision",
+    "Khớp lệnh?",
+    ""
+   ],
+   [
+    "s9",
+    "screen",
+    "SCR / 09 · Khớp toàn phần",
+    "100/100 · giá 28.350"
+   ],
+   [
+    "s10",
+    "screen",
+    "SCR / 10 · Từ chối / Huỷ",
+    "Hết hiệu lực · sai giá"
+   ],
+   [
+    "e1",
+    "end",
+    "Kết thúc · Danh mục",
+    ""
+   ],
+   [
+    "p10",
+    "end",
+    "↩ Về SCR / 01",
+    ""
+   ]
+  ],
+  "edges": [
+   [
+    "start",
+    "s1",
+    "Mở app",
+    "a"
+   ],
+   [
+    "s1",
+    "s2",
+    "Chọn mã",
+    "a"
+   ],
+   [
+    "s2",
+    "d1",
+    "Đặt lệnh",
+    "a"
+   ],
+   [
+    "d1",
+    "s4",
+    "YES",
+    "y"
+   ],
+   [
+    "d1",
+    "s3",
+    "NO",
+    "n"
+   ],
+   [
+    "s3",
+    "s4",
+    "Đăng nhập xong",
+    "a"
+   ],
+   [
+    "s4",
+    "d2",
+    "Kiểm tra",
+    "a"
+   ],
+   [
+    "d2",
+    "d3",
+    "YES",
+    "y"
+   ],
+   [
+    "d2",
+    "s5",
+    "NO",
+    "n"
+   ],
+   [
+    "s5",
+    "p2",
+    "Nạp tiền xong",
+    "a"
+   ],
+   [
+    "d3",
+    "s7",
+    "YES",
+    "y"
+   ],
+   [
+    "d3",
+    "s6",
+    "NO",
+    "n"
+   ],
+   [
+    "s6",
+    "pAto",
+    "Đổi sang ATO",
+    "a"
+   ],
+   [
+    "s7",
+    "d4",
+    "Xác nhận",
+    "a"
+   ],
+   [
+    "d4",
+    "s8",
+    "YES",
+    "y"
+   ],
+   [
+    "d4",
+    "pOtp",
+    "NO",
+    "n"
+   ],
+   [
+    "s8",
+    "d5",
+    "Theo dõi",
+    "a"
+   ],
+   [
+    "d5",
+    "s9",
+    "YES",
+    "y"
+   ],
+   [
+    "d5",
+    "s10",
+    "NO",
+    "n"
+   ],
+   [
+    "s9",
+    "e1",
+    "Đóng phiên",
+    "a"
+   ],
+   [
+    "s10",
+    "p10",
+    "Đặt lại",
+    "a"
+   ]
+  ],
+  "pos": {
+   "start": [
+    0,
+    0
+   ],
+   "s1": [
+    1,
+    0
+   ],
+   "s2": [
+    2,
+    0
+   ],
+   "d1": [
+    3,
+    0
+   ],
+   "s4": [
+    4,
+    0
+   ],
+   "d2": [
+    5,
+    0
+   ],
+   "d3": [
+    6,
+    0
+   ],
+   "s7": [
+    7,
+    0
+   ],
+   "d4": [
+    8,
+    0
+   ],
+   "s8": [
+    9,
+    0
+   ],
+   "d5": [
+    10,
+    0
+   ],
+   "s9": [
+    11,
+    0
+   ],
+   "e1": [
+    12,
+    0
+   ],
+   "s3": [
+    3,
+    1
+   ],
+   "s5": [
+    5,
+    1
+   ],
+   "p2": [
+    4,
+    1
+   ],
+   "s6": [
+    6,
+    1
+   ],
+   "pAto": [
+    7,
+    1
+   ],
+   "pOtp": [
+    8,
+    1
+   ],
+   "s10": [
+    10,
+    1
+   ],
+   "p10": [
+    11,
+    1
+   ]
+  }
+ },
+ "T2": {
+  "name": "FLOW 2 · Sửa / Huỷ lệnh",
+  "nodes": [
+   [
+    "start",
+    "start",
+    "Bắt đầu · Danh mục lệnh",
+    ""
+   ],
+   [
+    "m1",
+    "screen",
+    "SCR / 12 · Lệnh đang mở",
+    "HPG · Mua · LO 100"
+   ],
+   [
+    "m2",
+    "screen",
+    "SCR / 13 · Chi tiết lệnh",
+    "Khớp 0/100 · chờ"
+   ],
+   [
+    "d1",
+    "decision",
+    "Còn hiệu lực?",
+    ""
+   ],
+   [
+    "pexp",
+    "end",
+    "↩ Lệnh đã đóng",
+    ""
+   ],
+   [
+    "m3",
+    "screen",
+    "SCR / 14 · Sheet thao tác",
+    "Sửa giá · Huỷ lệnh"
+   ],
+   [
+    "d2",
+    "decision",
+    "Huỷ hay Sửa?",
+    ""
+   ],
+   [
+    "m4",
+    "screen",
+    "SCR / 15 · Sửa lệnh",
+    "Giá mới · KL mới"
+   ],
+   [
+    "d3",
+    "decision",
+    "Giá hợp lệ?",
+    ""
+   ],
+   [
+    "pfix",
+    "end",
+    "↩ Nhập lại giá",
+    ""
+   ],
+   [
+    "m5",
+    "screen",
+    "SCR / 16 · Xác nhận huỷ",
+    "Huỷ 1 phần / toàn bộ"
+   ],
+   [
+    "m6",
+    "screen",
+    "SCR / 17 · Đã sửa",
+    "Mã lệnh #A1234"
+   ],
+   [
+    "m7",
+    "screen",
+    "SCR / 18 · Đã huỷ",
+    "Không khớp"
+   ],
+   [
+    "e2",
+    "end",
+    "Kết thúc · Danh mục",
+    ""
+   ],
+   [
+    "p2b",
+    "end",
+    "↩ Về danh mục",
+    ""
+   ]
+  ],
+  "edges": [
+   [
+    "start",
+    "m1",
+    "Mở tab lệnh",
+    "a"
+   ],
+   [
+    "m1",
+    "m2",
+    "Chọn lệnh",
+    "a"
+   ],
+   [
+    "m2",
+    "d1",
+    "Thao tác",
+    "a"
+   ],
+   [
+    "d1",
+    "m3",
+    "YES",
+    "y"
+   ],
+   [
+    "d1",
+    "pexp",
+    "NO",
+    "n"
+   ],
+   [
+    "m3",
+    "d2",
+    "Chọn",
+    "a"
+   ],
+   [
+    "d2",
+    "m4",
+    "Sửa",
+    "a"
+   ],
+   [
+    "d2",
+    "m5",
+    "Huỷ",
+    "a"
+   ],
+   [
+    "m4",
+    "d3",
+    "Gửi sửa",
+    "a"
+   ],
+   [
+    "d3",
+    "m6",
+    "YES",
+    "y"
+   ],
+   [
+    "d3",
+    "pfix",
+    "NO",
+    "n"
+   ],
+   [
+    "m5",
+    "m7",
+    "Xác nhận",
+    "a"
+   ],
+   [
+    "m6",
+    "p2b",
+    "Xong",
+    "a"
+   ],
+   [
+    "m7",
+    "e2",
+    "Xong",
+    "a"
+   ]
+  ],
+  "pos": {
+   "start": [
+    0,
+    0
+   ],
+   "m1": [
+    1,
+    0
+   ],
+   "m2": [
+    2,
+    0
+   ],
+   "d1": [
+    3,
+    0
+   ],
+   "m3": [
+    4,
+    0
+   ],
+   "d2": [
+    5,
+    0
+   ],
+   "m5": [
+    6,
+    0
+   ],
+   "m7": [
+    7,
+    0
+   ],
+   "e2": [
+    8,
+    0
+   ],
+   "pexp": [
+    3,
+    1
+   ],
+   "m4": [
+    5,
+    1
+   ],
+   "d3": [
+    6,
+    1
+   ],
+   "m6": [
+    7,
+    1
+   ],
+   "p2b": [
+    8,
+    1
+   ],
+   "pfix": [
+    6,
+    2
+   ]
+  }
+ }
+}

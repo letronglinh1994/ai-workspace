@@ -1,0 +1,45 @@
+{
+  "project": "Tên dự án",
+  "title": "UX Research — <Flow/Module>",
+  "date": "YYYY-MM-DD",
+  "author": "",
+  "sourceLabel": "Nguồn Mobbin",
+  "flows": [
+    {
+      "id": "dat-lich",
+      "title": "Đặt lịch hẹn",
+      "description": "Mô tả ngắn: người dùng bắt đầu từ đâu, mất bao nhiêu bước, điểm khó chính.",
+      "screens": [
+        {
+          "img": "screenshots/01-app-flow-entry.webp",
+          "title": "Tên màn hình",
+          "desc": "Vai trò của màn hình trong flow (1 dòng)."
+        },
+        {
+          "img": "screenshots/02-app-flow-select.webp",
+          "title": "Tên màn hình",
+          "desc": "Vai trò của màn hình trong flow."
+        },
+        {
+          "img": "screenshots/03-app-flow-confirm.webp",
+          "title": "Tên màn hình",
+          "desc": "Vai trò của màn hình trong flow."
+        }
+      ],
+      "scoring": {
+        "user": { "score": 5, "note": "Dùng hằng ngày, giảm thao tác gọi điện/đi lại." },
+        "business": { "score": 5, "note": "Giảm tải hotline, tăng tỉ lệ lấp lịch." },
+        "technical": {
+          "score": 3,
+          "note": "Cần API khung giờ trống real-time, đồng bộ hai chiều.",
+          "confidence": "Ước lượng sơ bộ — chưa có tài liệu API."
+        }
+      },
+      "total": 4.3,
+      "decision": "Nên có trong MVP",
+      "placement": "Lịch hẹn hôm nay → Đặt lịch",
+      "reason": "Lý do 1–2 câu, nêu cả điểm mạnh và rủi ro.",
+      "minimalScope": "Chỉ đặt mới + xem lịch trong ngày; đổi/huỷ để sau."
+    }
+  ]
+}

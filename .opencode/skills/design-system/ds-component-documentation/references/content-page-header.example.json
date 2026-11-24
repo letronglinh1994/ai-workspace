@@ -1,0 +1,135 @@
+{
+ "stateKey": "State",
+ "description": "Item Header Filter là một ô lọc nằm trong Filter Bar của Page Header: nhãn 12/16 phía trên, giá trị 14/20 Medium phía dưới, mũi tên/mở lịch bên phải.\n\nCấu trúc: padding 10/12, gap 4, nền Surface, viền 1px #EDEDED, bo 0 (Default, Active) — riêng Focus bo 4 và cao hơn 2px.\n\n9 variant = Type (Date Picker · Time Picker · Dropdown) × State (Default · Active · Focus).\n\nMa trận tài liệu: 3 block theo Type × 1 hàng × 3 ô theo State = 9 ô.\n\nĐây là ô lọc, không phải form field: không có placeholder, không có notice lỗi, không có dấu * bắt buộc.\n\nKích thước: 301×60 (Default) · 306×60 (Active) · 306×62 (Focus). Chênh 5px giữa Default và Active là do mũi tên hiện khi có giá trị.",
+ "library": {
+  "titles": [
+   "3 kiểu",
+   "3 trạng thái",
+   "bo 0"
+  ],
+  "intro": "9 variant: 3 Type × 3 State. Không có Size — Page Header chỉ dùng một cỡ ô lọc.",
+  "style": "Type: Date Picker · Time Picker · Dropdown — khác nhau ở dòng giá trị và icon bên phải.",
+  "state": "State: Default (chưa chọn, nhãn xám) · Active (đã chọn, có mũi tên) · Focus (viền Primary #FDBD06, bo 4).",
+  "size": "301–306 × 60–62 · padding 10/12 · gap 4 · nhãn 12/16 Regular · giá trị 14/20 Medium."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng ô lọc Page Header",
+  "sub": "Ô lọc sai thường vì bị dùng như form field (có lỗi, có dấu *) hoặc vì mỗi ô một chiều rộng.",
+  "items": [
+   {
+    "title": "Ô lọc không có lỗi",
+    "body": "Không đặt notice, không đổi viền sang #CF1322, không thêm dấu * bắt buộc. Giá trị không hợp lệ thì chặn ở nút Áp dụng, không báo lỗi từng ô lọc."
+   },
+   {
+    "title": "Luôn hiện nhãn phía trên",
+    "body": "Nhãn nói ô đang lọc cái gì (\"Từ ngày\", \"Trạng thái\"); giá trị nằm dưới. Không dùng placeholder thay nhãn, không ẩn nhãn khi đã có giá trị."
+   },
+   {
+    "title": "Cùng chiều rộng trong một Filter Bar",
+    "body": "Các ô trong cùng một Filter Bar dùng chung chiều rộng (mặc định 301) và cùng State. Không trộn ô 301 với ô 380, không để một ô Focus trong khi ô khác Active."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện ô lọc · 3 kiểu · 3 trạng thái",
+  "sub": "Mỗi khối là một Type. Ba cột là 3 State: Default · Active · Focus. Bo 0, viền 1px #EDEDED — riêng Focus bo 4 và cao hơn 2px."
+ },
+ "typeKey": "Type",
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Date Picker",
+   "props": {
+    "Type": "Date Picker"
+   },
+   "title": "Date Picker — lọc theo ngày",
+   "desc": "Giá trị dạng dd/MM/yyyy, icon Calendar bên phải. Active khi đã có ngày; Focus khi lịch đang mở."
+  },
+  {
+   "type": "Time Picker",
+   "props": {
+    "Type": "Time Picker"
+   },
+   "title": "Time Picker — lọc theo giờ",
+   "desc": "Giá trị dạng HH:mm, icon Clock bên phải. Dùng cho khung giờ, ca làm, giờ cắt chuyến."
+  },
+  {
+   "type": "Dropdown",
+   "props": {
+    "Type": "Dropdown"
+   },
+   "title": "Dropdown — lọc theo danh sách",
+   "desc": "Giá trị là nhãn đã chọn, icon ChevronDown bên phải. Dùng cho trạng thái, tuyến, kho, đối tác."
+  }
+ ],
+ "gridStates": [
+  [
+   "Default",
+   "Active",
+   "Focus"
+  ],
+  [
+   "Default",
+   "Active",
+   "Focus"
+  ],
+  [
+   "Default",
+   "Active",
+   "Focus"
+  ]
+ ],
+ "stateLabels": {
+  "Default": "Default",
+  "Active": "Active",
+  "Focus": "Focus"
+ },
+ "stateDesc": {
+  "Default": "301×60 · nhãn 12/16 xám #8C8A88, giá trị placeholder 14/20 #BFBDBB, bo 0, viền #EDEDED.",
+  "Active": "306×60 · đã có giá trị, mũi tên hiện bên phải, bo 0, viền #FDBD06, chữ #1F1F1D.",
+  "Focus": "306×62 · đang mở bảng chọn: bo 4, viền #FDBD06, cao hơn 2px so với Default/Active."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh Filter Bar trong Page Header.",
+  "items": [
+   {
+    "title": "Chỉ instance, không dựng ô lọc bằng frame",
+    "body": "createInstance() từ set Item Header Filter (2163:13359) rồi set Type / State. Không tự vẽ khung 301×60 + 2 text. Nhãn và giá trị là text bên trong instance, không phải text rời đặt cạnh."
+   },
+   {
+    "title": "Không dùng ô lọc thay form field",
+    "body": "Không thêm notice lỗi, không dấu *, không trạng thái Disabled tuỳ tiện. Cần validate thì chặn ở nút \"Áp dụng\" của Filter Bar."
+   },
+   {
+    "title": "Bo 0 nhất quán, trừ Focus",
+    "body": "Default và Active bo 0; Focus bo 4 — đây là ngoại lệ có chủ đích trong set. Không tự đổi sang bo 8, không bo tròn cả Filter Bar."
+   },
+   {
+    "title": "Tối đa 4 ô lọc + 1 nút",
+    "body": "Filter Bar chứa tối đa 4 ô lọc và 1 nút Áp dụng (kèm \"Xoá lọc\" dạng Ghost). Nhiều hơn → gộp vào một Dropdown \"Bộ lọc nâng cao\", không kéo dài hàng lọc quá 1 dòng."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "Faders",
+   "TextAa",
+   "WarningCircle"
+  ],
+  "rules": [
+   "Cube",
+   "Ruler",
+   "ListChecks",
+   "ArrowsOutLineHorizontal"
+  ]
+ },
+ "slug": "page-header",
+ "doc": "8264:21104",
+ "ids": {
+  "library": "8264:21157",
+  "rules": "8264:21435",
+  "highlights": "8264:21131"
+ }
+}

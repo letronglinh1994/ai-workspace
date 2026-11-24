@@ -1,0 +1,237 @@
+{
+  "_comment": "Form Elements doc — Form Field set 8073:42809 (10 Type × 6 State × 3 Size, props Label/Required). Template frame 8244:34 on page 2035:2187.",
+  "description": "Form Field là khối nhập liệu chuẩn của hệ thống: một nhãn ở trên, một ô nhập ở dưới, và (chỉ khi lỗi hoặc thành công) một dòng thông báo.\n\nMột field gồm 3 lớp: label-row (nhãn + dấu * bắt buộc) · field (nền, viền 1px, bo 8, padding theo size) · notice (chỉ có ở Error/Success).\n\nHai thuộc tính boolean: Label (hiện/ẩn nhãn) và Required (dấu * đỏ).\n\nMa trận: 10 Type (Input · Email · Password · Search · Number · Currency · Select · Date · Time · Textarea) × 6 State (Default · Focused · Filled · Error · Success · Disabled) × 3 Size (40 · 32 · 28) = 180 variant.\n\nMọi màu đã bind token Components/Form/{State}/{Background|Border|Label|Value|Placeholder|Notice}; dấu * dùng Components/Form/Required.\n\nĐổi trạng thái bằng variant — không tự tô viền, không tự đổi màu chữ.",
+  "library": {
+    "titles": [
+      "10 kiểu",
+      "6 trạng thái",
+      "3 kích thước"
+    ],
+    "intro": "180 variant: 10 kiểu × 6 trạng thái × 3 kích thước, cộng 2 thuộc tính Label và Required.",
+    "style": "10 kiểu theo dữ liệu: văn bản · email · mật khẩu · tìm kiếm · số · tiền · danh sách · ngày · giờ · nhiều dòng.",
+    "state": "6 trạng thái: Default · Focused · Filled · Error · Success · Disabled. Lỗi chỉ đổi viền và notice.",
+    "size": "3 kích thước: 40px cho form chính · 32px cho form phụ, filter · 28px cho ô inline trong bảng."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Form Field",
+    "sub": "Form là nơi người dùng gõ dữ liệu thật — sai một quy tắc là sai dữ liệu, không chỉ sai giao diện.",
+    "items": [
+      {
+        "title": "Một nhãn, một field, nhãn ở trên",
+        "body": "Nhãn luôn nằm trên ô nhập, viết dạng danh từ ngắn (Email address, Booking title). Placeholder chỉ là ví dụ định dạng, không thay nhãn: khi field đã có giá trị, placeholder biến mất và ngữ cảnh cũng mất theo."
+      },
+      {
+        "title": "Lỗi chỉ đổi viền và notice",
+        "body": "Error/Success chỉ đổi màu viền 1px và thêm dòng notice bên dưới. Nền, nhãn và giá trị vẫn dùng token chuẩn để người dùng đọc được dữ liệu đã nhập — không tô nền đỏ, không đổi màu chữ nhập."
+      },
+      {
+        "title": "Cao khoá theo Size, ngang FILL",
+        "body": "Chiều cao 40/32/28, padding, bo 8 và cỡ chữ đã khoá trong variant. Chiều ngang luôn FILL theo cột form — không set width cố định, không kéo giãn chiều cao để nhồi nội dung."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Form Field · 10 kiểu · 6 trạng thái",
+    "sub": "Mỗi khối là một Type. Hai hàng đầu có nhãn (Label = true), hai hàng sau ẩn nhãn (Label = false). Cột chia 2 nhóm: 3 trạng thái nền tảng và 3 trạng thái phản hồi."
+  },
+  "propsBase": {
+    "Size": "40px"
+  },
+  "rowProps": [
+    {
+      "Label": "true"
+    },
+    {
+      "Label": "true"
+    },
+    {
+      "Label": "false"
+    },
+    {
+      "Label": "false"
+    }
+  ],
+  "gridStates": [
+    [
+      "Default",
+      "Focused",
+      "Filled"
+    ],
+    [
+      "Error",
+      "Success",
+      "Disabled"
+    ],
+    [
+      "Default",
+      "Focused",
+      "Filled"
+    ],
+    [
+      "Error",
+      "Success",
+      "Disabled"
+    ]
+  ],
+  "stateLabels": {
+    "Default": "Default",
+    "Focused": "Focused",
+    "Filled": "Filled",
+    "Error": "Error",
+    "Success": "Success",
+    "Disabled": "Disabled"
+  },
+  "stateDesc": {
+    "Default": "Nền #FFFFFF, viền #BFBDBB, placeholder #BFBDBB. Chưa nhập, chưa focus.",
+    "Focused": "Viền #FDBD06 1px, value #1F1F1D. Đang focus bằng chuột hoặc bàn phím.",
+    "Filled": "Viền #D6D6D6, value #1F1F1D. Đã có dữ liệu hợp lệ.",
+    "Error": "Viền #CF1322 + notice #CF1322. Nhãn và value giữ màu chuẩn.",
+    "Success": "Viền #237804 + notice #237804. Xác nhận sau khi validate.",
+    "Disabled": "Nền #EDEDED, viền #E8E6E4, chữ #8C8A88. Không focus, không nhập."
+  },
+  "blocks": [
+    {
+      "type": "Input",
+      "title": "Input — văn bản một dòng",
+      "desc": "Dữ liệu ngắn, tự do: tên, tiêu đề, mã. Không icon, một dòng, luôn có nhãn ở trên và placeholder là ví dụ."
+    },
+    {
+      "type": "Email Input",
+      "title": "Email Input — địa chỉ email",
+      "desc": "Icon phong bì, bàn phím email, validate định dạng. Dùng cho email liên hệ hoặc email tài khoản."
+    },
+    {
+      "type": "Password Input",
+      "title": "Password Input — mật khẩu",
+      "desc": "Icon mắt để hiện/ẩn. Mặc định luôn che; kèm quy tắc độ mạnh ngay dưới field nếu cần."
+    },
+    {
+      "type": "Search Input",
+      "title": "Search Input — tìm kiếm",
+      "desc": "Kính lúp bên trái, nút xoá bên phải. Khi nằm trong toolbar đã có ngữ cảnh thì được phép ẩn nhãn."
+    },
+    {
+      "type": "Number Input",
+      "title": "Number Input — số lượng",
+      "desc": "Nút − và + hai bên. Dùng cho số nguyên nhỏ cần tăng giảm nhanh; số lớn hoặc thập phân dùng Input."
+    },
+    {
+      "type": "Currency Input",
+      "title": "Currency Input — tiền tệ",
+      "desc": "Tiền tố $ và định dạng thập phân. Chỉ nhận số; hiển thị đúng định dạng khi rời field, không nhận ký tự khác."
+    },
+    {
+      "type": "Select",
+      "title": "Select — chọn một trong danh sách",
+      "desc": "Danh sách đóng, có icon caret. Dùng khi số lựa chọn ≥ 4 và người dùng không cần gõ để tìm."
+    },
+    {
+      "type": "Date Input",
+      "title": "Date Input — ngày",
+      "desc": "Icon lịch, mở date picker. Định dạng hiển thị theo locale (Aug 18, 2026); giá trị lưu là ISO."
+    },
+    {
+      "type": "Time Input",
+      "title": "Time Input — giờ",
+      "desc": "Icon đồng hồ, mở time picker. Luôn kèm AM/PM hoặc 24h theo locale — không trộn hai định dạng trong một form."
+    },
+    {
+      "type": "Textarea",
+      "title": "Textarea — nhiều dòng",
+      "desc": "Ô cao 80px cho văn bản dài: mô tả, ghi chú, nội dung. Không dùng cho dữ liệu một dòng."
+    }
+  ],
+  "sizes": {
+    "sectionTitle": "Các kích thước · 3 Size",
+    "sectionSub": "Cao 40/32/28 cùng padding, cỡ chữ và bo 8 đã khoá trong component. Chiều ngang FILL theo cột form; nhãn luôn ở trên.",
+    "blockTitle": "3 kích thước × 2 dạng nhãn",
+    "blockSub": "Hàng trên có nhãn (Label = true), hàng dưới ẩn nhãn (Label = false) cho filter bar và ô trong bảng.",
+    "sizeKey": "Size",
+    "propsBase": {
+      "Type": "Input",
+      "State": "Default"
+    },
+    "props": [
+      {
+        "Label": "true"
+      },
+      {
+        "Label": "false"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "size": "40px",
+          "name": "40px",
+          "desc": "Cao 40 · padding 9/12 · nhãn 14/20 Medium · value 14/20 · bo 8. Dùng cho form chính, dialog."
+        },
+        {
+          "size": "32px",
+          "name": "32px",
+          "desc": "Cao 32 · padding 5/10 · chữ 13/20 · bo 8. Dùng cho form phụ, filter, panel hẹp."
+        },
+        {
+          "size": "28px",
+          "name": "28px",
+          "desc": "Cao 28 · padding 5/8 · chữ 12/16 · bo 8. Dùng inline trong ô bảng, hàng cấu hình."
+        }
+      ],
+      [
+        {
+          "size": "40px",
+          "name": "40px · không nhãn",
+          "desc": "Ô cao 40, không nhãn · padding 9/12 · value 14/20. Dùng trong toolbar đã có nhãn ngoài."
+        },
+        {
+          "size": "32px",
+          "name": "32px · không nhãn",
+          "desc": "Ô cao 32, không nhãn · padding 5/10 · value 13/20. Cho filter bar nhiều trường."
+        },
+        {
+          "size": "28px",
+          "name": "28px · không nhãn",
+          "desc": "Ô cao 28, không nhãn · padding 5/8 · value 12/16. Cho ô nhập trong dòng bảng."
+        }
+      ]
+    ],
+    "instanceSizing": "FILL"
+  },
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi AI sinh form. Vi phạm một trong bốn → coi như sai spec và phải sửa lại.",
+    "items": [
+      {
+        "title": "Chỉ dùng instance, không vẽ khung input",
+        "body": "createInstance() từ set Components/Form Field (8073:42809) rồi set property Type / State / Size / Label / Required. Không dựng frame + rectangle + text để giả lập ô nhập; không sửa fills, strokes, cornerRadius trên instance. Màu sai → sửa token Components/Form/* trong collection Themes."
+      },
+      {
+        "title": "Chọn Type theo dữ liệu, không theo hình thức",
+        "body": "Input = văn bản ngắn · Email/Password = tài khoản · Search = lọc · Number/Currency = số và tiền · Select = danh sách đóng · Date/Time = ngày giờ · Textarea = nhiều dòng. Cấm dùng Input cho dữ liệu có danh sách; cấm Textarea cho dữ liệu một dòng."
+      },
+      {
+        "title": "Trạng thái phải thật, lỗi phải kèm thông báo",
+        "body": "Error/Success luôn có dòng notice và chỉ đổi ở viền + notice; không tô nền đỏ, không đổi màu value. Disabled là variant thật, không giả lập bằng opacity. Focused chỉ dùng khi field thực sự được focus."
+      },
+      {
+        "title": "Ngang FILL, cao khoá, nhãn ở trên",
+        "body": "Field luôn FILL theo container (không set width cố định), chiều cao lấy từ Size (40/32/28). Nhãn ở trên, Required = dấu * đỏ, mỗi field một nhãn; placeholder chỉ là ví dụ định dạng, không thay nhãn."
+      }
+    ]
+  },
+  "icons": {
+    "page": "2035:2184",
+    "highlights": [
+      "TextAa",
+      "WarningCircle",
+      "Ruler"
+    ],
+    "rules": [
+      "Cube",
+      "ListDashes",
+      "Faders",
+      "ArrowsOutLineHorizontal"
+    ]
+  },
+  "instanceSizing": "FILL"
+}

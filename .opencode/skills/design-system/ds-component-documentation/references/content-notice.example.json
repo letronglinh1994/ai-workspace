@@ -1,0 +1,121 @@
+{
+  "stateKey": "Type",
+  "description": "Notice là thông báo nổi (toast / popover / card nhỏ) xuất hiện sau một hành động và tự ẩn hoặc có nút đóng — khác Alert ở chỗ Alert đứng yên trong trang.\n\nCấu trúc: khung bo 12, nền Surface, viền 1px #EDEDED, padding 16, gap 12; tiêu đề 14/20 Medium, mô tả 12/16 Regular.\n\n5 kiểu theo Type: Status (cập nhật trạng thái) · Social (hoạt động của người khác) · Action (cần phản hồi, có 2 nút) · Error (sự cố) · Minimal (một dòng + link).\n\nKích thước: Status 380×90 · Social 340×147 · Action 340×114 · Error 392×165 · Minimal 380×60 — khác nhau vì nội dung khác nhau, không phải vì có size tuỳ chọn.\n\nMa trận tài liệu: 1 block, 5 hàng — mỗi hàng một Type, đủ toàn bộ set.\n\nMàu: icon Error #CF1322 (Red/600), nhãn và mã lỗi #A8071A (Red/700) — một hệ đỏ duy nhất, không trộn #F5222D; các Type khác icon #1F1F1D (Status dùng #389E0D). Không đổi nền.",
+  "library": {
+    "titles": [
+      "5 kiểu",
+      "1 kích thước",
+      "nền Surface"
+    ],
+    "intro": "5 variant = 5 Type, không có Size/State riêng — nội dung quyết định chiều cao.",
+    "style": "Type: Status · Social · Action · Error · Minimal. Chọn theo việc đang xảy ra, không theo sở thích.",
+    "state": "Mọi Type dùng chung nền Surface #FFFFFF + viền #EDEDED; chỉ icon và tiêu đề đổi màu theo nghĩa.",
+    "size": "Không có tham số size: 380×90 · 340×147 · 340×114 · 392×165 · 380×60 tương ứng 5 Type."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Notice",
+    "sub": "Notice sai thường vì dùng nó thay Alert (thông báo quan trọng trôi mất) hoặc nhồi 3 hành động vào một toast.",
+    "items": [
+      {
+        "title": "Một thông báo, một việc",
+        "body": "Mỗi Notice chỉ nói một việc đã xảy ra; có hành động thì tối đa 2 nút (Action) và luôn có đường đóng. Không gộp \"đã lưu + đã gửi mail + đã đồng bộ\" vào một toast."
+      },
+      {
+        "title": "Tự ẩn 4–6 giây, trừ Error",
+        "body": "Status / Social / Minimal tự ẩn sau 4–6 giây. Error và Action phải đứng yên cho tới khi người dùng đóng, vì bỏ lỡ là mất dữ liệu hoặc mất quyết định."
+      },
+      {
+        "title": "Không dùng Notice cho lỗi form",
+        "body": "Lỗi của một field thuộc về Form Field (notice bên dưới field). Lỗi chặn cả trang thuộc về Alert. Notice chỉ dành cho kết quả của một hành động vừa xong."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Notice · 5 kiểu",
+    "sub": "Mỗi hàng là một Type, xếp theo tần suất dùng: Status → Social → Action → Error → Minimal. Chiều rộng lấy theo nội dung mẫu, không phải giới hạn cứng."
+  },
+  "typeKey": false,
+  "instanceSizing": "FIXED",
+  "blocks": [
+    {
+      "type": "Notice",
+      "props": {},
+      "title": "Notice — 5 kiểu theo Type",
+      "desc": "Năm hàng: Status · Social · Action · Error · Minimal. Cùng nền Surface, cùng bo 12, cùng padding 16; khác nhau ở icon, bố cục và số nút."
+    }
+  ],
+  "gridStates": [
+    [
+      "Status"
+    ],
+    [
+      "Social"
+    ],
+    [
+      "Action"
+    ],
+    [
+      "Error"
+    ],
+    [
+      "Minimal"
+    ]
+  ],
+  "stateLabels": {
+    "Status": "Status",
+    "Social": "Social",
+    "Action": "Action",
+    "Error": "Error",
+    "Minimal": "Minimal"
+  },
+  "stateDesc": {
+    "Status": "380×90 · icon 20 + tiêu đề 14/20 Medium + mô tả 12/16. Dùng sau khi lưu, cập nhật, đồng bộ xong.",
+    "Social": "340×147 · avatar 40 + tên 14/20 Medium + hành động + thời gian 12/16. Dùng cho hoạt động của người khác.",
+    "Action": "340×114 · tiêu đề + mô tả + 2 nút (Chấp nhận / Từ chối). Bắt buộc có nút đóng, không tự ẩn.",
+    "Error": "392×165 · icon lỗi #CF1322 + tiêu đề + mô tả + mã lỗi. Không tự ẩn; luôn kèm cách xử lý.",
+    "Minimal": "380×60 · một dòng 14/20 + link \"Xem chi tiết\". Nhẹ nhất, tự ẩn sau 4 giây."
+  },
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Notice. Vi phạm một trong bốn → coi như sai spec.",
+    "items": [
+      {
+        "title": "Chỉ instance, không vẽ lại khung",
+        "body": "createInstance() từ set Notice (2200:18212) rồi set Type. Không tự dựng card trắng bo 12 + icon. Icon bên trong là Phosphor Regular 20; muốn đổi icon thì đổi trong instance, không vẽ vector mới."
+      },
+      {
+        "title": "Chọn Type theo việc, không theo màu",
+        "body": "Status = trạng thái vừa đổi · Social = người khác vừa làm gì · Action = cần trả lời · Error = sự cố · Minimal = một dòng. Không dùng Error cho validate field, không dùng Social cho thông báo hệ thống."
+      },
+      {
+        "title": "Tối đa 2 nút, luôn có đường đóng",
+        "body": "Action tối đa 2 nút và phải có nút đóng. Status/Social/Minimal không có nút, chỉ link. Không đặt 3 nút, không đặt nút chính màu Primary ở Notice — Primary chỉ dành cho Alert/Dialog."
+      },
+      {
+        "title": "Không thay đổi kích thước tự do",
+        "body": "Chiều rộng lấy theo mẫu 340–392; không kéo rộng bằng cột bảng, không đặt chiều cao cố định. Nội dung dài → rút còn 1 dòng + link, hoặc chuyển sang trang chi tiết."
+      }
+    ]
+  },
+  "icons": {
+    "page": "2035:2184",
+    "highlights": [
+      "BellRinging",
+      "Timer",
+      "WarningCircle"
+    ],
+    "rules": [
+      "Cube",
+      "Megaphone",
+      "TextAa",
+      "ListChecks"
+    ]
+  },
+  "slug": "notice",
+  "doc": "8248:168773",
+  "ids": {
+    "library": "8248:168826",
+    "rules": "8248:168865",
+    "highlights": "8248:168800"
+  }
+}

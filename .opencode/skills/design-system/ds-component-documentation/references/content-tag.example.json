@@ -1,0 +1,245 @@
+{
+ "_comment": "Tag doc — set Tag 2062:96 (108 variant = 3 Style × 9 Color × 2 Type × 2 Size). Frame 8255:34 on page 2035:2188. Blocks = Style, rows = Type × Size, cells = Color.",
+ "description": "Tag là nhãn một dòng để đánh dấu trạng thái, phân loại hoặc bộ lọc. Không có icon mặc định, không bấm được, không chứa nhiều dòng.\n\nCấu trúc: khung (nền + viền theo Style, bo 4 hoặc 8) + chữ 12/16 Medium, gap 4 nếu có icon.\n\nKích thước: Medium cao 24 (pad 4/8) cho bảng và danh sách · Small cao 20 (pad 2/6) cho ô chật, hàng dày.\n\n108 variant = Style (Soft · Solid · Filled) × Color (9) × Type (Square bo 4 · Rounded bo 8) × Size (Medium · Small).\n\nMa trận tài liệu: 3 block theo Style × 4 hàng (Square 24 · Square 20 · Rounded 24 · Rounded 20) × 9 màu = 108 ô — đủ toàn bộ set.\n\nTag trong field Multi Select / Filter là instance Tag (Soft · Default · Square · Medium) — cùng set này, không phải component riêng.\n\nMàu đã bind token Components/Tag/* (theo bảng màu chung với Alert và Notice). Muốn đổi màu → sửa token, không sửa hex trong instance.",
+ "library": {
+  "titles": [
+   "3 kiểu",
+   "9 màu",
+   "2 dạng × 2 cỡ"
+  ],
+  "intro": "108 variant: 3 Style × 9 Color × 2 Type × 2 Size.",
+  "style": "Style: Soft (nền nhạt + viền 1px) · Solid (nền đậm, chữ trắng) · Filled (nền nhạt, không viền).",
+  "state": "Color: Default · Blue · Green · Orange · Red · Purple · Teal · Yellow · Brown — dùng chung bảng màu với Alert, Notice.",
+  "size": "Type: Square bo 4 · Rounded bo 8. Size: Medium 24 (pad 4/8, chữ 12/16) · Small 20 (pad 2/6, chữ 12/16)."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Tag",
+  "sub": "Tag sai thường không phải vì màu, mà vì dùng sai kiểu (Solid quá nhiều), sai cỡ hoặc biến tag thành nút bấm.",
+  "items": [
+   {
+    "title": "Soft là mặc định",
+    "body": "Mặc định dùng Soft. Solid chỉ khi cần 1 tag duy nhất nổi bật (trạng thái khẩn cấp, badge đếm). Filled khi tag nằm trong khối đã có viền — tránh viền lồng viền."
+   },
+   {
+    "title": "Một tag một ý, tối đa 2–3 cái",
+    "body": "Mỗi tag là một nhãn ngắn ≤ 2 từ. Trong một ô bảng tối đa 2 tag rồi tới chip +N; không xếp 4–5 tag cùng hàng vì hàng sẽ cao và mất nhịp."
+   },
+   {
+    "title": "Cỡ và bo góc theo bối cảnh",
+    "body": "Medium (24) cho bảng, danh sách, filter bar. Small (20) cho ô chật, hàng dày, tag trong field 28px. Square trong bảng (thẳng hàng với ô), Rounded trong field và chip."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Tag · 3 kiểu · 9 màu",
+  "sub": "Mỗi khối là một Style. Bốn hàng: Square 24 · Square 20 · Rounded 24 · Rounded 20. Chín cột là 9 màu, giữ nguyên thứ tự trong set."
+ },
+ "typeKey": false,
+ "stateKey": "Color",
+ "instanceSizing": "HUG",
+ "blocks": [
+  {
+   "type": "Soft",
+   "props": {
+    "Style": "Soft"
+   },
+   "title": "Soft — nền nhạt + viền 1px",
+   "desc": "Nền nhạt theo màu, viền 1px cùng tông đậm hơn, chữ đậm. Mặc định cho hầu hết trường hợp: trạng thái, phân loại, bộ lọc.",
+   "stateDesc": {
+    "Default": "Nền #F2F2F0 · chữ #434341 · viền #D6D6D6",
+    "Blue": "Nền #E6F4FF · chữ #0958D9 · viền #91CAFF",
+    "Green": "Nền #F6FFED · chữ #389E0D · viền #389E0D",
+    "Orange": "Nền #FFF7E6 · chữ #D46B08 · viền #FFD591",
+    "Red": "Nền #FFF1F0 · chữ #F5222D · viền #F5222D",
+    "Purple": "Nền #F9F0FF · chữ #531DAB · viền #D3ADF7",
+    "Teal": "Nền #E6FFFB · chữ #08979C · viền #87E8DE",
+    "Yellow": "Nền #FFFCF3 · chữ #987104 · viền #FEE59B",
+    "Brown": "Nền #FFFCF3 · chữ #CA9705 · viền #FEE59B"
+   }
+  },
+  {
+   "type": "Solid",
+   "props": {
+    "Style": "Solid"
+   },
+   "title": "Solid — nền đậm, chữ trắng",
+   "desc": "Nền đậm đúng màu, chữ trắng, không viền. Chỉ dùng khi cần tag nổi bật trên nền sáng và số lượng tag ít (1–2).",
+   "stateDesc": {
+    "Default": "Nền #434341 · chữ #FFFFFF · không viền",
+    "Blue": "Nền #0958D9 · chữ #FFFFFF · không viền",
+    "Green": "Nền #389E0D · chữ #FFFFFF · không viền",
+    "Orange": "Nền #CA9705 · chữ #FFFFFF · không viền",
+    "Red": "Nền #F5222D · chữ #FFFFFF · không viền",
+    "Purple": "Nền #722ED1 · chữ #FFFFFF · không viền",
+    "Teal": "Nền #13C2C2 · chữ #FFFFFF · không viền",
+    "Yellow": "Nền #FDBD06 · chữ #FFFFFF · không viền",
+    "Brown": "Nền #9A5425 · chữ #FFFFFF · không viền"
+   }
+  },
+  {
+   "type": "Filled",
+   "props": {
+    "Style": "Filled"
+   },
+   "title": "Filled — nền nhạt, không viền",
+   "desc": "Nền nhạt như Soft nhưng bỏ viền. Dùng khi tag nằm trong khối đã có viền riêng (bảng, card) để không sinh viền lồng viền.",
+   "stateDesc": {
+    "Default": "Nền #F2F2F0 · chữ #434341 · không viền",
+    "Blue": "Nền #E6F4FF · chữ #0958D9 · không viền",
+    "Green": "Nền #F6FFED · chữ #389E0D · không viền",
+    "Orange": "Nền #FFF7E6 · chữ #D46B08 · không viền",
+    "Red": "Nền #FFF1F0 · chữ #F5222D · không viền",
+    "Purple": "Nền #F9F0FF · chữ #531DAB · không viền",
+    "Teal": "Nền #E6FFFB · chữ #08979C · không viền",
+    "Yellow": "Nền #FFFCF3 · chữ #987104 · không viền",
+    "Brown": "Nền #FFFCF3 · chữ #CA9705 · không viền"
+   }
+  }
+ ],
+ "gridStates": [
+  [
+   "Default",
+   "Blue",
+   "Green",
+   "Orange",
+   "Red",
+   "Purple",
+   "Teal",
+   "Yellow",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Blue",
+   "Green",
+   "Orange",
+   "Red",
+   "Purple",
+   "Teal",
+   "Yellow",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Blue",
+   "Green",
+   "Orange",
+   "Red",
+   "Purple",
+   "Teal",
+   "Yellow",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Blue",
+   "Green",
+   "Orange",
+   "Red",
+   "Purple",
+   "Teal",
+   "Yellow",
+   "Brown"
+  ]
+ ],
+ "rowProps": [
+  {
+   "Type": "Square",
+   "Size": "Medium"
+  },
+  {
+   "Type": "Square",
+   "Size": "Small"
+  },
+  {
+   "Type": "Rounded",
+   "Size": "Medium"
+  },
+  {
+   "Type": "Rounded",
+   "Size": "Small"
+  }
+ ],
+ "stateLabels": {
+  "Default": "Default",
+  "Blue": "Blue",
+  "Green": "Green",
+  "Orange": "Orange",
+  "Red": "Red",
+  "Purple": "Purple",
+  "Teal": "Teal",
+  "Yellow": "Yellow",
+  "Brown": "Brown"
+ },
+ "stateDesc": {
+  "Soft": {
+   "Default": "Nền #F2F2F0 · chữ #434341 · viền #D6D6D6",
+   "Blue": "Nền #E6F4FF · chữ #0958D9 · viền #91CAFF",
+   "Green": "Nền #F6FFED · chữ #389E0D · viền #389E0D",
+   "Orange": "Nền #FFF7E6 · chữ #D46B08 · viền #FFD591",
+   "Red": "Nền #FFF1F0 · chữ #F5222D · viền #F5222D",
+   "Purple": "Nền #F9F0FF · chữ #531DAB · viền #D3ADF7",
+   "Teal": "Nền #E6FFFB · chữ #08979C · viền #87E8DE",
+   "Yellow": "Nền #FFFCF3 · chữ #987104 · viền #FEE59B",
+   "Brown": "Nền #FFFCF3 · chữ #CA9705 · viền #FEE59B"
+  },
+  "Solid": {
+   "Default": "Nền #434341 · chữ #FFFFFF · không viền",
+   "Blue": "Nền #0958D9 · chữ #FFFFFF · không viền",
+   "Green": "Nền #389E0D · chữ #FFFFFF · không viền",
+   "Orange": "Nền #CA9705 · chữ #FFFFFF · không viền",
+   "Red": "Nền #F5222D · chữ #FFFFFF · không viền",
+   "Purple": "Nền #722ED1 · chữ #FFFFFF · không viền",
+   "Teal": "Nền #13C2C2 · chữ #FFFFFF · không viền",
+   "Yellow": "Nền #FDBD06 · chữ #FFFFFF · không viền",
+   "Brown": "Nền #9A5425 · chữ #FFFFFF · không viền"
+  },
+  "Filled": {
+   "Default": "Nền #F2F2F0 · chữ #434341 · không viền",
+   "Blue": "Nền #E6F4FF · chữ #0958D9 · không viền",
+   "Green": "Nền #F6FFED · chữ #389E0D · không viền",
+   "Orange": "Nền #FFF7E6 · chữ #D46B08 · không viền",
+   "Red": "Nền #FFF1F0 · chữ #F5222D · không viền",
+   "Purple": "Nền #F9F0FF · chữ #531DAB · không viền",
+   "Teal": "Nền #E6FFFB · chữ #08979C · không viền",
+   "Yellow": "Nền #FFFCF3 · chữ #987104 · không viền",
+   "Brown": "Nền #FFFCF3 · chữ #CA9705 · không viền"
+  }
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Tag. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Chỉ instance, không vẽ lại tag",
+    "body": "createInstance() từ set Tag (2062:96) rồi set Style / Color / Type / Size. Không tự vẽ hình chữ nhật bo góc + text để làm tag. Màu sai → sửa token Components/Tag/*, không set hex trực tiếp."
+   },
+   {
+    "title": "Chữ 12/16, không xuống dòng",
+    "body": "Tag luôn một dòng, chữ 12/16 Medium, cắt bằng ellipsis nếu dài. Không tăng chiều cao tag, không dùng 2 dòng, không đổi font weight sang Regular/Bold."
+   },
+   {
+    "title": "Đúng cặp Style và bối cảnh",
+    "body": "Soft mặc định · Solid chỉ 1 tag nhấn · Filled khi đã có khung viền bao ngoài. Không trộn Soft và Solid trong cùng một danh sách, không dùng Solid cho 5–6 tag cạnh nhau."
+   },
+   {
+    "title": "Màu phải mang nghĩa",
+    "body": "Red = lỗi/khẩn · Green = hoàn tất · Orange = chờ · Blue = thông tin · Purple/Teal/Brown = phân loại. Không dùng màu tuỳ ý để trang trí, không dùng quá 4 màu trong một bảng."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "Tag",
+   "TextT",
+   "FrameCorners"
+  ],
+  "rules": [
+   "Cube",
+   "TextAa",
+   "Palette",
+   "ListChecks"
+  ]
+ }
+}

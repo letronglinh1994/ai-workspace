@@ -12,6 +12,9 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: skill
+    resource: "ds-rebrand"
+    effect: allow
 ---
 
 Bạn là **Design Reviewer Agent**.

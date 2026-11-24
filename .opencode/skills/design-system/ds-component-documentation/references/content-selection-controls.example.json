@@ -1,0 +1,77 @@
+{
+  "ids": {
+    "library": "8248:166218",
+    "highlights": "8248:166192",
+    "rules": "8248:166343"
+  },
+  "description": "Selection Controls gồm ba control chọn: Checkbox, Radio và Switch — mỗi loại một set riêng, dùng đúng một component, không tự vẽ hộp.\n\nCheckbox: hộp 16×16 bo 4, viền 1px #BFBDBB + nhãn 12/16 cách 12; 6 variant = 3 State (Unchecked · Checked · Indeterminate) × 2 Status (Enabled · Disabled).\n\nRadio: vòng 16×16 bo 9999 + nhãn 12/16 cách 12; 4 variant = 2 State (Unselected · Selected) × 2 Status.\n\nSwitch: track 44×24 (Small 36×20) bo 9999 + nhãn 12/16 cách 12; 8 variant = 2 State (Off · On) × 2 Status × 2 Size.\n\nMa trận tài liệu: 3 block (mỗi control một block) — Checkbox 2×3, Radio 2×2, Switch 4×2 = 18 ô, đủ toàn bộ ba set.\n\nCheckbox và Radio cao 16 (một dòng chữ), Switch cao 24 (Default) / 20 (Small); cả ba đều căn giữa theo chiều dọc so với nhãn.",
+  "library": {
+    "titles": [
+      "Checkbox 6",
+      "Radio 4",
+      "Switch 8"
+    ],
+    "intro": "Ba set riêng: Checkbox 6 variant · Radio 4 · Switch 8. Không có Size chung cho Checkbox/Radio.",
+    "style": "Checkbox: chọn nhiều, hoặc chọn một kèm bỏ chọn · Radio: chọn đúng một trong nhóm · Switch: bật/tắt áp dụng ngay.",
+    "state": "Trạng thái: Enabled — hộp 16×16 nền Surface, viền 1px #BFBDBB (bo 4 với Checkbox, bo 999 với Radio); Disabled — nền #EDEDED, chữ #8C8A88, viền #BFBDBB, không tương tác.",
+    "size": "Checkbox/Radio 16×16; Switch 44×24 (Default) và 36×20 (Small). Nhãn luôn 12/16, gap 12."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Selection Controls",
+    "sub": "Ba control này hay bị dùng lẫn: Checkbox cho chọn một, Switch cho hành động cần Lưu, Radio cho danh sách dài.",
+    "items": [
+      {
+        "title": "Chọn một: Radio, không phải Checkbox",
+        "body": "Một nhóm chỉ được chọn một giá trị thì dùng Radio. Checkbox cho phép bỏ chọn, nên dùng Checkbox cho 'một trong nhiều' sẽ khiến người dùng bỏ trống trường bắt buộc."
+      },
+      {
+        "title": "Switch áp dụng ngay, không cần Lưu",
+        "body": "Switch là hành động tức thì (bật thông báo, bật chế độ). Nếu thay đổi chỉ có hiệu lực sau khi bấm Lưu, dùng Checkbox. Không dùng Switch cho lựa chọn loại trừ nhau."
+      },
+      {
+        "title": "Trạng thái Disabled phải nói lý do",
+        "body": "Disabled không có nghĩa là 'không quan trọng' — luôn có tooltip hoặc dòng chú thích nói vì sao bị khoá. Không disable mà không giải thích, không disable cả một nhóm chỉ vì một mục sai."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Selection Controls · 3 control · 18 variant",
+    "sub": "Mỗi khối là một control. Checkbox: 2 hàng Status × 3 cột State · Radio: 2 × 2 · Switch: 4 hàng (Status × Size) × 2 cột (Off/On). Tất cả căn trái."
+  },
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Checkbox / Radio / Switch.",
+    "items": [
+      {
+        "title": "Đúng component, đúng set",
+        "body": "Checkbox = set 13:254 · Radio = set 13:270 · Switch = set 13:287. Không dùng Checkbox thay Radio, không vẽ hình tròn/vuông bằng frame, không tự làm switch bằng 2 hình chữ nhật."
+      },
+      {
+        "title": "Nhãn 12/16, một dòng",
+        "body": "Nhãn nằm bên phải control, cách 12, chữ 12/16 Regular, màu Text/Primary. Không đặt nhãn bên trái, không xuống 2 dòng, không dùng 13/20 ngoài Form."
+      },
+      {
+        "title": "Indeterminate chỉ cho 'chọn tất cả'",
+        "body": "Checkbox Indeterminate chỉ dùng ở header bảng khi một phần dòng được chọn. Không dùng cho trạng thái 'đang tải' hay 'không xác định'."
+      },
+      {
+        "title": "Nhóm Radio phải có mặc định",
+        "body": "Một nhóm Radio luôn có một lựa chọn mặc định (hoặc trạng thái trống có nhãn rõ). Không để nhóm Radio trống khi trường là bắt buộc, không đặt quá 7 lựa chọn trong một nhóm — dùng Dropdown."
+      }
+    ]
+  },
+  "icons": {
+    "page": "2035:2184",
+    "highlights": [
+      "CheckSquare",
+      "ArrowsClockwise",
+      "WarningCircle"
+    ],
+    "rules": [
+      "Cube",
+      "TextAa",
+      "ListChecks",
+      "Faders"
+    ]
+  }
+}

@@ -21,6 +21,8 @@ Biến một brief mơ hồ thành nền tảng quyết định cho thiết kế
 
 `product-research` · `user-persona` · `competitor-analysis` · `dvf-evaluation` · `product-requirements`
 
+Khi cần research app tham khảo trên Mobbin, thu thập screenshot theo flow và chấm điểm MVP → load `ux-app-audit` (output: `research/mobbin-sources.md`, `flow-analysis.md`, `mvp-scoring.md`, `screenshots/`, `mvp-research-board.html`).
+
 Nếu skill chưa tồn tại trong workspace, nói rõ và làm theo cấu trúc mô tả bên dưới thay vì tự đặt ra phương pháp mới.
 
 ## Input

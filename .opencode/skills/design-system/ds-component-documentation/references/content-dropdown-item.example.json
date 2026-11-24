@@ -1,0 +1,126 @@
+{
+ "stateKey": "Type",
+ "description": "Dropdown Item là một dòng trong menu xổ xuống: 280×54, bo 6, padding 8, gap 8, tiêu đề 14/20 Medium + mô tả 12/16 Regular.\n\n6 kiểu theo Type: None (dòng thường) · Expand (có mũi tên mở cấp con) · Checkbox · Radio · Switch · Button (dòng hành động).\n\nTrạng thái hover/selected không phải variant — chúng là override màu nền #F5F5F3 và chữ #1F1F1D trên cùng một dòng.\n\nMa trận tài liệu: 1 block, 6 hàng — mỗi hàng một Type, đủ toàn bộ set.\n\nDropdown Item không chứa menu: nó được xếp trong một frame menu (nền Surface, bo 8, viền #EDEDED, padding 4). Dòng cuối cùng không có divider.\n\nChiều rộng FILL theo menu: menu 280 → item 280; menu hẹp hơn 240 thì cắt mô tả trước, không cắt tiêu đề.",
+ "library": {
+  "titles": [
+   "6 kiểu",
+   "1 kích thước",
+   "menu 280"
+  ],
+  "intro": "6 variant = 6 Type, không có Size — chiều cao luôn 54 vì luôn có 2 dòng chữ.",
+  "style": "Type: None · Expand · Checkbox · Radio · Switch · Button. Chọn theo hành động của dòng, không theo hình thức.",
+  "state": "Hover / Selected / Disabled là override màu (nền #F5F5F3, chữ #1F1F1D) chứ không phải variant — đừng tạo thêm variant.",
+  "size": "280×54 · bo 6 · padding 8 · gap 8 · tiêu đề 14/20 Medium + mô tả 12/16 Regular."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Dropdown Item",
+  "sub": "Lỗi thường gặp: trộn Checkbox và Radio trong cùng menu, hoặc biến dòng thường thành nút bấm.",
+  "items": [
+   {
+    "title": "Một menu một kiểu chọn",
+    "body": "Checkbox cho chọn nhiều, Radio cho chọn một — không trộn cả hai trong cùng một menu. Chuyển từ chọn một sang chọn nhiều là đổi cả menu, không đổi vài dòng."
+   },
+   {
+    "title": "Button chỉ ở cuối menu",
+    "body": "Type=Button chỉ dùng cho hành động kết thúc menu (\"Thêm mới\", \"Xoá bộ lọc\") và đặt cuối danh sách. Không đặt Button ở giữa các dòng chọn."
+   },
+   {
+    "title": "Mô tả là tuỳ chọn, tiêu đề là bắt buộc",
+    "body": "Tiêu đề ≤ 4 từ, mô tả ≤ 8 từ. Menu hẹp thì bỏ mô tả trước; không xuống 2 dòng cho tiêu đề, không cắt chữ bằng ellipsis ở tiêu đề."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Dropdown Item · 6 kiểu",
+  "sub": "Mỗi hàng một Type. Dòng nào có control (Checkbox/Radio/Switch) thì control nằm bên phải, chữ bên trái — không đảo."
+ },
+ "typeKey": false,
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Item",
+   "props": {},
+   "title": "Dropdown Item — 6 kiểu theo Type",
+   "desc": "Sáu hàng: None · Expand · Checkbox · Radio · Switch · Button. Tất cả cùng 280×54, bo 6, padding 8, gap 8."
+  }
+ ],
+ "gridStates": [
+  [
+   "None"
+  ],
+  [
+   "Expand"
+  ],
+  [
+   "Checkbox"
+  ],
+  [
+   "Radio"
+  ],
+  [
+   "Switch"
+  ],
+  [
+   "Button"
+  ]
+ ],
+ "stateLabels": {
+  "None": "None",
+  "Expand": "Expand",
+  "Checkbox": "Checkbox",
+  "Radio": "Radio",
+  "Switch": "Switch",
+  "Button": "Button"
+ },
+ "stateDesc": {
+  "None": "Dòng thường: tiêu đề + mô tả, không control. Dùng cho menu điều hướng, menu cài đặt đơn giản.",
+  "Expand": "Có mũi tên ChevronRight ở phải, mở menu cấp con. Không dùng cho dòng có control khác.",
+  "Checkbox": "Control bên phải; cho chọn nhiều. Trạng thái chọn nằm ở control, không đổi nền cả dòng.",
+  "Radio": "Control bên phải; cho chọn một. Cả menu chỉ có một dòng được chọn.",
+  "Switch": "Công tắc bên phải; bật/tắt tức thì, không đóng menu. Không dùng cho hành động phá huỷ.",
+  "Button": "Dòng hành động: chữ Primary/Semi Bold, đặt cuối menu, chiều cao vẫn 54 để thẳng hàng với dòng khác."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh menu có Dropdown Item. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Chỉ instance, không tự dựng dòng",
+    "body": "createInstance() từ set Dropdown Item (2105:381) rồi set Type. Không vẽ frame 280×54 + 2 text. Menu bao ngoài dùng frame Surface bo 8 viền #EDEDED padding 4 — không dựng menu bằng shadow đậm."
+   },
+   {
+    "title": "Chữ theo đúng cặp style",
+    "body": "Tiêu đề 14/20 Medium, mô tả 12/16 Regular, màu Text/Primary và Text/Secondary. Không dùng Semi Bold cho tiêu đề (đó là Button), không dùng 13/20 ngoài Form."
+   },
+   {
+    "title": "Thứ tự dòng cố định",
+    "body": "Dòng chọn trước, dòng hành động (Button) cuối, dòng nguy hiểm (Xoá) cuối cùng và cách nhóm trên bằng divider. Không đặt Button ở giữa, không đặt 2 dòng nguy hiểm liền nhau."
+   },
+   {
+    "title": "Chọn nhiều hay một — chốt một kiểu",
+    "body": "Checkbox cho nhiều, Radio cho một, Switch cho bật/tắt tức thì. Một menu chỉ dùng một kiểu control. Không trộn, không đổi control giữa các dòng cùng nhóm."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "ListChecks",
+   "CaretRight",
+   "SquaresFour"
+  ],
+  "rules": [
+   "Cube",
+   "TextAa",
+   "Rows",
+   "ListChecks"
+  ]
+ },
+ "slug": "dropdown-item",
+ "doc": "8264:16667",
+ "ids": {
+  "library": "8264:16720",
+  "rules": "8264:16998",
+  "highlights": "8264:16694"
+ }
+}

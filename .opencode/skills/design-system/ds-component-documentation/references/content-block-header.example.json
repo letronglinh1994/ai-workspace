@@ -1,0 +1,106 @@
+{
+ "stateKey": "Tab",
+ "description": "Block Header là phần đầu của mọi khối nội dung trong trang: tiêu đề 16/24 Semi Bold + mô tả 12/16 + vùng hành động bên phải.\n\nCấu trúc: padding 12/12/8/16, gap 10, nền Surface, viền dưới 1px #EDEDED (Tab=off), bo 0.\n\n2 variant theo Tab: off (cao 65, chỉ tiêu đề + mô tả) · on (cao 99, thêm hàng tab 34 bên dưới).\n\nMa trận tài liệu: 1 block, 2 hàng — off và on, đủ toàn bộ set.\n\nMọi khối trong hệ thống (Block tổng quan, bảng, KPI, biểu đồ) đều mở đầu bằng component này; không tự dựng header bằng text rời.\n\nKhối luôn nằm trên nền Background/Page; bản thân header dùng Background/Surface và một đường viền dưới — không dùng shadow.",
+ "library": {
+  "titles": [
+   "2 kiểu",
+   "1 khối",
+   "bo 0"
+  ],
+  "intro": "2 variant theo Tab: off (65) và on (99). Không có Size — chiều cao do có tab hay không.",
+  "style": "Tab=off: tiêu đề + mô tả + action, viền dưới 1px. Tab=on: thêm hàng tab 34 ngay dưới, cùng viền dưới.",
+  "state": "Tab đang chọn là override chữ/màu trên hàng tab, không phải variant thứ ba.",
+  "size": "680×65 (off) · 680×99 (on) · padding 12/12/8/16 · gap 10 · bo 0 theo DS Hải Vân."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Block Header",
+  "sub": "Block Header sai thường vì mỗi khối tự vẽ header một kiểu, làm cả trang lệch nhịp dọc.",
+  "items": [
+   {
+    "title": "Một khối, một header",
+    "body": "Mỗi khối nội dung có đúng một Block Header ở đầu. Không dùng tiêu đề rời bên trong block, không lặp tiêu đề ở cả header và bảng."
+   },
+   {
+    "title": "Action nằm bên phải, tối đa 3",
+    "body": "Vùng phải của header chỉ chứa 1 nút chính + tối đa 2 nút phụ/icon. Không đặt bộ lọc dài trong header — bộ lọc thuộc Filter Bar của khối."
+   },
+   {
+    "title": "Tab chỉ khi nội dung thật sự chia nhánh",
+    "body": "Dùng Tab=on khi khối có 2–5 nhóm nội dung ngang cấp. Không dùng tab để giả lập bộ lọc, không dùng tab cho 1 nhóm duy nhất."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Block Header · 2 kiểu",
+  "sub": "Hàng trên Tab=off (65) — header gọn; hàng dưới Tab=on (99) — header có hàng tab 34 bên dưới. Bo 0, viền dưới 1px #EDEDED."
+ },
+ "typeKey": false,
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Block",
+   "props": {},
+   "title": "Block Header — off & on",
+   "desc": "Hai hàng: Tab=off 680×65 và Tab=on 680×99. Cùng padding 12/12/8/16, gap 10, bo 0, viền dưới 1px #EDEDED."
+  }
+ ],
+ "gridStates": [
+  [
+   "off"
+  ],
+  [
+   "on"
+  ]
+ ],
+ "stateLabels": {
+  "off": "Tab = off",
+  "on": "Tab = on"
+ },
+ "stateDesc": {
+  "off": "680×65 · tiêu đề 16/24 Semi Bold + mô tả 12/16 + action bên phải. Dùng cho khối không có tab.",
+  "on": "680×99 · như trên + hàng tab 34 (tab chọn: chữ đậm + gạch chân 2px Primary). Tối đa 5 tab."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh khối nội dung. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Mọi khối mở bằng Block Header",
+    "body": "createInstance() từ set Block-header (6251:301542) rồi set Tab. Không tự dựng tiêu đề 16/24 + mô tả bằng text rời, không đặt tiêu đề khối bằng 14/20."
+   },
+   {
+    "title": "Bo 0, viền dưới, không shadow",
+    "body": "Header bo 0 (DS Hải Vân), nền Surface, viền dưới 1px #EDEDED, không shadow, không bo 8. Khối chứa nó nằm trên Background/Page và có viền bao ngoài."
+   },
+   {
+    "title": "Khoảng cách trong khối theo công thức",
+    "body": "Gap giữa header và nội dung = CEIL(Body_LH × CLAMP(0.5 + 0.5 × Body_FS/Title_FS, 0.5, 1)/4) × 4; với 16/24 và 12/16 ra 16. Không dùng 8 hay 24 cho khoảng này."
+   },
+   {
+    "title": "Tab tối đa 5, nhãn 1–2 từ",
+    "body": "Hàng tab chỉ chứa tab điều hướng trong khối. Không đặt filter/chip vào hàng tab, không quá 5 tab, không dùng tab khi chỉ có một nhóm nội dung."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "Rows",
+   "DotsThree",
+   "SquaresFour"
+  ],
+  "rules": [
+   "Cube",
+   "Ruler",
+   "TextAa",
+   "ListChecks"
+  ]
+ },
+ "slug": "block-header",
+ "doc": "8264:20199",
+ "ids": {
+  "library": "8264:20252",
+  "rules": "8264:20530",
+  "highlights": "8264:20226"
+ }
+}

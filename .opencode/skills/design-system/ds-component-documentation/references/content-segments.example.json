@@ -1,0 +1,138 @@
+{
+  "stateKey": "Size",
+  "description": "Segment là bộ chọn một-trong-N hiển thị cùng lúc (không mở menu): 2–5 ô bằng nhau, ô đang chọn có nền riêng.\n\nCấu trúc: khung bo 8, gap 4; mỗi ô là một button trong suốt, ô chọn được tô nền và chữ Semi Bold. Primary nền #FFFCF3 · Secondary nền #EDEDED · Outline viền 1px #D6D6D6 không nền — cả ba cùng một cấu trúc, chỉ khác màu nền khung.\n\n18 variant = Style (Primary · Secondary · Outline) × Size (Large 40 · Medium 32 · Small 28) × Shape (Square bo 8 · Round bo 999).\n\nMa trận tài liệu: 3 block theo Style × 2 hàng theo Shape × 3 ô theo Size = 18 ô.\n\nDùng khi cần so sánh nhanh 2–4 lựa chọn và còn chỗ; từ 5 lựa chọn trở lên hoặc nhãn dài → dùng Dropdown/Segment cuộn ngang.\n\nChữ trong ô: Large 14/20 Semi Bold · Medium 14/20 Semi Bold · Small 12/16 Semi Bold.",
+  "library": {
+    "titles": [
+      "3 kiểu",
+      "2 dạng",
+      "3 kích thước"
+    ],
+    "intro": "18 variant: 3 Style × 3 Size × 2 Shape.",
+    "style": "Style: Primary (nền #FFFCF3, ô chọn #FDBD06 chữ #0D0900) · Secondary (nền #EDEDED, ô chọn #333333 chữ trắng) · Outline (viền 1px #D6D6D6, không nền, ô chọn #333333 chữ trắng).",
+    "state": "Shape: Square bo 8 cho thanh lọc trong trang/bảng · Round bo 999 cho thanh lọc nổi trên ảnh hoặc trong toolbar.",
+    "size": "Size: Large 40 (ô 86×40, pad 9/19) · Medium 32 (ô 74×32, pad 5/13) · Small 28 (ô 55×28, pad 5/7)."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Segment",
+    "sub": "Segment sai thường vì nhồi quá nhiều lựa chọn, hoặc ô chọn không đủ tương phản với các ô còn lại.",
+    "items": [
+      {
+        "title": "2–5 lựa chọn, không hơn",
+        "body": "Segment chỉ thắng khi mọi lựa chọn nhìn thấy cùng lúc. Từ 6 lựa chọn trở lên, chiều rộng mỗi ô xuống dưới 60px và nhãn bắt đầu cắt — chuyển sang Dropdown."
+      },
+      {
+        "title": "Nhãn ngắn và cùng độ dài",
+        "body": "Mỗi nhãn 1–2 từ, các nhãn nên dài tương đương để các ô đều nhau. Không dùng câu, không dùng số + chữ dài, không xuống 2 dòng trong ô."
+      },
+      {
+        "title": "Chỉ một ô được chọn",
+        "body": "Segment là chọn một. Cần chọn nhiều → dùng chip/filter bar, không dùng Segment. Ô đang chọn luôn có nền Primary + chữ đậm; không dùng viền mảnh làm dấu hiệu chọn."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Segment · 3 kiểu · 2 dạng · 3 kích thước",
+    "sub": "Mỗi khối là một Style. Hàng trên Shape = Square (bo 8), hàng dưới Shape = Round (bo 999). Ba cột là 3 Size: Large · Medium · Small."
+  },
+  "typeKey": false,
+  "instanceSizing": "FIXED",
+  "blocks": [
+    {
+      "type": "Primary",
+      "props": {
+        "Style": "Primary"
+      },
+      "title": "Primary — nền vàng nhạt, ô chọn vàng",
+      "desc": "Nền #FFFCF3, ô đang chọn #FDBD06 chữ #0D0900. Mặc định cho thanh lọc chính trong trang."
+    },
+    {
+      "type": "Secondary",
+      "props": {
+        "Style": "Secondary"
+      },
+      "title": "Secondary — nền xám nhạt, ô chọn đậm",
+      "desc": "Nền #EDEDED, ô đang chọn #333333 chữ trắng. Dùng khi thanh lọc nằm trong khối đã có màu nhấn, hoặc cần nhẹ hơn Primary để không tranh với nút chính."
+    },
+    {
+      "type": "Outline",
+      "props": {
+        "Style": "Outline"
+      },
+      "title": "Outline — viền 1px, không nền",
+      "desc": "Nền trong suốt, viền 1px #D6D6D6, ô đang chọn #333333 chữ trắng; dùng trên nền ảnh hoặc nền màu để không tạo mảng trắng."
+    }
+  ],
+  "gridStates": [
+    [
+      "Large",
+      "Medium",
+      "Small"
+    ],
+    [
+      "Large",
+      "Medium",
+      "Small"
+    ]
+  ],
+  "rowProps": [
+    {
+      "Shape": "Square"
+    },
+    {
+      "Shape": "Round"
+    }
+  ],
+  "stateLabels": {
+    "Large": "Large 40",
+    "Medium": "Medium 32",
+    "Small": "Small 28"
+  },
+  "stateDesc": {
+    "Large": "Large 40: ô 86×40, pad 9/19, chữ 14/20 Semi Bold. Dùng cho toolbar chính, trang danh sách.",
+    "Medium": "Medium 32: ô 74×32, pad 5/13, chữ 14/20 Semi Bold. Dùng trong panel, filter bar cấp hai.",
+    "Small": "Small 28: ô 55×28, pad 5/7, chữ 12/16 Semi Bold. Dùng trong bảng, hàng cấu hình, toolbar hẹp."
+  },
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Segment. Vi phạm một trong bốn → coi như sai spec.",
+    "items": [
+      {
+        "title": "Chỉ instance, không vẽ lại thanh chọn",
+        "body": "createInstance() từ set Segment (2078:5526) rồi set Style / Size / Shape. Các ô bên trong là instance button — không tự vẽ frame bo 8 + text để làm ô chọn."
+      },
+      {
+        "title": "Số ô 2–5, nhãn 1–2 từ",
+        "body": "Không tạo Segment 6 ô, không đặt nhãn dài quá 2 từ, không xuống 2 dòng. Nếu nhãn dài hơn → đổi sang Dropdown, giữ nguyên vị trí và độ rộng."
+      },
+      {
+        "title": "Một Style cho một màn",
+        "body": "Mỗi màn chỉ dùng một Style Segment (Primary hoặc Secondary hoặc Outline). Không trộn Primary và Outline trong cùng một toolbar, không đổi Shape giữa hai Segment cạnh nhau."
+      },
+      {
+        "title": "Cỡ theo ngữ cảnh",
+        "body": "Large 40 cho toolbar chính · Medium 32 cho panel · Small 28 trong bảng. Không tự đặt cỡ 36/44 — chỉ 3 Size trong set, và không trộn 2 cỡ trong cùng một hàng."
+      }
+    ]
+  },
+  "icons": {
+    "page": "2035:2184",
+    "highlights": [
+      "SquaresFour",
+      "TextAa",
+      "Ruler"
+    ],
+    "rules": [
+      "Cube",
+      "ListChecks",
+      "Palette",
+      "Rows"
+    ]
+  },
+  "slug": "segments",
+  "doc": "8248:166526",
+  "ids": {
+    "library": "8248:166579",
+    "rules": "8248:166704",
+    "highlights": "8248:166553"
+  }
+}

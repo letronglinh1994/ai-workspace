@@ -21,10 +21,13 @@ Làm giao diện **hiểu được chuyển động**: khi nào cần animate, b
 
 `animation-principles` · `motion-design` · `micro-interactions` · `interaction-specifications`
 
-## Input
+## Input — đọc theo đúng thứ tự
 
-- `projects/<slug>/ui/screens/` (điểm cần chuyển động)
-- `projects/<slug>/design-system/tokens.md` (duration/easing token nếu có)
+1. `projects/<slug>/AGENTS.md` → trường `design_system` (không có → `my-design-system`).
+2. `design-systems/registry.md` → xác nhận id và `status: active`.
+3. `design-systems/<id>/profile.md` → DS đang dùng.
+4. `projects/<slug>/ui/screens/` (điểm cần chuyển động).
+5. Token motion của DS: `design-systems/<id>/tokens/` (duration/easing nếu có); nếu DS chưa có token motion → ghi rõ là đề xuất mới, không tự nhận là token chuẩn.
 
 ## Output — `projects/<slug>/motion/spec.md`
 

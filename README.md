@@ -21,12 +21,32 @@ opencode.jsonc       cấu hình: default_agent, skills ngoài, permissions
 .opencode/
   agents/            7 agent (1 primary + 6 subagent)
   commands/          workflow dạng /command
-  skills/            skill riêng của workspace
+  skills/            skill riêng, chia nhóm:
+    design-router/   định tuyến skill (cấp cao nhất)
+    design-system/   ds-* (token, component, theme, typography, doc)
+    ui-design/       figma-designer, ui-data-table
+    ux-design/       flows-figmadesign
 references/          tiêu chuẩn dùng chung
+design-systems/      nguồn dữ liệu Design System DUY NHẤT
+  registry.md        danh sách DS + trạng thái + DS mặc định
+  my-design-system/  DS mặc định
+  third-party/       thư viện ngoài (chỉ tham chiếu)
+  projects/<slug>/   DS riêng của dự án
 projects/
   _template/         mẫu context dự án
-  <slug>/            context từng dự án
+  <slug>/            context & kết quả công việc (không chứa DS)
 ```
+
+## Design System
+
+- Mọi agent đọc DS từ `design-systems/`, **không** từ `projects/<slug>/design-system/` (đã bỏ).
+- Dự án khai báo trong `projects/<slug>/AGENTS.md`:
+  ```
+  design_system: my-design-system
+  ```
+- Không khai báo → dùng `my-design-system`, và phải ghi rõ "DS mặc định" trong plan/báo cáo.
+- Trình tự đọc: project `AGENTS.md` → `design-systems/registry.md` → `design-systems/<id>/profile.md` → tài liệu liên quan nhiệm vụ.
+- Thiếu dữ liệu trong profile → báo thiếu, **không tự bịa** token/component/guideline.
 
 ## Agents
 
@@ -65,7 +85,7 @@ Trong OpenCode:
 
 ## Skills
 
-- Skill riêng: `.opencode/skills/<id>/SKILL.md`
+- Skill riêng: `.opencode/skills/<nhóm>/<id>/SKILL.md` — `<nhóm>` = `design-system` · `ui-design` · `ux-design`; `design-router` nằm trực tiếp dưới `.opencode/skills/`. ID skill = tên thư mục cuối, không đổi khi thêm nhóm.
 - Skill dùng chung (repo ngoài): `~/Documents/skills/skills` — khai báo trong `opencode.jsonc` → `skills`
 - Gọi skill trong prompt: `@skill-id` hoặc để agent tự load theo `description`.
 

@@ -1,0 +1,131 @@
+{
+ "stateKey": "Type",
+ "description": "Dialog là hộp thoại chặn người dùng cho tới khi trả lời: nền Surface, bo 12, tiêu đề 16–18/24–28 Semi Bold, mô tả 12/16, vùng nút ở cuối.\n\n7 kiểu theo Type: Alert (400×144) · Alert Alternate (480×156) · Basic (420×276) · Confirmation (400×208) · Confirmation Alternate (420×212) · Content Scroll (480×396) · Content Scroll Well (480×453).\n\nPadding theo kiểu: Alert/Alert Alternate 20 · Basic 16/20 · Confirmation 24/24/20/24 · Content Scroll 0 (nội dung tự cuộn).\n\nMa trận tài liệu: 1 block, 7 hàng — mỗi hàng một Type, đủ toàn bộ set.\n\nDialog khác Alert: Alert nằm trong trang và không chặn; Dialog chặn và bắt buộc chọn. Không dùng Dialog cho thông báo chỉ để đọc.\n\nChỉ một Dialog mở tại một thời điểm; luôn có đường đóng (X hoặc Huỷ) trừ khi hành động bắt buộc (Confirmation nguy hiểm vẫn phải có Huỷ).",
+ "library": {
+  "titles": [
+   "7 kiểu",
+   "4 bộ padding",
+   "nền Surface"
+  ],
+  "intro": "7 variant = 7 Type, không có Size — chiều rộng và padding do kiểu quyết định.",
+  "style": "Alert · Alert Alternate · Basic · Confirmation · Confirmation Alternate · Content Scroll · Content Scroll Well.",
+  "state": "Trạng thái nguy hiểm không phải variant: nút Xoá dùng Primary đỏ (#CF1322) qua override, Dialog vẫn là Confirmation.",
+  "size": "400×144 · 480×156 · 420×276 · 400×208 · 420×212 · 480×396 · 480×453 — bo 12 cho tất cả."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Dialog",
+  "sub": "Dialog là nơi dễ lạm dụng nhất: bọc mọi thứ vào dialog, hoặc dùng dialog để báo lỗi không cần trả lời.",
+  "items": [
+   {
+    "title": "Chỉ khi cần một câu trả lời",
+    "body": "Dialog dùng cho quyết định: xác nhận xoá, chọn huỷ/lưu, nhập lý do. Thông báo chỉ để đọc → dùng Alert/Notice. Form dài → dùng trang hoặc Drawer."
+   },
+   {
+    "title": "Nút chính đặt phải, hành động nguy hiểm tô đỏ",
+    "body": "Tối đa 2 nút: hành động chính bên phải, Huỷ bên trái. Hành động phá huỷ dùng Primary #CF1322 và nội dung nêu rõ hậu quả (\"Xoá 12 bản ghi?\")."
+   },
+   {
+    "title": "Content Scroll khi nội dung dài",
+    "body": "Nội dung quá 4 dòng → dùng Content Scroll (header/footer cố định, thân cuộn). Không kéo dài một Alert thành 480×600, không đặt nút trong vùng cuộn."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Dialog · 7 kiểu",
+  "sub": "Mỗi hàng một Type, xếp từ nhẹ tới nặng: Alert → Alert Alternate → Basic → Confirmation → Confirmation Alternate → Content Scroll → Content Scroll Well."
+ },
+ "typeKey": false,
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Dialog",
+   "props": {},
+   "title": "Dialog — 7 kiểu theo Type",
+   "desc": "Bảy hàng, bo 12 tất cả. Khác nhau ở chiều rộng, padding và việc thân có cuộn hay không (hai kiểu Content Scroll có padding 0)."
+  }
+ ],
+ "gridStates": [
+  [
+   "Alert"
+  ],
+  [
+   "Alert Alternate"
+  ],
+  [
+   "Basic"
+  ],
+  [
+   "Confirmation"
+  ],
+  [
+   "Confirmation Alternate"
+  ],
+  [
+   "Content Scroll"
+  ],
+  [
+   "Content Scroll Well"
+  ]
+ ],
+ "stateLabels": {
+  "Alert": "Alert",
+  "Alert Alternate": "Alert Alternate",
+  "Basic": "Basic",
+  "Confirmation": "Confirmation",
+  "Confirmation Alternate": "Conf Alt",
+  "Content Scroll": "Content Scroll",
+  "Content Scroll Well": "Content Scroll Well"
+ },
+ "stateDesc": {
+  "Alert": "400×144 · pad 20 · tiêu đề 16/24 Semi Bold + mô tả 12/16 + 1 nút. Kiểu nhẹ nhất, chỉ một thông điệp.",
+  "Alert Alternate": "480×156 · pad 20 · tiêu đề 18/28 Semi Bold, rộng hơn cho câu dài. Dùng khi cần nhấn mạnh.",
+  "Basic": "420×276 · pad 16/20 · có thêm vùng nội dung (danh sách, field nhỏ). Dùng cho dialog nhập 1–3 trường.",
+  "Confirmation": "400×208 · pad 24/24/20/24 · tiêu đề + mô tả + 2 nút (Huỷ / xác nhận). Dùng cho xoá, huỷ, đổi trạng thái.",
+  "Confirmation Alternate": "420×212 · pad 24/24/20/24 · biến thể rộng hơn của Confirmation, cùng bố cục 2 nút.",
+  "Content Scroll": "480×396 · pad 0 · header và footer cố định, thân cuộn. Dùng khi nội dung > 4 dòng.",
+  "Content Scroll Well": "480×453 · pad 0 · như Content Scroll + vùng well bên trong (nền Page) cho danh sách dài."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh Dialog. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Chỉ instance, không tự dựng hộp thoại",
+    "body": "createInstance() từ set Dialog (2197:18503) rồi set Type. Không tự vẽ frame 400×144 bo 12 + text + 2 nút. Overlay phía sau dùng nền #000000 40% — không dùng 80%."
+   },
+   {
+    "title": "Chọn Type theo độ nặng, không theo kích thước",
+    "body": "Một thông điệp → Alert. Cần nhấn mạnh → Alert Alternate. Cần nhập liệu → Basic. Cần xác nhận → Confirmation. Nội dung dài → Content Scroll. Không chọn theo \"cho vừa chữ\"."
+   },
+   {
+    "title": "Tối đa 2 nút, thứ tự cố định",
+    "body": "Huỷ bên trái (Ghost/Neutral), hành động chính bên phải (Primary). Không 3 nút, không đặt hành động phá huỷ bên trái, không dùng nút Primary vàng cho hành động xoá."
+   },
+   {
+    "title": "Không lồng Dialog, không mở 2 cái",
+    "body": "Một Dialog tại một thời điểm. Bước tiếp theo thì thay nội dung trong cùng Dialog (Content Scroll) hoặc chuyển sang trang, không mở Dialog thứ hai."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "WarningCircle",
+   "CheckCircle",
+   "ArrowsOutLineHorizontal"
+  ],
+  "rules": [
+   "Cube",
+   "ListChecks",
+   "TextAa",
+   "Faders"
+  ]
+ },
+ "slug": "dialog",
+ "doc": "8264:21963",
+ "ids": {
+  "library": "8264:22016",
+  "rules": "8264:22294",
+  "highlights": "8264:21990"
+ }
+}

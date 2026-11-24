@@ -1,0 +1,170 @@
+{
+ "_comment": "Alert doc — set Alert 2195:74 (24 variant = 3 Style × 4 Color × 2 Size). Frame 8255:6753 on page 2184:28891. Blocks = Color, rows = Size, cells = Style.",
+ "description": "Alert là khối thông báo cấp trang hoặc cấp khối: icon + tiêu đề + nội dung + nút đóng, đứng yên tại chỗ (không tự biến mất).\n\nCấu trúc: icon 20 (Small 16) · cột chữ (tiêu đề 14/20 Medium + nội dung 12/16 Regular, gap 2–4) · nút đóng 16 (Small 14), gap 12 (Small 8), pad 12/16 (Small 8/12), bo 8.\n\nKích thước: Default cao 64 (Filled 62 vì không viền) · Small cao 56 (Filled 54). Tiêu đề 14/20 Medium · nội dung 12/16 Regular ở cả hai cỡ; Small chỉ thu padding (8/12) và icon (16).\n\n24 variant = Style (Soft · Filled · Neutral) × Color (Error · Warning · Info · Success) × Size (Default · Small).\n\nMa trận tài liệu: 4 block theo màu × 2 hàng theo Size × 3 ô theo Style = 24 ô — đủ toàn bộ set.\n\nAlert khác Notice: Alert gắn với ngữ cảnh trang (đầu form, đầu bảng, sau khi submit), Notice là thông báo nổi (toast, popover) và tự ẩn.\n\nMàu đã bind token Components/Alert/*. Error/Warning không được dùng cho thông tin trung tính — Info là mặc định.",
+ "library": {
+  "titles": [
+   "3 kiểu",
+   "4 màu",
+   "2 kích thước"
+  ],
+  "intro": "24 variant: 3 Style × 4 Color × 2 Size.",
+  "style": "Style: Soft (nền nhạt + viền) · Filled (nền đậm, chữ trắng) · Neutral (nền Surface + viền màu).",
+  "state": "Color: Error · Warning · Info · Success — mỗi màu một token nền/viền/chữ, không tự pha màu.",
+  "size": "Size: Default 64 (icon 20, tiêu đề 14/20 Medium + nội dung 12/16 Regular, pad 12/16) · Small 56 (icon 16, cùng cỡ chữ, pad 8/12)."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Alert",
+  "sub": "Alert sai thường vì lạm dụng Filled cho mọi thứ, hoặc biến alert thành nơi chứa cả đoạn văn.",
+  "items": [
+   {
+    "title": "Soft là mặc định",
+    "body": "Soft cho gần như mọi trường hợp trong trang: nền nhạt, viền 1px, không lấn át nội dung. Neutral khi alert nằm trên nền trang đã có màu (bảng sọc, card màu). Filled chỉ khi cần chặn thao tác."
+   },
+   {
+    "title": "Filled chỉ cho lỗi chặn",
+    "body": "Filled nền đậm chỉ dùng cho Error chặn submit hoặc Warning mất dữ liệu. Không dùng Filled cho Info/Success trong trang — quá nặng, và không đặt 2 Filled cạnh nhau."
+   },
+   {
+    "title": "Small cho panel, bảng, drawer",
+    "body": "Small (56) khi alert nằm trong cột hẹp hoặc hàng bảng. Không dùng Small cho lỗi toàn trang, không trộn Default và Small trong cùng một khối."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Alert · 4 màu · 2 kích thước",
+  "sub": "Mỗi khối là một màu. Hàng trên Size Default, hàng dưới Size Small. Ba cột là 3 Style: Soft · Filled · Neutral."
+ },
+ "typeKey": false,
+ "stateKey": "Style",
+ "instanceSizing": "FILL",
+ "blocks": [
+  {
+   "type": "Error",
+   "props": {
+    "Color": "Error"
+   },
+   "title": "Error — lỗi, chặn thao tác",
+   "desc": "Soft #FFF1F0 / viền #FFA39E · Filled #CF1322 · Neutral #FFFFFF / viền #FFA39E. Hàng trên Size Default (64), hàng dưới Size Small (56) — Filled thấp hơn 2px vì không có viền."
+  },
+  {
+   "type": "Warning",
+   "props": {
+    "Color": "Warning"
+   },
+   "title": "Warning — cảnh báo, cần chú ý",
+   "desc": "Soft #FFF7E6 / viền #FFD591 · Filled #AD5500 · Neutral #FFFFFF / viền #FFD591. Hàng trên Size Default (64), hàng dưới Size Small (56) — Filled thấp hơn 2px vì không có viền."
+  },
+  {
+   "type": "Info",
+   "props": {
+    "Color": "Info"
+   },
+   "title": "Info — thông tin",
+   "desc": "Soft #E6F4FF / viền #91CAFF · Filled #0958D9 · Neutral #FFFFFF / viền #91CAFF. Hàng trên Size Default (64), hàng dưới Size Small (56) — Filled thấp hơn 2px vì không có viền."
+  },
+  {
+   "type": "Success",
+   "props": {
+    "Color": "Success"
+   },
+   "title": "Success — hoàn tất",
+   "desc": "Soft #F6FFED / viền #B7EB8F · Filled #237804 · Neutral #FFFFFF / viền #B7EB8F. Hàng trên Size Default (64), hàng dưới Size Small (56) — Filled thấp hơn 2px vì không có viền."
+  }
+ ],
+ "gridStates": [
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ],
+  [
+   "Soft",
+   "Filled",
+   "Neutral"
+  ]
+ ],
+ "rowProps": [
+  {
+   "Size": "Default"
+  },
+  {
+   "Size": "Small"
+  }
+ ],
+ "stateLabels": {
+  "Soft": "Soft",
+  "Filled": "Filled",
+  "Neutral": "Neutral"
+ },
+ "stateDesc": {
+  "Soft": "Default 64 · pad 12/16 · Small 56 · pad 8/12. Nền nhạt theo màu, viền 1px cùng tông (+2px chiều cao so với Filled).",
+  "Filled": "Default 62 · Small 54 (không viền nên thấp hơn 2px). Nền đậm đúng màu, tiêu đề + nội dung màu trắng.",
+  "Neutral": "Default 64 · Small 56. Nền Surface (#FFFFFF) + viền màu, dùng khi alert nằm trên nền trang đã có màu."
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Alert. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Chỉ instance, không vẽ lại khối",
+    "body": "createInstance() từ set Alert (2195:74) rồi set Style / Color / Size. Icon bên trong là instance Phosphor (Regular); không thay bằng emoji, không tự vẽ tam giác cảnh báo. Màu sai → sửa token Components/Alert/*."
+   },
+   {
+    "title": "Một alert một hành động",
+    "body": "Tối đa 1 nút hoặc 1 link trong alert, đặt cuối nội dung. Không nhồi 2–3 nút, không đặt form trong alert, không dùng alert thay Dialog cho việc cần xác nhận."
+   },
+   {
+    "title": "Tiêu đề ≤ 6 từ, nội dung ≤ 2 dòng",
+    "body": "Tiêu đề nêu đúng việc đã xảy ra (\"Không lưu được thay đổi\"); nội dung nói cách xử lý. Không lặp lại tiêu đề trong nội dung, không để nội dung quá 2 dòng — dài hơn thì rút gọn hoặc chuyển sang trang lỗi."
+   },
+   {
+    "title": "Màu theo nghĩa, không theo cảm tính",
+    "body": "Error = thao tác thất bại · Warning = có thể mất dữ liệu · Info = thông tin trung tính · Success = đã hoàn tất. Không dùng Success cho \"đã tải xong file tạm\", không dùng Error cho validate nhẹ (dùng Notice/Form notice)."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "WarningCircle",
+   "Palette",
+   "Ruler"
+  ],
+  "rules": [
+   "Cube",
+   "Faders",
+   "TextAa",
+   "ListChecks"
+  ]
+ }
+}

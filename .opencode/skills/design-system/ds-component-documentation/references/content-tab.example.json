@@ -1,0 +1,98 @@
+{
+  "description": "Tab là điều hướng ngang một cấp: một dãy tab, đúng một tab đang chọn, mỗi tab dẫn tới một vùng nội dung khác nhau trong cùng trang.\n\nCấu trúc: khung dọc gồm gạch chỉ báo 2px + content. Content là dãy ngang gap 8, pad 8 mỗi bên, gồm icon 16 (tuỳ chọn) · nhãn · badge 20 (tuỳ chọn). Tab KHÔNG có nền: mọi fill nền đã bỏ khỏi 18 variant, tab nằm trực tiếp trên Background/Surface hoặc Background/Page.\n\n18 variant = Size (Large 46 · Medium 42 · Small 38) × Style (Line Top · Line Bottom) × State (Active · Default · Disabled).\n\nMa trận tài liệu: 3 block theo Size × 2 hàng theo Style × 3 ô theo State = 18 ô.\n\nChữ: Large 14/20 Medium (Tab/Large) · Medium 13/20 Medium (Tab/Medium) · Small 12/16 Medium (Tab/Small).\n\nPhân biệt với Segment: Segment lọc dữ liệu đang hiển thị (đổi nội dung cùng vùng), Tab đổi cả vùng nội dung. Tab không bo góc, không tô nền ô đang chọn.",
+  "library": {
+    "titles": ["3 kích thước", "2 kiểu gạch", "3 trạng thái"],
+    "intro": "18 variant: 3 Size × 2 Style × 3 State. Bề rộng HUG theo nhãn; trong một dãy tab nên đặt cùng bề rộng.",
+    "style": "Style: Line Top — gạch 2px trên content, dùng cho tab bar ở đầu trang · Line Bottom — gạch dưới content, dùng cho tab trong card/khối.",
+    "state": "State: Active (gạch hiện + chữ đậm) · Default (chữ xám, gạch 2px ẩn) · Disabled (chữ nhạt, không nhận click).",
+    "size": "Size: Large 121×46 (content 44, icon 20) · Medium 113×42 (content 40, icon 16) · Small 106×38 (content 36, icon 14) — gạch 2px nằm trong chiều cao này."
+  },
+  "highlights": {
+    "title": "3 quy tắc vàng khi dùng Tab",
+    "sub": "Tab hỏng thường vì nhồi quá nhiều tab, hoặc dùng nền/viền để đánh dấu tab đang chọn thay vì gạch chỉ báo.",
+    "items": [
+      {
+        "title": "2–5 tab, không hơn",
+        "body": "Tab là điều hướng một cấp. Từ 6 tab trở lên nhãn bắt đầu cắt — chuyển sang Sidebar hoặc Dropdown. Cần lọc dữ liệu trong cùng vùng thì dùng Segment, không dùng Tab."
+      },
+      {
+        "title": "Không nền, chỉ gạch 2px",
+        "body": "Toàn bộ 18 variant đã bỏ fill nền: tab trong suốt, đặt trên Surface/Page. Trạng thái chọn chỉ thể hiện bằng gạch 2px + chữ đậm — không tô nền, không bo góc, không đổ bóng."
+      },
+      {
+        "title": "Nhãn 1–2 từ, số lượng vào Badge",
+        "body": "Nhãn 12/16 hoặc 14/20 Medium, không viết hoa toàn bộ, không xuống 2 dòng. Số lượng đi vào Badge 20×20 bên phải: \"Đơn hàng\" + badge 12, không viết \"Đơn hàng (12)\"."
+      }
+    ]
+  },
+  "librarySection": {
+    "title": "Thư viện Tab · 3 kích thước · 2 kiểu gạch · 3 trạng thái",
+    "sub": "Mỗi khối là một Size. Hàng trên = Line Top (gạch trên content), hàng dưới = Line Bottom (gạch dưới content). Ba cột là Active · Default · Disabled."
+  },
+  "typeKey": "Size",
+  "stateKey": "State",
+  "instanceSizing": "HUG",
+  "states": ["Active", "Default", "Disabled"],
+  "stateLabels": ["Active", "Default", "Disabled"],
+  "propsBase": {},
+  "rowProps": [{ "Style": "Line Top" }, { "Style": "Line Bottom" }],
+  "blocks": [
+    {
+      "type": "Large",
+      "title": "Large — tab bar cấp trang",
+      "desc": "Content 44 + gạch 2 = 46. Chữ 14/20 Medium (Tab/Large) · icon 20 · badge 20 · pad 8 mỗi bên · gap 8. Dùng cho tab bar đầu trang, 3–5 tab.",
+      "stateDesc": {
+        "Active": "Gạch 2px phủ đủ bề rộng tab + icon + chữ = Components/Tab/Active/Indicator & Active/Text: L #0D0900 (Yellow/950) · D #FDBD06.",
+        "Default": "Chữ Tab/Default/Text: L #595755 (Neutral/600) · D #D6D6D6 (Neutral/300). Gạch 2px có trong cấu trúc nhưng ẩn.",
+        "Disabled": "Chữ Tab/Disabled/Text: L #D6D6D6 · D #595755. Không nhận click, vẫn giữ badge để đọc số lượng."
+      }
+    },
+    {
+      "type": "Medium",
+      "title": "Medium — tab trong card, panel",
+      "desc": "Content 40 + gạch 2 = 42. Chữ 13/20 Medium (Tab/Medium) — bậc 13 của thang chữ, icon 16 · badge 20 · pad 8 · gap 8. Dùng cho tab trong khối nội dung, không phải tab bar chính.",
+      "stateDesc": {
+        "Active": "Gạch 2px phủ đủ bề rộng (113) + chữ đậm: L #0D0900 · D #FDBD06. Cùng token với Large, chỉ khác chiều cao và cỡ chữ 13.",
+        "Default": "Chữ L #595755 · D #D6D6D6, gạch ẩn — tab chưa chọn không được có bất kỳ dấu hiệu nổi bật nào.",
+        "Disabled": "Chữ L #D6D6D6 · D #595755, không tương tác. Dùng khi tab bị khoá bởi quyền, không dùng để \"giấu\" tab."
+      }
+    },
+    {
+      "type": "Small",
+      "title": "Small — tab inline trong bảng, toolbar",
+      "desc": "Content 36 + gạch 2 = 38. Chữ 12/16 Medium (Tab/Small) · icon 14 · badge 20 · pad 8 · gap 8. Dùng trong toolbar, header của bảng, chỗ có mật độ cao.",
+      "stateDesc": {
+        "Active": "Gạch 2px + chữ 12/16 (Tab/Small): L #0D0900 · D #FDBD06 — vẫn đủ tương phản ở size nhỏ.",
+        "Default": "Chữ 13/20 L #595755 · D #D6D6D6. Badge 20 giữ nguyên đường kính để không lệch hàng.",
+        "Disabled": "Chữ 12/16 L #D6D6D6 · D #595755. Không giảm opacity — chỉ dùng token Disabled/Text."
+      }
+    }
+  ],
+  "rules": {
+    "title": "Usage Guidelines for AI",
+    "sub": "Bốn quy tắc bắt buộc khi dựng hoặc sinh mã cho Tab.",
+    "items": [
+      {
+        "title": "Chọn size theo vị trí, không theo sở thích",
+        "body": "Large = tab bar cấp trang · Medium = tab trong card/panel · Small = tab inline trong bảng hoặc toolbar. Một dãy tab chỉ dùng một size; không trộn Large với Small."
+      },
+      {
+        "title": "Cùng bề rộng trong một dãy",
+        "body": "Các tab trong cùng dãy phải cùng bề rộng (FILL hoặc min-width bằng nhau). Không để tab dài ngắn so le vì gạch chỉ báo sẽ nhảy khi đổi tab."
+      },
+      {
+        "title": "Đúng một Active mỗi dãy",
+        "body": "Mỗi dãy tab có tối đa 1 tab Active. Khi chưa có tab nào được chọn (màn mới), để tất cả Default — không tạo Active rỗng, không tạo Active giả."
+      },
+      {
+        "title": "Chỉ dùng 4 token màu của Tab",
+        "body": "Components/Tab/Active/Indicator · Active/Text · Default/Text · Disabled/Text. Không hard-code #0D0900 hay #FDBD06 vào instance, không thêm nền/viền/bo góc ngoài component."
+      }
+    ]
+  },
+  "icons": {
+    "page": "2035:2184",
+    "highlights": ["ListDashes", "SquaresFour", "Target"],
+    "rules": ["Columns", "ArrowsOutLineHorizontal", "CursorClick", "Palette"]
+  }
+}

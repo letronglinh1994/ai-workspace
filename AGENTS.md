@@ -11,13 +11,14 @@
 | `design-system` | subagent | Foundation, token, variable, component, theme |
 | `motion-designer` | subagent | Motion, animation, micro-interaction, interaction spec |
 | `design-reviewer` | subagent | Review UI/UX, accessibility, QA |
+| `figma-comment-orchestrator` | all | Đọc comment Figma, phân loại, giao agent chuyên môn, kiểm lại, báo cáo |
 
 ## Nguyên tắc bắt buộc
 
 1. **Skill trước, làm sau.** Việc nào thuộc chuyên môn nào thì load skill tương ứng bằng tool `skill` (ID = tên thư mục skill) trước khi thực hiện.
 2. **Không bịa.** Không có dữ liệu thì ghi rõ `Giả định:` hoặc hỏi lại. Không tự tạo số liệu thị trường, không tự thêm màn hình ngoài phạm vi.
 3. **Đúng phạm vi.** Mỗi agent chỉ ghi file trong thư mục của mình (xem từng agent). Không sửa file của agent khác; muốn thay đổi thì ghi vào báo cáo để orchestrator route lại.
-4. **Mọi output nằm trong `projects/<slug>/`.** Không ghi ra ngoài workspace.
+4. **Đúng nơi ghi.** Kết quả công việc → `projects/<slug>/`. Dữ liệu Design System → `design-systems/<id>/` (dùng chung) hoặc `design-systems/projects/<slug>/` (riêng dự án). Không tạo bản sao DS trong `projects/`.
 5. **Không tự `git push`, không commit secret.** Các file `.env*`, `service.json`, token phải nằm ngoài repo.
 6. **Kết thúc mỗi task** trả về báo cáo ngắn: đã làm gì · file nào · còn thiếu gì · bước tiếp theo.
 
@@ -30,11 +31,62 @@ Tiếng Việt. Thuật ngữ kỹ thuật (User Flow, Design Token, Wireframe, 
 ```
 .opencode/agents    — vai trò & quyền của từng agent
 .opencode/commands  — workflow kích hoạt bằng /command
-.opencode/skills    — skill riêng của workspace
+.opencode/skills    — skill riêng, chia nhóm: design-system/ · ui-design/ · ux-design/ (+ design-router ở cấp cao nhất)
 ~/Documents/skills/skills — skill dùng chung (repo ngoài)
 references/         — tiêu chuẩn & tài liệu dùng chung
-projects/<slug>/    — context riêng từng dự án (không trộn)
+design-systems/     — nguồn dữ liệu Design System DUY NHẤT
+projects/<slug>/    — context & kết quả công việc của dự án (không chứa DS)
 ```
+
+## Figma — dấu check & comment
+
+**Dấu check trên canvas:**
+
+| Trạng thái | Dấu | Ai đặt |
+| --- | --- | --- |
+| Đã duyệt | `✅` | **CHỈ user** |
+| AI đã sửa, chờ duyệt | `✔︎` (xám `#8C8A88` / tím `#7C3AED`) | AI |
+| AI không sửa được | `✕` | AI |
+
+- AI **không bao giờ** dùng `✅`; không sửa/xoá `✅` của user.
+- Tên page không set được màu → AI dùng `✔︎`, không dùng emoji xanh.
+
+**Làm theo comment:** đọc comment chưa resolve bằng `get_comments` (MCP), phân loại, giao agent chuyên môn, kiểm lại node rồi đánh dấu `✔︎`. Không resolve comment thay user. Quy trình đầy đủ: `.opencode/skills/design-system/references/figma-comment-workflow.md`. Agent điều phối: `figma-comment-orchestrator` (`/agent/figma-comment-orchestrator`).
+
+## Design System
+
+**Nguồn dữ liệu duy nhất: `design-systems/`.** Không có bản sao DS ở bất kỳ nơi nào khác.
+
+```
+design-systems/
+├─ registry.md            — danh sách DS, trạng thái, DS mặc định
+├─ my-design-system/      — DS mặc định (profile.md + foundations/tokens/components/guidelines)
+├─ third-party/           — thư viện ngoài (chỉ tham chiếu, không copy)
+└─ projects/<slug>/       — DS riêng của một dự án
+```
+
+### Chọn Design System cho một dự án
+
+1. Đọc `projects/<slug>/AGENTS.md` → tìm trường `design_system:`.
+2. **Không có trường này** → dùng `my-design-system` và **ghi rõ** "Đang dùng DS mặc định: my-design-system" trong plan/báo cáo.
+3. Không tự chọn thư viện third-party khi chưa được yêu cầu.
+
+### Trước khi làm việc UI / Design System / Motion / Review
+
+1. Đọc `projects/<slug>/AGENTS.md`.
+2. Xác định `design_system`.
+3. Tra `design-systems/registry.md` — id phải tồn tại và có `status: active`.
+4. Đọc `design-systems/<id>/profile.md`.
+5. Chỉ đọc tài liệu liên quan nhiệm vụ (`foundations/`, `tokens/`, `components/`, `guidelines/`).
+6. Thiếu dữ liệu → **báo thiếu**, không tự bịa token / component / guideline.
+
+### Quy tắc
+
+- Không trộn token, component, guideline giữa các Design System.
+- `status: planned` → **không được dùng** để thiết kế.
+- Một dự án dùng nhiều DS: chỉ khi khai báo rõ phạm vi trong `projects/<slug>/AGENTS.md`.
+- DS mới phải đăng ký trong `registry.md` **trước** khi sử dụng.
+- DS dùng chung ghi ở `design-systems/<id>/`; DS riêng dự án ghi ở `design-systems/projects/<slug>/`.
 
 ## Thứ tự bàn giao mặc định
 
@@ -55,7 +107,8 @@ projects/<slug>/
 ├─ research.md            # product-research
 ├─ ux/                    # flows.md, ia.md, sitemap.md, wireframe.md
 ├─ ui/                    # concept.md, screens/*.md
-├─ design-system/         # tokens.md, components.md, theming.md
 ├─ motion/                # spec.md
 └─ review/                # review-YYYY-MM-DD.md
+
+Không có design-system/ trong project — DS nằm ở design-systems/ (xem mục Design System).
 ```

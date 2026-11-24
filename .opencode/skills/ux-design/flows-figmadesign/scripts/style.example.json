@@ -1,0 +1,31 @@
+{
+  "nodeW": 240,
+  "nodeH": 56,
+  "decisionW": 200,
+  "decisionH": 84,
+  "gapX": 64,
+  "gapY": 40,
+  "padX": 40,
+  "padY": 96,
+  "styles": {
+    "code": "Label/Label Bold 2",
+    "title": "Label/Label Medium 2",
+    "edge": "Label/Label Medium 2",
+    "group": "Label/Label Bold 2",
+    "heading": "Title text/Title 3 - Bold 18px"
+  },
+  "colors": {
+    "ink": "#111111",
+    "muted": "#667085",
+    "accent": "#003A8C",
+    "card": "#FFFFFF",
+    "border": "#D5D7DB",
+    "edge": "#8CA0B3",
+    "board": "#F8FAFC",
+    "boardBorder": "#E4E7EC",
+    "decisionBg": "#FFF8E6",
+    "decisionBorder": "#FFD591",
+    "decisionText": "#8A5A00",
+    "groupBorder": "#98A2B3"
+  }
+}

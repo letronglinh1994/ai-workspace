@@ -1,0 +1,225 @@
+{
+ "_comment": "Avatar doc — set Avatar 2064:140 (50 variant = 2 Type × 9 Color × 5 Size, Image dùng chung 1 màu). Frame 8255:3697 on page 2053:5654. Blocks = Type, rows = Size, cells = Color.",
+ "description": "Avatar là ảnh đại diện: ảnh thật hoặc chữ viết tắt, luôn hình tròn, kích thước cố định theo 5 cỡ.\n\nCấu trúc: khung tròn (bo 9999) + nội dung là ảnh hoặc chữ viết tắt Semi Bold căn giữa. Không có viền, không có nhãn.\n\nKích thước: XL 64 · LG 48 · MD 40 · SM 32 · XS 24. Chữ viết tắt theo cỡ: 24/36 · 18/28 · 16/24 · 14/20 · 10/14.\n\n50 variant = Type (Initial · Image) × Color (9) × Size (5). Initial dùng nền màu + chữ trắng (Default: nền xám, chữ đậm); Image **không có nền** — chỉ lớp ảnh bo 9999, prop Color giữ ở Default.\n\nMa trận tài liệu: 2 block theo Type × 5 hàng theo Size × 9 màu = 90 ô (Image chỉ khác 1 màu nền dự phòng).\n\nNhóm avatar xếp chồng: các avatar chồng nhau 8–12px, avatar sau đè avatar trước, thêm chip +N ở cuối. Không xếp quá 4 avatar + chip.\n\nMàu đã bind token Components/Avatar/*. Trạng thái online/offline là chấm 8–10px đặt góc dưới phải, không đổi màu nền avatar.",
+ "library": {
+  "titles": [
+   "2 kiểu",
+   "9 màu",
+   "5 kích thước"
+  ],
+  "intro": "50 variant: 2 Type × 9 Color × 5 Size.",
+  "style": "Type: Initial (chữ viết tắt trên nền màu) · Image (ảnh thật, cần ảnh ≥ 2× khung).",
+  "state": "Color: Default (xám, cho hệ thống/không xác định) · Orange · Pink · Violet · Emerald · Blue · Red · Teal · Brown.",
+  "size": "Size: XL 64 · LG 48 · MD 40 · SM 32 · XS 24. Chữ viết tắt 24 · 18 · 16 · 14 · 10, line-height 36 · 28 · 24 · 20 · 14."
+ },
+ "highlights": {
+  "title": "3 quy tắc vàng khi dùng Avatar",
+  "sub": "Avatar sai thường do chọn cỡ không khớp hàng, viết tắt quá dài, hoặc chồng quá nhiều avatar.",
+  "items": [
+   {
+    "title": "Tối đa 2 ký tự viết tắt",
+    "body": "Initial lấy chữ đầu của họ + tên (Nguyễn An → NA). Không viết 3–4 ký tự, không viết cả tên, không chèn emoji. Tên không dấu vẫn lấy đúng chữ cái đầu."
+   },
+   {
+    "title": "Cỡ theo hàng, không tuỳ hứng",
+    "body": "MD 40 trong bảng và danh sách · SM 32 trong comment, activity · XS 24 trong chip, mention · LG 48 trang profile · XL 64 header profile. Không trộn 2 cỡ trong cùng một danh sách."
+   },
+   {
+    "title": "Chồng tối đa 4 + chip +N",
+    "body": "Nhóm avatar chồng 8–12px, tối đa 4 avatar rồi tới chip +N cùng cỡ. Luôn cùng kích thước và cùng thứ tự (người mới nhất trước)."
+   }
+  ]
+ },
+ "librarySection": {
+  "title": "Thư viện Avatar · 2 kiểu · 5 kích thước",
+  "sub": "Mỗi khối là một Type. Năm hàng theo Size từ XL xuống XS, chín cột là 9 màu. Hàng càng xuống chữ viết tắt càng nhỏ theo cỡ."
+ },
+ "typeKey": false,
+ "stateKey": "Color",
+ "instanceSizing": "FIXED",
+ "blocks": [
+  {
+   "type": "Initial",
+   "props": {
+    "Type": "Initial"
+   },
+   "title": "Initial — chữ viết tắt",
+   "desc": "Nền màu theo Color, chữ viết tắt 1–2 ký tự màu trắng, Semi Bold. Dùng khi không có ảnh thật.",
+   "stateDesc": {
+    "Default": "Nền #EBEBEB · chữ #1F1F1D",
+    "Orange": "Nền #F97316 · chữ #FFFFFF",
+    "Pink": "Nền #EC4899 · chữ #FFFFFF",
+    "Violet": "Nền #8B5CF6 · chữ #FFFFFF",
+    "Emerald": "Nền #10B981 · chữ #FFFFFF",
+    "Blue": "Nền #0958D9 · chữ #FFFFFF",
+    "Red": "Nền #F5222D · chữ #FFFFFF",
+    "Teal": "Nền #13C2C2 · chữ #FFFFFF",
+    "Brown": "Nền #9A5425 · chữ #FFFFFF"
+   }
+  },
+  {
+   "type": "Image",
+   "props": {
+    "Type": "Image"
+   },
+   "title": "Image — ảnh thật",
+   "desc": "Ảnh phủ kín khung tròn, cắt giữa (object-fit: cover), cần ảnh ≥ 2× kích thước khung. Không có nền: variant Image đã bỏ fill nên chỉ còn lớp ảnh bo 9999.",
+   "stateDesc": {
+    "Default": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Orange": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Pink": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Violet": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Emerald": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Blue": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Red": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Teal": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+    "Brown": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong."
+   }
+  }
+ ],
+ "gridStates": [
+  [
+   "Default",
+   "Orange",
+   "Pink",
+   "Violet",
+   "Emerald",
+   "Blue",
+   "Red",
+   "Teal",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Orange",
+   "Pink",
+   "Violet",
+   "Emerald",
+   "Blue",
+   "Red",
+   "Teal",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Orange",
+   "Pink",
+   "Violet",
+   "Emerald",
+   "Blue",
+   "Red",
+   "Teal",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Orange",
+   "Pink",
+   "Violet",
+   "Emerald",
+   "Blue",
+   "Red",
+   "Teal",
+   "Brown"
+  ],
+  [
+   "Default",
+   "Orange",
+   "Pink",
+   "Violet",
+   "Emerald",
+   "Blue",
+   "Red",
+   "Teal",
+   "Brown"
+  ]
+ ],
+ "rowProps": [
+  {
+   "Size": "XL"
+  },
+  {
+   "Size": "LG"
+  },
+  {
+   "Size": "MD"
+  },
+  {
+   "Size": "SM"
+  },
+  {
+   "Size": "XS"
+  }
+ ],
+ "stateLabels": {
+  "Default": "Default",
+  "Orange": "Orange",
+  "Pink": "Pink",
+  "Violet": "Violet",
+  "Emerald": "Emerald",
+  "Blue": "Blue",
+  "Red": "Red",
+  "Teal": "Teal",
+  "Brown": "Brown"
+ },
+ "stateDesc": {
+  "Initial": {
+   "Default": "Nền #EBEBEB · chữ #1F1F1D",
+   "Orange": "Nền #F97316 · chữ #FFFFFF",
+   "Pink": "Nền #EC4899 · chữ #FFFFFF",
+   "Violet": "Nền #8B5CF6 · chữ #FFFFFF",
+   "Emerald": "Nền #10B981 · chữ #FFFFFF",
+   "Blue": "Nền #0958D9 · chữ #FFFFFF",
+   "Red": "Nền #F5222D · chữ #FFFFFF",
+   "Teal": "Nền #13C2C2 · chữ #FFFFFF",
+   "Brown": "Nền #9A5425 · chữ #FFFFFF"
+  },
+  "Image": {
+   "Default": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Orange": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Pink": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Violet": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Emerald": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Blue": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Red": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Teal": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong.",
+   "Brown": "Ảnh thật phủ kín khung, không đổi nền. Màu chỉ dùng khi ảnh chưa tải xong."
+  }
+ },
+ "rules": {
+  "title": "Usage Guidelines for AI",
+  "sub": "Bốn quy tắc bắt buộc khi AI sinh UI có Avatar. Vi phạm một trong bốn → coi như sai spec.",
+  "items": [
+   {
+    "title": "Chỉ instance, không vẽ hình tròn",
+    "body": "createInstance() từ set Avatar (2064:140) rồi set Type / Color / Size. Không tự vẽ ellipse + text. Khung luôn bo 9999 (tròn tuyệt đối), không bo 8, không vuông."
+   },
+   {
+    "title": "Initial đúng 1–2 ký tự",
+    "body": "Lấy chữ đầu họ + tên, viết hoa, không dấu cách thừa. Không dùng ảnh giả khi chưa có ảnh — dùng Initial với Color ổn định theo user (hash tên → 1 trong 9 màu) để cùng người luôn cùng màu."
+   },
+   {
+    "title": "Cỡ theo ngữ cảnh",
+    "body": "Bảng/danh sách MD 40 · comment SM 32 · chip/mention XS 24 · profile LG 48 hoặc XL 64. Không tự đặt cỡ 36/44/56 — chỉ 5 cỡ trong set."
+   },
+   {
+    "title": "Nhóm avatar cùng cỡ, tối đa 4 + chip",
+    "body": "Chồng 8–12px, thứ tự cố định, avatar sau đè avatar trước, chip +N cùng cỡ ở cuối. Không chồng avatar khác cỡ, không chồng quá 4 cái."
+   }
+  ]
+ },
+ "icons": {
+  "page": "2035:2184",
+  "highlights": [
+   "UserCircle",
+   "TextAa",
+   "Users"
+  ],
+  "rules": [
+   "Cube",
+   "User",
+   "Ruler",
+   "ListChecks"
+  ]
+ }
+}

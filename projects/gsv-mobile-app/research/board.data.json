@@ -1,0 +1,51 @@
+{
+  "project": "GSV Mobile App — Staff App",
+  "title": "UX Research — Đặt lịch hẹn",
+  "date": "2026-11-24",
+  "author": "Báo cáo thử nghiệm skill ux-app-audit",
+  "sourceLabel": "Nguồn Mobbin",
+  "flows": [
+    {
+      "id": "dat-lich",
+      "title": "Đặt lịch hẹn",
+      "description": "Lễ tân chọn hình thức khám và địa điểm, duyệt khung giờ trống theo ngày/tuần rồi xác nhận. Tham khảo flow “Making a doctor appointment” của Zocdoc (iOS) — app phía bệnh nhân, chỉ dùng để học pattern chọn giờ.",
+      "screens": [
+        {
+          "img": "screenshots/01-zocdoc-appointment-select-slot.webp",
+          "title": "Chọn hình thức, địa điểm, khung giờ",
+          "desc": "Segmented In person / Video visit; row địa điểm; chip giờ nhóm theo ngày."
+        },
+        {
+          "img": "screenshots/02-zocdoc-appointment-week.webp",
+          "title": "Lịch theo tuần",
+          "desc": "Chuyển tuần bằng 2 nút; ngày trống vẫn hiện kèm “No availability”."
+        },
+        {
+          "img": "screenshots/03-zocdoc-appointment-confirm.webp",
+          "title": "Xác nhận trước khi đặt",
+          "desc": "Bottom sheet giải thích rủi ro sai chuyên khoa; 1 CTA chính + 1 CTA phụ."
+        }
+      ],
+      "scoring": {
+        "user": {
+          "score": 5,
+          "note": "Lễ tân thao tác nhiều lần mỗi ngày; giải đúng pain “đặt lịch khi ngoài quầy”."
+        },
+        "business": {
+          "score": 5,
+          "note": "Giảm cuộc gọi hotline, tăng tỉ lệ lấp lịch; là điều kiện cho flow tiếp đón → khám."
+        },
+        "technical": {
+          "score": 3,
+          "note": "Cần API khung giờ trống và chống trùng real-time với Desktop (ràng buộc BA: không đổi cấu trúc dữ liệu).",
+          "confidence": "Ước lượng sơ bộ — chưa có tài liệu API/kiến trúc."
+        }
+      },
+      "total": 4.3,
+      "decision": "Nên có trong MVP",
+      "placement": "B4 Lịch hẹn hôm nay → B5 Đặt lịch",
+      "reason": "Điểm User và Business tối đa, kỹ thuật trung bình vì phụ thuộc API slot trống. Nên làm sớm nhưng phải chốt trước: độ dài slot, khung giờ làm việc, quy trình duyệt lịch (brief §12.4). Pattern Zocdoc cần điều chỉnh: lưới 3 cột thay vì chip 4 cột, và thêm cảnh báo trùng bác sỹ — điều app phía bệnh nhân không có.",
+      "minimalScope": "Đặt mới + chọn khách/dịch vụ/bác sỹ + lưới giờ + xác nhận; sửa/huỷ lịch để bước sau nếu API chưa sẵn."
+    }
+  ]
+}
