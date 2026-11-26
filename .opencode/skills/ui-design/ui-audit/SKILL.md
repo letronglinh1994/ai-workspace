@@ -82,7 +82,7 @@ Mỗi lỗi ghi **owner** (`ui-designer` / `ui-design-system` / `ui-motion-desig
 | **Color & contrast** | 3 nhóm nền × 5 state, theo `contrast-adaptive-color.md` | bảng `Background · Foreground · Ratio · Expected · Result` |
 | **Light/Dark** | cả 2 mode render đúng; không có màu copy từ light | so token 2 mode, tìm giá trị trùng |
 | **Content** | copy thật, không `Label/Text/Lorem`; số/ngày đúng định dạng; tiếng Việt đủ dấu | regex placeholder + đọc text |
-| **Accessibility** | vùng chạm ≥ 44×44; focus ring thấy được; không truyền đạt chỉ bằng màu | đo w×h của node tương tác |
+| **Accessibility** | vùng chạm ≥ 40×40 (bậc `Button` Medium của DS; hành động chính 48); focus ring thấy được; không truyền đạt chỉ bằng màu | đo w×h của node tương tác |
 
 ### 4.2 DS health
 
@@ -113,6 +113,8 @@ Audit trang tài liệu **so với trang mẫu đã được duyệt**, không s
 | Dark twin | có frame `· Dark` + pin mode | thiếu, hoặc chỉ đổi màu nền |
 | Số đo | size/hex đọc từ component/token | số bịa, hoặc lệch token hiện tại |
 | Page marker | `(AI) …` sau khi AI sửa | AI tự đặt `✅` |
+
+**Chuẩn đối chiếu (mode C):** `.opencode/skills/design-system/references/doc-page-structure.md` — khung 1950 · 6 tên section · grid · bậc chữ · sitemap 3 section (`Overview`/`Modules`/`Diagram`) · cấp màn hình (cấp 1 = tab bottom nav) · checklist 11 điểm ở §8. Số liệu sitemap đối chiếu `projects/<slug>/ux/sitemap-metrics.md`, **không** đối chiếu ảnh chụp hay trí nhớ.
 
 Chạy `scripts/audit-doc.js` với `DOC_ID` + `TEMPLATE_ID` để lấy diff cấu trúc.
 
@@ -191,6 +193,8 @@ Severity: `blocker` (không ship) · `major` (sai rõ) · `minor` (nên sửa) �
 | Token/alias/mode/rebind | `ds-token-builder` |
 | Component anatomy/variant/property | `ds-component-builder` |
 | Chuẩn tài liệu component | `ds-component-documentation` |
+| Tên lỗi usability, map heuristic → nhóm điểm | `references/usability-heuristics.md` |
+| Touch target, focus, zoom, screen reader | `references/a11y-checklist.md` |
 | Tên layer/màn/section/component, danh sách tên cấm, severity naming | `design-system/references/layer-naming.md` (cách dùng: `ui-design/ui-naming`) |
 | Research đối thủ, chấm điểm MVP | `ux-app-audit` |
 | **Cách audit màn hình + DS, thang điểm, mẫu báo cáo** | **file này** |

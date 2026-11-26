@@ -132,7 +132,7 @@ The names and structure are fixed. The hex values follow the user's brand. Full 
   - light theme `#000000` → `#666666`
 
   Bind both gradient stops to color variables (`boundVariables.color` on each stop) so the gradient switches with the mode.
-- **One accent color**, kept below 80% saturation.
+- **One accent color**, kept below 80% saturation. *(File đã có DS: hạn mức áp cho `Brand/*` ≤ 10% diện tích; màu trạng thái theo `design-system/references/semantic-color-roles.md`, không tính vào hạn mức.)*
 - **Borders go all the way around or not at all.** Never a single-side border on a card. To divide rows, use a 1px rectangle filled with a `Border/*` token, not a one-side stroke.
 
 ## Contrast and accessibility

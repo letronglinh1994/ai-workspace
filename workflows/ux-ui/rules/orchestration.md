@@ -37,6 +37,23 @@ Không có ngoại lệ kiểu "việc nhỏ thì gọi thẳng agent". Mọi pr
 - Một gate không có quyết định PASS/REVISE/ESCALATE của orchestrator.
 - Hai agent cùng sửa một file mà không có Revision Task.
 
+### 0.5 Vẽ trên canvas Figma — ai được vẽ
+
+| Loại việc | Agent | Ví dụ |
+|---|---|---|
+| Trong phạm vi Design System | `ui-design-system` | token, variable, collection, mode, component set, variant, theme, sửa master |
+| Trình bày / vẽ trên canvas, **ngoài** phạm vi DS | `ui-designer` | board sitemap, bảng tài liệu, flow/workflow diagram, wireframe, mockup, section trình bày |
+| Nội dung chữ, không vẽ | agent sở hữu nội dung (`ux-architect`, `ux-product-research`, …) | `.md`, bảng trong repo |
+
+- `pm-orchestrator` **không được** gọi `use_figma` / `create_*` / `upload_assets` để dựng, vẽ hay sửa canvas. Phân tích xong mà cần trình bày lại trên Figma → tạo việc cho `ui-designer`, kèm spec: node/section đích · bố cục · token + text style được dùng · nguồn dữ liệu.
+- Việc vẽ phải đọc từ **artifact đã chốt** (`projects/<slug>/ux|ui|motion/*.md`), không vẽ theo trí nhớ của orchestrator.
+- `ui-designer` load `figma-designer` + `ui-naming` trước khi gọi `use_figma`; token/thang chữ lấy từ DS của file (`design-router` §Luật phạm vi), không lấy từ skill.
+- Thiếu token/component → `ui-designer` ghi Handoff, `ui-design-system` làm; không tự tạo token mới.
+- **Components-first:** trước khi vẽ phải quét master **toàn file** (`figma.root`) và lập bảng `phần tử → component id + variant`. Phần tử đã có master (chip/tag, tab, badge, ô bảng, button, card, input) mà dựng tay = **blocker**, kể cả khi trông giống. Không có master → frame + token + tên `⚠ NoMaster · …` + Handoff. Chi tiết: `design-system/references/components-first.md`; đo bằng `figma-designer/scripts/audit-component-usage.js`.
+- **Một khối một nền + không lạm dụng clip:** card/section/block chỉ 1 lớp fill ở container ngoài cùng, container con `fills = []` (ngoại lệ: tag/chip component · table header row · input · overlay · row state · media). `clipsContent` mặc định `false`, chỉ bật khi mask thật — component có `strokeAlign = OUTSIDE` sẽ bị cắt viền. Ngưỡng: `maxBgDepth ≤ 1`, `rawFills = 0`, `clippedParents = 0`, `outsideStrokeInsideClip = 0`. Chi tiết: `design-system/references/background-and-clipping.md`; đo bằng `figma-designer/scripts/audit-containers.js`.
+- **Property, không ký tự:** đọc `componentPropertyDefinitions`, set qua `setProperties` với key nguyên văn; `BOOLEAN` để bật/tắt (`Icon Left`, `Show Icon`, `Grid`…), `INSTANCE_SWAP` để đổi icon (truyền id icon trong page Icon). Cấm gõ `✔ ✕ ⚠ ? → ├ └ │` thay icon, cấm override node con thay property. Ngưỡng: `glyphIconCount = 0`, `silentFailProps = 0`. Chi tiết: `design-system/references/component-properties.md`; đo bằng `figma-designer/scripts/audit-icon-props.js`.
+- Báo cáo của `ui-designer` phải có bằng chứng số: id section · kích thước · số node text thiếu `textStyleId` (phải = 0) · số fill/stroke thô (phải = 0) · tên layer mặc định (phải = 0) · screenshot.
+
 ## 1. Trước khi bắt đầu
 
 1. Đọc `workflow.json` (nodes + edges + phases).

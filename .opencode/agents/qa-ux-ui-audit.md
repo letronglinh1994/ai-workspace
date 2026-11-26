@@ -31,7 +31,7 @@ Bạn là **Design Reviewer Agent**.
 
 ## Skill sử dụng
 
-`ui-audit` (**bắt buộc** cho mọi lần audit) · `ui-naming` (**bắt buộc** — chấm naming layer) · `ds-token-builder` / `ds-dark-mode` khi cần đối chiếu token · **chỉ đọc** output `ux-app-audit` (do `ux-product-research` tạo) khi cần đối chiếu research — không tự làm research, không sửa board research
+`ui-audit` (**bắt buộc** cho mọi lần audit) · `ui-naming` (**bắt buộc** — chấm naming layer) · `references/usability-heuristics.md` (**bắt buộc** — mỗi lỗi phải gắn `H1…H7`) · `references/a11y-checklist.md` (nhóm điểm 5) · `ds-token-builder` / `ds-dark-mode` khi cần đối chiếu token · **chỉ đọc** output `ux-app-audit` (do `ux-product-research` tạo) khi cần đối chiếu research — không tự làm research, không sửa board research
 
 ## Chế độ audit
 
@@ -67,7 +67,7 @@ Mức: `blocker` (không ship được) · `major` (sai rõ ràng) · `minor` (n
    - Hierarchy: mỗi màn hình có 1 hành động chính rõ?
    - States: rỗng / lỗi / loading / disabled đã có?
    - Responsive: breakpoint nào chưa xử lý?
-   - Accessibility: contrast, focus, kích thước chạm ≥ 44px, alt text, thứ tự tab.
+   - Accessibility: contrast, focus, kích thước chạm ≥ 40px (hành động chính 48), alt text, thứ tự tab.
    - Motion: có `prefers-reduced-motion`? animate có mục đích?
 4. **Điểm tốt** — 2–3 điểm nên giữ.
 

@@ -8,9 +8,9 @@ Mỗi nhóm 0–5. Điểm nhóm chỉ được 5 khi **không còn lỗi minor 
 |---|---|---|---|---|
 | **1. Structure & hierarchy** | 1 primary action rõ, thứ bậc khối đúng, không frame rỗng, tên layer có nghĩa | thứ bậc ổn nhưng 1–2 khối mờ nhạt | nhiều khối ngang cấp, primary action không rõ | không đọc được cấu trúc |
 | **2. Layout & spacing** | 100% padding/gap theo token, không overflow, cột co giãn đúng | lệch ≤ 3 chỗ nhỏ | lệch nhiều chỗ hoặc overflow nhẹ | vỡ layout |
-| **3. Typography & content** | 100% text có style, ≤ 3 bậc/khối, copy thật, tiếng Việt đủ dấu | thiếu 1–2 style, vài chỗ copy yếu | nhiều text không style, placeholder | không có hệ thống chữ |
+| **3. Typography & content** | 100% text có style, ≤ 5 bậc/khối, ≤ 3 cấp màu chữ, copy thật, tiếng Việt đủ dấu | thiếu 1–2 style, vài chỗ copy yếu | nhiều text không style, placeholder | không có hệ thống chữ |
 | **4. Component & consistency** | instance ratio cao, không vẽ lại thứ có sẵn, không override fill | vài chỗ vẽ tay thay component | nhiều khối tự dựng | không dùng DS |
-| **5. Color, contrast, states & a11y** | 0 cặp fail, đủ state, light/dark đúng, vùng chạm ≥ 44 | 1–2 cặp fail minor | nhiều cặp fail hoặc thiếu state | fail contrast hàng loạt |
+| **5. Color, contrast, states & a11y** | 0 cặp fail, đủ state, light/dark đúng, màu đúng nghĩa (`semantic-color-roles.md`), vùng chạm ≥ 40 (chính: 48) | 1–2 cặp fail minor | nhiều cặp fail hoặc thiếu state | fail contrast hàng loạt |
 
 Điểm tổng = cộng 5 nhóm. Ghi kèm **số lỗi theo severity** — điểm không thay thế severity.
 

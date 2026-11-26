@@ -561,6 +561,7 @@
       "agent": "ux-architect",
       "role": "ux",
       "skills": [
+        "ux-sitemap",
         "ui-naming"
       ],
       "inputs": {
@@ -581,7 +582,8 @@
           "Sitemap"
         ],
         "documents": [
-          "projects/<slug>/ux/sitemap.md"
+          "projects/<slug>/ux/sitemap-by-role.md",
+          "projects/<slug>/ux/sitemap-metrics.md"
         ],
         "artifacts": [
           "sitemap (draft)"
@@ -594,7 +596,11 @@
       "success_criteria": [
         "100% màn có mã duy nhất (A1/B4/E2)",
         "Mỗi màn ghi template hay instance",
-        "Không màn mồ côi; mọi màn đến được từ entry theo vai trò"
+        "Không màn mồ côi; mọi màn đến được từ entry theo vai trò",
+        "Sitemap tối giản, lấy người dùng làm trọng tâm: ≤ 3 tầng (tab → tab con → detail), tab con ≤ 4 và có tab mặc định, việc chính của mỗi vai trò ≤ 3 chạm (skill ux-sitemap)",
+        "0 màn trung gian/hub rỗng; cùng nghiệp vụ = 1 mã + 1 frame dùng chung (khác quyền, không khác màn)",
+        "Section/shortcut/filter không bị đếm là màn; số liệu khớp 100% output ux/count-sitemap.py",
+        "Không tự đổi mô hình đã chốt; mọi đề xuất đổi ghi XĐ-xx và dừng chờ user"
       ],
       "failure_route": {
         "to": "sitemap",
@@ -917,7 +923,9 @@
       "skills": [
         "ui-wireframe",
         "ui-naming",
-        "figma-designer"
+        "figma-designer",
+        "ux-writing",
+        "ds-typography"
       ],
       "inputs": {
         "required": [
@@ -1234,7 +1242,8 @@
       "skills": [
         "figma-designer",
         "ui-naming",
-        "ui-data-table"
+        "ui-data-table",
+        "ds-typography"
       ],
       "inputs": {
         "required": [

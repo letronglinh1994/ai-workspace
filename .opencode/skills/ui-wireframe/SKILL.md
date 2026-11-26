@@ -31,6 +31,8 @@ Skill này **không lặp lại** nội dung của các skill khác; chỉ gọi
 | `design-router` | Xác định design system phạm vi project khi chưa rõ. |
 | `ui-data-table` | Chi tiết dựng bảng dữ liệu (sort, filter, pagination, row action). |
 | `ds-typography` | Chọn đúng text style khi kit thiếu style phù hợp. |
+| `ux-writing` | Chữ thật cho từng state: CTA, empty, error, loading, success. |
+| `references/pattern-selection.md` | Chọn sheet / dialog / trang; thời điểm validate; cấu trúc form. |
 
 ---
 

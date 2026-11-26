@@ -1,0 +1,315 @@
+{
+ "role": "bac-si",
+ "title": "Sơ đồ màn hình Bác sĩ",
+ "lead": "4 nhánh cấp 1 · 18 màn · 8 tab trong màn S-21 · 3 filter ở S-30 · C3: 3 màn",
+ "width": 1950,
+ "height": 578,
+ "nodes": [
+  {
+   "kind": "header",
+   "x": 100,
+   "y": 0,
+   "w": 318,
+   "h": 86,
+   "label": "Trang chủ",
+   "count": "4 màn · tab 1",
+   "tag": "Tab"
+  },
+  {
+   "kind": "card",
+   "level": 1,
+   "x": 100,
+   "y": 110,
+   "w": 318,
+   "h": 82,
+   "code": "S-10",
+   "name": "Dashboard",
+   "desc": "3 khối theo vai trò: thống kê · lịch · tắt; menu",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 140,
+   "y": 216,
+   "w": 278,
+   "h": 65,
+   "code": "S-11",
+   "name": "Lịch hẹn hôm nay",
+   "desc": "Lịch hẹn của bác sĩ trong ngày",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 140,
+   "y": 305,
+   "w": 278,
+   "h": 65,
+   "code": "S-12",
+   "name": "Nhắc hẹn hôm nay",
+   "desc": "Khách nào chưa đến trong ngày",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 140,
+   "y": 394,
+   "w": 278,
+   "h": 65,
+   "code": "S-14",
+   "name": "Ca khám hôm nay",
+   "desc": "Ca khám của bác sĩ trong ngày",
+   "panel": false
+  },
+  {
+   "kind": "header",
+   "x": 458,
+   "y": 0,
+   "w": 318,
+   "h": 86,
+   "label": "Khám bệnh",
+   "count": "5 màn · 3 filter",
+   "tag": "Tab"
+  },
+  {
+   "kind": "card",
+   "level": 1,
+   "x": 458,
+   "y": 110,
+   "w": 318,
+   "h": 65,
+   "code": "S-30",
+   "name": "Danh sách khám",
+   "desc": "Lọc: Chờ khám · Đang khám · Đã khám",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 498,
+   "y": 199,
+   "w": 278,
+   "h": 65,
+   "code": "S-31",
+   "name": "Ca khám",
+   "desc": "5 mục: khám, ảnh, đơn",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 3,
+   "x": 554,
+   "y": 288,
+   "w": 238,
+   "h": 65,
+   "code": "S-32",
+   "name": "Kê đơn",
+   "desc": "Form kê đơn cho ca đang khám",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 498,
+   "y": 377,
+   "w": 278,
+   "h": 65,
+   "code": "S-33",
+   "name": "Bệnh án (tra cứu & xem)",
+   "desc": "Tra cứu và xem bệnh án",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 498,
+   "y": 466,
+   "w": 278,
+   "h": 65,
+   "code": "S-34",
+   "name": "Đơn đã kê",
+   "desc": "Chi tiết 1 đơn → mở S-21e",
+   "panel": false
+  },
+  {
+   "kind": "header",
+   "x": 816,
+   "y": 0,
+   "w": 318,
+   "h": 86,
+   "label": "Tiếp đón",
+   "count": "5 màn · 8 tab",
+   "tag": "Tab"
+  },
+  {
+   "kind": "card",
+   "level": 1,
+   "x": 816,
+   "y": 110,
+   "w": 318,
+   "h": 65,
+   "code": "S-20",
+   "name": "Danh sách khách hàng",
+   "desc": "Tìm theo SĐT · tên · mã; sắp xếp",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 856,
+   "y": 199,
+   "w": 278,
+   "h": 65,
+   "code": "S-21",
+   "name": "Hồ sơ khách hàng",
+   "desc": "Mọi đơn mua dịch, 8 tab bên trong",
+   "panel": true
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 856,
+   "y": 288,
+   "w": 278,
+   "h": 82,
+   "code": "S-23",
+   "name": "Lịch hẹn (theo ngày)",
+   "desc": "Lịch hẹn theo ngày: danh sách, luồng gợi ý",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 3,
+   "x": 912,
+   "y": 394,
+   "w": 238,
+   "h": 65,
+   "code": "S-24",
+   "name": "Đặt lịch hẹn",
+   "desc": "Tạo lịch hẹn mới theo 4 bước",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 3,
+   "x": 912,
+   "y": 483,
+   "w": 238,
+   "h": 65,
+   "code": "S-25",
+   "name": "Chi tiết lịch hẹn",
+   "desc": "Xem, sửa, huỷ và gửi xác nhận",
+   "panel": false
+  },
+  {
+   "kind": "header",
+   "x": 1532,
+   "y": 0,
+   "w": 318,
+   "h": 86,
+   "label": "Tài khoản",
+   "count": "4 màn · tab 4",
+   "tag": "Tab"
+  },
+  {
+   "kind": "card",
+   "level": 1,
+   "x": 1532,
+   "y": 110,
+   "w": 318,
+   "h": 65,
+   "code": "S-60",
+   "name": "Tài khoản",
+   "desc": "Thông tin cá nhân, cài đặt, trợ giúp",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 1572,
+   "y": 199,
+   "w": 278,
+   "h": 65,
+   "code": "S-61",
+   "name": "Đổi mật khẩu",
+   "desc": "Đổi mật khẩu đang nhập",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 1572,
+   "y": 288,
+   "w": 278,
+   "h": 65,
+   "code": "S-62",
+   "name": "Cài đặt",
+   "desc": "Thông báo, bảo mật, ngôn ngữ",
+   "panel": false
+  },
+  {
+   "kind": "card",
+   "level": 2,
+   "x": 1572,
+   "y": 377,
+   "w": 278,
+   "h": 65,
+   "code": "S-63",
+   "name": "Trợ giúp / phiên bản",
+   "desc": "Trợ giúp và phiên bản ứng dụng",
+   "panel": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "rail",
+   "x": 514,
+   "y": 264,
+   "w": 1,
+   "h": 56.5
+  },
+  {
+   "kind": "stub",
+   "x": 514,
+   "y": 320.0,
+   "w": 40,
+   "h": 1
+  },
+  {
+   "kind": "rail",
+   "x": 872,
+   "y": 370,
+   "w": 1,
+   "h": 145.5
+  },
+  {
+   "kind": "stub",
+   "x": 872,
+   "y": 426.0,
+   "w": 40,
+   "h": 1
+  },
+  {
+   "kind": "stub",
+   "x": 872,
+   "y": 515.0,
+   "w": 40,
+   "h": 1
+  },
+  {
+   "kind": "stub",
+   "x": 1134,
+   "y": 231.0,
+   "w": 40,
+   "h": 1
+  }
+ ],
+ "panel": {
+  "x": 1174,
+  "y": 92.5,
+  "w": 278,
+  "h": 278
+ }
+}
