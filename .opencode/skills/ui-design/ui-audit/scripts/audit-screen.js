@@ -32,7 +32,9 @@ const overflow = frames
 
 // --- typography ---
 const texts = type('TEXT');
-const noStyle = texts.filter((t) => !t.textStyleId && !inInstance(t)).map((t) => ({ id: t.id, name: t.name, chars: t.characters.slice(0, 40) }));
+const noStyle = texts
+  .filter((t) => !t.textStyleId || t.textStyleId === figma.mixed)
+  .map((t) => ({ id: t.id, name: t.name, chars: t.characters.slice(0, 40), inInstance: inInstance(t) }));
 const sizes = {};
 for (const t of texts) if (typeof t.fontSize === 'number') sizes[t.fontSize] = (sizes[t.fontSize] || 0) + 1;
 const offGrid = Object.keys(sizes).map(Number).filter((s) => s % 2 !== 0);
@@ -68,7 +70,7 @@ return {
   counts: { nodes: all.length, frames: frames.length, instances: instances.length, texts: texts.length, instanceRatioPct: instanceRatio },
   structure: { emptyFrames, badNames, primaryButtons },
   layout: { noAutoLayout: noAutoLayout.slice(0, 20), noAutoLayoutCount: noAutoLayout.length, overflow },
-  typography: { missingStyle: noStyle.length, missingStyleSample: noStyle.slice(0, 20), sizes, offGridSizes: offGrid },
+  typography: { missingStyle: noStyle.length, missingStyleMaster: noStyle.filter((t) => !t.inInstance).length, missingStyleInstance: noStyle.filter((t) => t.inInstance).length, missingStyleSample: noStyle.slice(0, 20), sizes, offGridSizes: offGrid },
   paint: { rawFillCount: rawFills.length, rawFillSample: rawFills.slice(0, 20) },
   content: { placeholders },
   a11y: { smallTouchCount: smallTouch.length, smallTouchSample: smallTouch.slice(0, 15) },

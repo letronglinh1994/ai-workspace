@@ -185,6 +185,9 @@ Không bịa component mới cho từng trạng thái nếu DS chưa có; mô t�
 ## 12. Checklist trước khi báo xong
 
 - [ ] Mọi ô là instance `Table/Cell` / `Table/Header Cell`; 0 frame tự vẽ trong bảng.
+- [ ] Mọi text trong ô/header/pagination dùng **text style của file** — 0 text rời (`textStyleId` null), kể cả text trong component master. Đo bằng `.opencode/skills/ui-design/figma-designer/scripts/audit-text-styles.js` với node `Table/Cell`, `Table/Header Cell`, `Pagination`; `unstyled > 0` = blocker.
+- [ ] Style/fill của ô được sửa ở **component gốc** (`Table/Cell`, `Table/Header Cell`, `Pagination`, hoặc `Tag`/`Button`/`Avatar` nếu lỗi nằm ở component lồng) — **không** gán tay trên instance của bảng. Đo bằng `.opencode/skills/design-system/ds-component-builder/scripts/audit-master-inheritance.js`: master `unstyled = 0`, override loại (a) = 0, instance mới tạo từ master khớp 100% (xem `.opencode/skills/design-system/references/fix-at-source.md`).
+- [ ] Text nằm trong `SLOT` (ví dụ `Bar > content`) là **nội dung từng instance**, không kế thừa style: text mặc định của slot master phải đúng style; text người dùng nhập phải được gán style tại chỗ và ghi rõ là ngoại lệ.
 - [ ] Header row và body row có cùng width từng cột; đúng **1 cột FILL**.
 - [ ] Cả chuỗi `Block → Body → wrap → Table → Row` là FILL; không set `minWidth`.
 - [ ] Nền nằm ở row (header/body/total), cell không có fill.

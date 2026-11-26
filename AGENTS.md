@@ -15,12 +15,13 @@
 
 ## Nguyên tắc bắt buộc
 
-1. **Skill trước, làm sau.** Việc nào thuộc chuyên môn nào thì load skill tương ứng bằng tool `skill` (ID = tên thư mục skill) trước khi thực hiện.
-2. **Không bịa.** Không có dữ liệu thì ghi rõ `Giả định:` hoặc hỏi lại. Không tự tạo số liệu thị trường, không tự thêm màn hình ngoài phạm vi.
-3. **Đúng phạm vi.** Mỗi agent chỉ ghi file trong thư mục của mình (xem từng agent). Không sửa file của agent khác; muốn thay đổi thì ghi vào báo cáo để orchestrator route lại.
-4. **Đúng nơi ghi.** Kết quả công việc → `projects/<slug>/`. Dữ liệu Design System → `design-systems/<id>/` (dùng chung) hoặc `design-systems/projects/<slug>/` (riêng dự án). Không tạo bản sao DS trong `projects/`.
-5. **Không tự `git push`, không commit secret.** Các file `.env*`, `service.json`, token phải nằm ngoài repo.
-6. **Kết thúc mỗi task** trả về báo cáo ngắn: đã làm gì · file nào · còn thiếu gì · bước tiếp theo.
+1. **Điều phối trước, làm sau.** Mọi prompt người dùng nhập vào workspace — việc mới, chạy tiếp, sửa một màn hình, hay hỏi đáp cần chuyên môn — đều vào `pm-orchestrator` (node `intake` của `workflows/ux-ui/workflow.json`) trước. Orchestrator phân loại, chốt phạm vi, chọn agent, kiểm output và chấm gate. Agent chuyên môn không tự nhận prompt trực tiếp, không tự gọi agent khác, không tự mở rộng phạm vi. Luật chi tiết: `workflows/ux-ui/rules/orchestration.md` §0. Ngoại lệ duy nhất: `pm-figma-comment-orchestrator` khi user yêu cầu xử lý comment Figma.
+2. **Skill trước, làm sau.** Việc nào thuộc chuyên môn nào thì load skill tương ứng bằng tool `skill` (ID = tên thư mục skill) trước khi thực hiện.
+3. **Không bịa.** Không có dữ liệu thì ghi rõ `Giả định:` hoặc hỏi lại. Không tự tạo số liệu thị trường, không tự thêm màn hình ngoài phạm vi.
+4. **Đúng phạm vi.** Mỗi agent chỉ ghi file trong thư mục của mình (xem từng agent). Không sửa file của agent khác; muốn thay đổi thì ghi vào báo cáo để orchestrator route lại.
+5. **Đúng nơi ghi.** Kết quả công việc → `projects/<slug>/`. Dữ liệu Design System → `design-systems/<id>/` (dùng chung) hoặc `design-systems/projects/<slug>/` (riêng dự án). Không tạo bản sao DS trong `projects/`.
+6. **Không tự `git push`, không commit secret.** Các file `.env*`, `service.json`, token phải nằm ngoài repo.
+7. **Kết thúc mỗi task** trả về báo cáo ngắn: đã làm gì · file nào · còn thiếu gì · bước tiếp theo.
 
 ## Ngôn ngữ
 
@@ -52,6 +53,8 @@ projects/<slug>/    — context & kết quả công việc của dự án (khôn
 - Tên page không set được màu → AI dùng `✔︎`, không dùng emoji xanh.
 
 **Naming layer:** mọi layer AI tạo/sửa theo `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: skill `ui-naming`). Tên vai trò, tiếng Anh, `/` phân cấp: `Section/Header`, `Header Cell`, `Components/Card`, `Icon/Chevron Down`; trạng thái là variant property, không nằm trong tên. Cấm `Frame 123`, `Group 45`, `Rectangle 12`, `Text 01`, `image 4`. Đo bằng `ui-naming/scripts/audit-naming.js` trước khi báo xong.
+
+**Sửa ở component gốc:** style/token/cấu trúc sửa ở **master**, instance chỉ kế thừa. Cấm gán `textStyleId`/`fills`/token trên instance để chữa lỗi master. Bằng chứng bắt buộc: tạo instance mới từ master → khớp 100% → xoá (`.opencode/skills/design-system/references/fix-at-source.md`, script `audit-master-inheritance.js`). Vá ở instance thay cho master = blocker.
 
 **Làm theo comment:** đọc comment chưa resolve bằng `get_comments` (MCP), phân loại, giao agent chuyên môn, kiểm lại node rồi đánh dấu `✔︎`. Không resolve comment thay user. Quy trình đầy đủ: `.opencode/skills/design-system/references/figma-comment-workflow.md`. Agent điều phối: `pm-figma-comment-orchestrator` (`/agent/pm-figma-comment-orchestrator`).
 
@@ -93,10 +96,10 @@ design-systems/
 ## Thứ tự bàn giao mặc định
 
 ```
-ux-product-research → ux-architect → ui-designer → ui-design-system → ui-motion-designer → qa-ux-ui-audit
+pm-orchestrator (intake) → ux-product-research → ux-architect → ui-designer → ui-design-system → ui-motion-designer → qa-ux-ui-audit
 ```
 
-Orchestrator được rút gọn thứ tự nếu dự án không cần (ví dụ: chỉ review một màn hình có sẵn).
+Mọi prompt đều bắt đầu ở `pm-orchestrator`. Orchestrator được rút gọn thứ tự nếu dự án không cần (ví dụ: chỉ review một màn hình có sẵn), nhưng không được bỏ bước phân loại và chấm gate.
 
 ## Quy ước file trong project
 

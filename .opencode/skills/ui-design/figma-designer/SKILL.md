@@ -65,6 +65,10 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 - **Text styles.** Create the named styles in [Token reference → Text styles](#text-styles) (Heading 1 to 6, Title 1 to 5, Body 1 to 6, Button-lg/md/sm/Xsm, Caption 1 to 5). Use the names exactly, including capitalization.
   - Group them in folders by type, so the panel reads `Heading / Heading 1`, `Body / Body 4`, `Button / Button-md`.
   - Every text layer uses one of these styles. Never set a loose size or weight; changing the weight on a styled layer detaches the style.
+  - **Luật cứng — 0 text rời (unstyled).** Mọi `TEXT` node phải có `textStyleId` (không `null`, không `figma.mixed`) — kể cả text trong component master, ô bảng, badge, số liệu, caption, tooltip và text trang trí. Size/weight/line-height chỉ được đến từ style; **không** set `fontSize`/`fontName` thủ công để làm nhanh.
+  - File/DS chưa có style đúng → tạo style theo scale của file rồi gán, hoặc dừng và báo thiếu. **Không** để text tự do rồi báo xong.
+  - Đo trước khi báo xong: dán `scripts/audit-text-styles.js` vào `use_figma` với `ROOT_ID` = frame/component vừa làm và `INCLUDE_INSTANCES = true`. `unstyled > 0` = **blocker**, phải sửa trước khi trả kết quả. Text trong instance không được miễn trừ nếu override làm mất style.
+- **Luật cứng — sửa ở component gốc, không sửa ở instance.** Master sở hữu style/token/cấu trúc; instance chỉ kế thừa. Gán `textStyleId`/`fills`/`boundVariables` cho instance để chữa lỗi mà master vẫn sai = chữa triệu chứng, master đổi lần sau là lệch lại. Chỉ chấp nhận bằng chứng: tạo instance mới từ master → style/fill khớp master → xoá. Nested component (Tag/Button/Avatar lồng trong ô) sửa ở component của chính nó. Chi tiết: `.opencode/skills/design-system/references/fix-at-source.md`.
 - **Which group to use:**
   - **Heading:** page and section headings, largest to smallest. Heading 1 is the hero.
   - **Title:** card titles, list item titles, labels that lead a block, nav items.
@@ -194,7 +198,8 @@ When the task is a landing page, also follow the user's `landing-page-design` sk
 
 ## Checklist (run before reporting)
 
-- [ ] Every text layer uses a named text style (Heading, Title, Body, Button, Caption) on the Tailwind scale
+- [ ] Every text layer uses a named text style (Heading, Title, Body, Button, Caption) on the Tailwind scale — đo bằng `scripts/audit-text-styles.js`: `unstyled = 0`, `coverage = 100%` (kể cả text trong component và instance). 1 text rời = blocker, không báo xong.
+- [ ] Mọi sửa style/token nằm ở **component master**; instance chỉ kế thừa — 0 override loại (a) (paint/style set tay trên instance không có khác biệt nội dung). Bằng chứng: instance mới tạo từ master khớp 100%, đo bằng `.opencode/skills/design-system/ds-component-builder/scripts/audit-master-inheritance.js`. Sửa instance thay cho master = blocker.
 - [ ] Every padding and gap is bound to a spacing variable
 - [ ] Every radius is bound to a radius variable, and nested radii follow the formula
 - [ ] Every fill and stroke is bound to a `Color System` token (never a raw hex or a Core Color), and Light and Dark modes both work

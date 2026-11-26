@@ -4,10 +4,11 @@
 |---|---|
 | Dự án | `gsv-mobile-app` |
 | Người lập | Orchestrator |
-| Ngày | 2026-11-24 |
+| Ngày | 2026-11-26 (cập nhật) |
 | Design System | `my-design-system` (DS mặc định) + Figma DS thật của dự án |
 | Figma file | `MoRZoglm5QBEAMhABK607c` — đã kiểm tra truy cập được |
-| Trạng thái | `Chờ duyệt` |
+| Workflow | `workflows/ux-ui` v2.2.0 — mọi prompt qua node `intake` |
+| Trạng thái | `Đang chạy` — xong Research + IA, tiếp theo User Flow |
 
 ## 1. Mục tiêu đợt này
 
@@ -16,9 +17,11 @@ Chốt **UX MVP cho App Nội bộ (Staff App)**: user flow · IA · sitemap · 
 **Kết quả bàn giao**
 
 1. `research.md` — persona/JTBD/requirements bổ trợ, **chỉ dựa trên BA**, không thêm số liệu thị trường.
-2. `ux/flows.md`, `ux/ia.md`, `ux/sitemap.md`, `ux/wireframe.md`.
-3. Page wireframe trong Figma: `✔︎ UX – Staff App` (page mới trong file `MoRZoglm5QBEAMhABK607c`), kèm flow diagram native Figma.
-4. `review/review-2026-11-24.md` — review UX/a11y/scope.
+2. `research/web-system/` — dữ liệu thật trích từ hệ thống web GSV: 14 màn, 6 form, enum, phân quyền, menu 40 mục, `gap-vs-ba.md`.
+3. `ux/IA-Architecture.md` — kiến trúc IA 3 shell, Staff App S-00…S-63, Patient App P-00…P-60, ma trận quyền, 10 gap chặn.
+4. `ux/flows.md`, `ux/sitemap.md` — bước tiếp theo (agent `ux-architect`).
+5. `ux/wireframe.md` + page Figma `✔︎ UX – Staff App` (page mới trong file `MoRZoglm5QBEAMhABK607c`), kèm flow diagram native Figma.
+6. `review/ux-audit-*.md` — audit D1/D2/D3 + final theo workflow, không dùng file review cũ.
 
 ## 2. Phạm vi
 
@@ -35,22 +38,27 @@ Chốt **UX MVP cho App Nội bộ (Staff App)**: user flow · IA · sitemap · 
 
 **Ngoài phạm vi đợt này**
 
-- App Khách hàng (Patient App) — làm đợt sau.
+- App Khách hàng (Patient App) — **IA có mô tả** để chốt kiến trúc chung, nhưng **không dựng wireframe/UI** đợt này.
 - Thu tiền nhanh, hoa hồng, nhập liệu bệnh án nâng cao, ký số từ xa (Giai đoạn 2 trong BA).
 - UI high-fidelity, màu/font/icon chi tiết, motion spec.
 - Mọi phân hệ BA đánh **Không**: Kho thuốc, Kế toán, Báo cáo chi tiết, Quản trị hệ thống, Đồng bộ HĐĐT.
 
 ## 3. Các bước thực hiện
 
-| # | Bước | Agent | Output | Phụ thuộc |
-|---|---|---|---|---|
-| 0 | Đọc context, kiểm tra Figma | orchestrator | plan.md (file này) | — |
-| 1 | Research bổ trợ từ BA | `product-research` | `research.md` | Bước 0 |
-| 2 | Kiến trúc trải nghiệm | `ux-architect` | `ux/flows.md`, `ia.md`, `sitemap.md` | Bước 1 |
-| 3 | Wireframe spec (markdown) | `ux-architect` | `ux/wireframe.md` | Bước 2 |
-| 4 | Dựng wireframe + flow trong Figma | `ux-architect` (skill `ui-wireframe`, `flows-figmadesign`) | Page `✔︎ UX – Staff App` | Bước 3 |
-| 5 | Review UX/a11y/scope | `design-reviewer` | `review/review-2026-11-24.md` | Bước 4 |
-| 6 | Sửa theo review (tối đa 2 vòng) | agent sở hữu | file tương ứng | Bước 5 |
+| # | Bước | Node workflow | Agent | Output | Trạng thái |
+|---|---|---|---|---|---|
+| 0 | Intake, đọc context, kiểm tra Figma | `intake` → `setup` | `pm-orchestrator` | `plan.md`, `AGENTS.md` | Xong |
+| 1 | Research bổ trợ từ BA | `research` | `ux-product-research` | `research.md` | Xong (2026-11-24) |
+| 2 | Trích dữ liệu thật từ hệ thống web | `research` (bổ sung) | `ux-product-research` | `research/web-system/` | Xong (2026-11-26) |
+| 3 | Kiến trúc IA 2 app | `arch` | `ux-architect` | `ux/IA-Architecture.md` | Xong (2026-11-26) |
+| 3b | Data dictionary từ dữ liệu web đã trích | `arch` (bổ sung) | `ux-architect` | `ux/data-model/index.md` + `<entity>.md` + `screens-fields.md` | **Chưa làm — bắt buộc trước wireframe** (Gate 2) |
+| 4 | Sitemap + mã màn + template/instance | `sitemap` | `ux-architect` | `ux/sitemap.md` | **Tiếp theo** |
+| 5 | QA review sitemap | `qa-sitemap` | `qa-ux-ui-audit` | `review/ux-audit-sitemap-*.md` | Chờ bước 4 |
+| 6 | **H3a — user duyệt sitemap** | `h3a` | `user` | sitemap approved | Chờ bước 5 |
+| 7 | User flows theo vai trò + edge case | `flows` | `ux-architect` | `ux/flows.md` + flow diagram | Chờ bước 6 |
+| 8 | QA flows + **H3b duyệt flows** | `qa-arch` → `h3b` | `qa-ux-ui-audit`, `user` | `review/ux-audit-architecture-*.md` | Chờ bước 7 |
+| 9 | Wireframe spec + dựng Figma | `wire` | `ui-designer` | `ux/wireframe.md` + page Figma | Chờ bước 8 |
+| 10 | QA wireframe | `qa-wire` → `h4` | `qa-ux-ui-audit` | `review/ux-audit-wireframe-*.md` | Chờ |
 
 **Chia lô để kiểm soát chất lượng** (mỗi lô: flow → wireframe spec → Figma → user duyệt):
 
@@ -70,10 +78,17 @@ Chốt **UX MVP cho App Nội bộ (Staff App)**: user flow · IA · sitemap · 
 | 2026-11-24 | Wireframe **dựng trong Figma**, không chỉ markdown | User |
 | 2026-11-24 | Dùng file Figma `MoRZoglm5QBEAMhABK607c`, tạo **page mới**, không sửa page có sẵn | Orchestrator (chờ user xác nhận) |
 | 2026-11-24 | Ưu tiên MVP theo brief §11; thu tiền nhanh & Giai đoạn 2 để sau | Orchestrator (suy ra từ brief) |
+| 2026-11-26 | Mọi prompt đi qua `pm-orchestrator` (node `intake`); luật tại `workflows/ux-ui/rules/orchestration.md` §0 | User |
+| 2026-11-26 | File IA đặt tên `ux/IA-Architecture.md` (không dùng `ux/ia.md`) | User |
+| 2026-11-26 | Dữ liệu trích từ hệ thống web là nguồn tham chiếu nghiệp vụ/UI; không thay thế BA | Orchestrator |
+| 2026-11-26 | Che PII ảnh chụp web (blur `table tbody`); không commit credential/token | User |
+| 2026-11-26 | Tách `Sitemap` và `User Flows` khỏi `UX Architecture` thành 2 node riêng (`sitemap`, `flows`); thêm QA riêng cho sitemap (`qa-sitemap`) | Hai bước quan trọng, cần review độc lập trước khi viết tiếp | User |
+| 2026-11-26 | Thêm 2 human checkpoint: `H3a` duyệt Sitemap, `H3b` duyệt User Flows | User yêu cầu con người duyệt cả 2 bước | User |
+| 2026-11-26 | Duyệt trên canvas Figma trước, sau khi user OK mới cập nhật `workflow.json` + md | Tránh sửa file khi thiết kế còn thay đổi | User |
 
 ## 5. Giả định
 
-1. BA `BA_Mobile_PhanMemPhongKham.docx` là nguồn nghiệp vụ duy nhất; không có thêm tài liệu phỏng vấn người dùng.
+1. BA `BA_Mobile_PhanMemPhongKham.docx` là nguồn nghiệp vụ gốc; dữ liệu web thật (`research/web-system/`) chỉ dùng đối chiếu, không thay BA.
 2. Wireframe làm **low-fidelity grayscale**, không cần brand guideline được duyệt.
 3. Bộ UI kit/DS trong file Figma đủ để dựng wireframe; nếu thiếu component sẽ ghi lại, không tự tạo mới.
 4. Người dùng cuối duyệt từng lô trước khi chuyển lô tiếp theo.
@@ -88,8 +103,12 @@ Chốt **UX MVP cho App Nội bộ (Staff App)**: user flow · IA · sitemap · 
 | 4 | Dữ liệu mẫu thật (dịch vụ, bác sỹ, khung giờ) — brief §12.8 | Độ tin cậy wireframe | Dùng dữ liệu mẫu giả định, ghi rõ |
 | 5 | `my-design-system` trong workspace **trống dữ liệu** | Không có token để tham chiếu | Chỉ dùng để dựng wireframe grayscale; UI high-fi sau |
 | 6 | `brand-guideline.md` còn `TBD` (logo, font, tagline) và chưa duyệt | Ảnh hưởng UI, không ảnh hưởng wireframe | Chặn ở bước UI, không chặn UX |
-| 7 | Agent `ux-architect` khai báo skill `user-flow`/`information-architecture`/`sitemap`/`wireframe` **không tồn tại** trong workspace | Sai skill khi chạy | Dùng `ui-wireframe` + `flows-figmadesign`; ghi nhận để sửa agent sau |
+| 7 | ~~Agent `ux-architect` khai báo skill `user-flow`/`information-architecture`/`sitemap`/`wireframe` không tồn tại~~ | — | **Đã xử lý**: agent chỉ còn `ui-wireframe`, `flows-figmadesign`, `ui-naming`, `design-router` |
 | 8 | Khối lượng ~28 màn hình | Tràn scope | Chia 3 lô, duyệt từng lô |
+| 9 | Hệ thống web **không có portal khách hàng** | Patient App không có nguồn UI thật | IA Patient App dựa trên BA + suy luận có nhãn `Giả định:`; cần user xác nhận |
+| 10 | Danh sách lịch hẹn/khám/đơn thuốc/khiếu nại trên web **0 dòng** | Giá trị trạng thái chưa xác minh | Dùng trạng thái BA mô tả; ghi rõ chưa đối chiếu |
+| 11 | Web thiếu field: email, `Hạng` KH, `Nguồn KH`, `Mẫu khám`, dị ứng/bệnh nền, gói dịch vụ, ICD-10, EMR | Không thể chốt form chỉ từ web | Lấy BA làm gốc, đánh dấu `[cần xác nhận]` |
+| 12 | Chưa lấy được enum `Hình thức thu` của phiếu thu | Màn thanh toán thiếu nhãn | Không tự đặt giá trị; chờ user/BA |
 
 ## 7. Mobbin — reference UX đã thu thập (2026-11-24)
 
@@ -110,7 +129,9 @@ Tài khoản Mobbin đã đăng nhập, truy cập được thư viện iOS scre
 ## 8. Tiêu chí hoàn thành (DoD)
 
 - Mỗi flow có happy path + ≥1 edge case (rỗng/lỗi/mất mạng/quyền hạn).
-- Sitemap phủ đủ 3 lô, ghi rõ template vs instance.
+- Mỗi vai trò chính (lễ tân · bác sỹ · CSKH) có ≥1 flow happy path + edge case.
+- Sitemap phủ đủ 3 lô, ghi rõ template vs instance; đã qua `qa-sitemap` + user duyệt `H3a`.
+- Flows đã qua `qa-arch` + user duyệt `H3b`.
 - Wireframe Figma: mỗi màn hình 1 frame đặt tên theo `sitemap.md`, có trạng thái rỗng/lỗi cho màn danh sách.
 - Review không còn lỗi `blocker`; `major` đã xử lý hoặc ghi rõ lý do giữ.
 - Không có màn hình nào thuộc danh sách **Không** của BA.

@@ -18,6 +18,8 @@ Tham số sau tên lệnh được truyền vào `$ARGUMENTS`, ví dụ:
 
 Bỏ trống tham số với lệnh `/agent/*` → agent hỏi lại trước khi làm.
 
+> **Luật điều phối:** mọi prompt (kể cả không dùng `/command`) đều vào `pm-orchestrator` trước — agent này phân loại và giao việc. Gọi thẳng `/agent/<chuyên môn>` chỉ dùng khi bạn chủ động override cho một việc đã rõ phạm vi; agent đó phải ghi rõ "chạy ngoài điều phối" và trả kết quả để orchestrator cập nhật run state. Chi tiết: `workflows/ux-ui/rules/orchestration.md` §0.
+
 ## Agent
 
 | Lệnh | Agent | Mode | Việc |

@@ -39,6 +39,7 @@ The goal is to create components that are:
 9. Preserve existing components unless modification is explicitly requested.
 10. Never claim successful Figma execution without verifying the actual result.
 11. **Never repaint a copied asset** (pasted / imported / library copy) — tokenising a copy forks it and future updates of the source stop applying. Report it instead; see §5.
+12. **Fix at the source component, never at the instance.** The master owns style, tokens and structure; instances only inherit. Setting `textStyleId` / `fills` / `boundVariables` on an instance to mask a master defect is forbidden — the next master change leaves those instances behind. Read `.opencode/skills/design-system/references/fix-at-source.md` before touching any component.
 
 ## 3. COMPONENT AUDIT
 
@@ -470,6 +471,7 @@ Construction workflow:
 9. Apply semantic layer naming.
 10. Create representative component examples.
 11. Verify the resulting component structure.
+12. Prove inheritance: build a fresh instance from the master, compare its text styles and bound fills to the master, then delete it (see `.opencode/skills/design-system/references/fix-at-source.md`).
 
 Use native Figma components rather than flattening reusable elements into images or static shapes.
 
@@ -509,6 +511,12 @@ Validate the following:
 - Optional elements can be controlled.
 - Instances remain easy to customize.
 - No unnecessary variant combinations.
+
+**Master vs instance (hard gate)**
+- 0 defects in the master: every text has `textStyleId`, every paint binds the right token — measured on the master, never inferred from instances.
+- Overrides of type (a) — paint/style set on an instance with no content difference — are `0`; type (b) (per-instance data) carries a reason; type (c) (variant / swap / property) is fine.
+- Proof by fresh instance: create a new instance from the master, read its text styles and bound fills, compare to the master, delete it. Every row must match. A fixed instance with an unfixed master is a **fail**.
+- Measured with `scripts/audit-master-inheritance.js` (`CREATE_TEST_INSTANCE = true`) — not eyeballed. See `.opencode/skills/design-system/references/fix-at-source.md`.
 
 ## 12. FAILURE HANDLING
 
@@ -572,7 +580,8 @@ Order of operations when all four are involved: tokens first (`ds-token-builder`
 - [ ] Properties use the simplest type that works (Boolean / Text / Instance Swap / Variant)
 - [ ] Root is `FIXED width / HUG height`, inner rows `FILL/HUG`, and toggling every boolean on a real instance changes the frame size (verified numerically, not assumed)
 - [ ] Wrap auto-layout (not grid) used when variant heights differ; 0 overlapping bounding boxes measured
-- [ ] Every text node carries a text style that matches its role and its size variant — 0 unstyled text nodes
+- [ ] Every text node carries a text style that matches its role and its size variant — 0 unstyled text nodes. Đo bằng `.opencode/skills/ui-design/figma-designer/scripts/audit-text-styles.js` (`unstyled = 0`); 1 text rời = **blocker**, không bàn giao component.
+- [ ] **Sửa ở gốc:** mọi style/token được gán cho **master**, không gán cho instance để che lỗi master. Đo bằng `scripts/audit-master-inheritance.js` (`CREATE_TEST_INSTANCE = true`): master `unstyled = 0`, override loại (a) = 0, mọi dòng "instance mới vs master" = PASS. Nested text (Tag/Button/Avatar lồng) sửa ở component của chính nó — xem `.opencode/skills/design-system/references/fix-at-source.md`.
 - [ ] Instance-swap properties exist only where every variant can meaningfully use the same slot; otherwise plain nested instances
 - [ ] Variant names read back with keys intact after any move/combine (`Type=…, State=…, Size=…`), and the set exposes the expected variant properties
 - [ ] Fill discipline: one fill per ancestor→descendant chain; component root transparent; no decorative fills on sets, wrappers, label rows or spacers

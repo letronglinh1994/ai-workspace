@@ -573,6 +573,7 @@ Báo cáo phải có bảng `Background | Foreground | Contrast Ratio | Expected
 | Rebind "works" but verify still finds thousands | Mixed `fills` / `textRangeFills` / `effects` fell through the array branch | Branch on `field` and `node.type` **before** the paint branch |
 | Gradient fill keeps the old binding | No API to bind an individual `gradientStops[i]` | Accept and document it, or replace the gradient with a flat variable-bound fill |
 | Writes on instance children silently no-op | Instance overrides are read-mostly for some fields | Rebind the main component; list instance-level leftovers for manual fix |
+| "Fixed" every instance but the next token change misses them | The value was written **on the instance**, so it became an override instead of inheriting | Fix the master and **reset** the override (type (a)); keep only per-instance data (type (b)). Measure with `ds-component-builder/scripts/audit-master-inheritance.js`; see `.opencode/skills/design-system/references/fix-at-source.md` |
 | `figma.loadAllPagesAsync()` is not a function | Removed in remote/sandboxed runtimes | Iterate `figma.root.children` |
 | Code block rejected | `use_figma` code cap (~50 000 chars) | Batch pages, keep the script template in a file and inject `__START__` / `__END__` |
 | Variables created earlier look stale | `getLocalVariablesAsync()` snapshot taken before a collection was recreated | Re-fetch inside every call; never cache across calls |

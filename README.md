@@ -5,7 +5,7 @@ Workspace quản lý **AI Agent** và **AI Skill** cho công việc thiết kế
 ## Bắt đầu
 
 1. Mở OpenCode **tại thư mục này** (hoặc `File → Open Folder` trong VS Code rồi mở OpenCode).
-2. Session mới sẽ tự chọn agent **`pm-orchestrator`**.
+2. Session mới sẽ tự chọn agent **`pm-orchestrator`**. Mọi prompt đều phải qua orchestrator: nó phân loại, chốt phạm vi, giao agent và chấm gate (`workflows/ux-ui/rules/orchestration.md` §0).
 3. Giao việc bằng tiếng Việt, ví dụ:
 
 ```
@@ -35,6 +35,8 @@ design-systems/      nguồn dữ liệu Design System DUY NHẤT
 projects/
   _template/         mẫu context dự án
   <slug>/            context & kết quả công việc (không chứa DS)
+workflows/
+  ux-ui/             workflow chuẩn: intake → H1..H7 → END (pm-orchestrator chạy)
 ```
 
 ## Design System
@@ -52,7 +54,7 @@ projects/
 
 | Agent | Dùng khi |
 | --- | --- |
-| `pm-orchestrator` | Mọi đầu việc mới — phân tích, lập plan, điều phối |
+| `pm-orchestrator` | **Mọi prompt** — phân loại, lập plan, giao việc, chấm gate |
 | `ux-product-research` | Cần research, persona, đối thủ, DVF, requirements |
 | `ux-architect` | Cần flow, IA, sitemap, wireframe |
 | `ui-designer` | Cần concept thị giác, layout, typography, đặc tả UI |
@@ -61,7 +63,7 @@ projects/
 | `qa-ux-ui-audit` | Cần review UI/UX, accessibility, QA |
 | `pm-figma-comment-orchestrator` | Cần xử lý comment Figma: triage → giao agent → kiểm lại → đánh `✔︎` |
 
-Subagent không tự chạy: orchestrator (hoặc bạn) gọi qua tool `subagent`.
+Subagent không tự chạy và không tự nhận prompt trực tiếp: chỉ `pm-orchestrator` gọi qua tool `subagent` (trừ luồng comment Figma).
 
 ## Tạo dự án mới
 

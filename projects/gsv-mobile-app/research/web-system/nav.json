@@ -1,0 +1,194 @@
+[
+ {
+  "text": "Tiếp đón",
+  "href": "/home"
+ },
+ {
+  "text": "Danh sách khách hàng",
+  "href": "/customer"
+ },
+ {
+  "text": "Lịch hẹn",
+  "href": "/appointment"
+ },
+ {
+  "text": "Khám bệnh",
+  "href": "/home"
+ },
+ {
+  "text": "Danh sách khám bệnh",
+  "href": "/examination"
+ },
+ {
+  "text": "Đơn thuốc",
+  "href": "/prescription"
+ },
+ {
+  "text": "Đơn thuốc quốc gia",
+  "href": "/don-thuoc-quoc-gia"
+ },
+ {
+  "text": "Kho hàng",
+  "href": "/home"
+ },
+ {
+  "text": "Danh sách sản phẩm",
+  "href": "/inv-item"
+ },
+ {
+  "text": "Quản lý giá",
+  "href": "/inv-item-price"
+ },
+ {
+  "text": "Nhập hàng",
+  "href": "/inv-receipt"
+ },
+ {
+  "text": "Xuất hàng",
+  "href": "/inv-transfer-out"
+ },
+ {
+  "text": "Phiếu bán hàng",
+  "href": "/inv-transfer-out-sale"
+ },
+ {
+  "text": "Cảnh báo hết hàng",
+  "href": "/inv-out-of-stock"
+ },
+ {
+  "text": "Chốt kho",
+  "href": "/inv-stock-close"
+ },
+ {
+  "text": "Phiếu dự trù",
+  "href": "/inv-provision"
+ },
+ {
+  "text": "Thu phí",
+  "href": "/home"
+ },
+ {
+  "text": "Quy tắc sinh mã",
+  "href": "/fin-receipt-code-rule"
+ },
+ {
+  "text": "Mẫu phiếu thu",
+  "href": "/fin-receipt-template"
+ },
+ {
+  "text": "Viết phiếu thu",
+  "href": "/fin-receipt"
+ },
+ {
+  "text": "Chờ thu phí",
+  "href": "/fin-pending"
+ },
+ {
+  "text": "Tổng hợp",
+  "href": "/fin-receipt-report"
+ },
+ {
+  "text": "Tổng hợp chi tiết",
+  "href": "/fin-receipt-report-item"
+ },
+ {
+  "text": "Xuất hóa đơn điện tử",
+  "href": "/e-invoice"
+ },
+ {
+  "text": "Chăm sóc khách hàng",
+  "href": "/home"
+ },
+ {
+  "text": "Nhắc hẹn",
+  "href": "/customer-care/reminder"
+ },
+ {
+  "text": "Chăm sóc sau điều trị",
+  "href": "/care"
+ },
+ {
+  "text": "Khách hẹn không đến",
+  "href": "/customer-care/missed-appointment"
+ },
+ {
+  "text": "Sinh nhật",
+  "href": "/holiday"
+ },
+ {
+  "text": "Khiếu nại",
+  "href": "/complain"
+ },
+ {
+  "text": "Báo cáo",
+  "href": "/home"
+ },
+ {
+  "text": "Doanh thu - Doanh số",
+  "href": "/report/fin"
+ },
+ {
+  "text": "Dịch vụ - Điều trị",
+  "href": "/report/customer-service"
+ },
+ {
+  "text": "Thống kê khách hàng",
+  "href": "/report/customer"
+ },
+ {
+  "text": "Chăm sóc khách hàng",
+  "href": "/report/care"
+ },
+ {
+  "text": "Kế toán",
+  "href": "/report/accountant"
+ },
+ {
+  "text": "Kết toán kho",
+  "href": "/report/inventory"
+ },
+ {
+  "text": "Hoa hồng",
+  "href": "/commission-report"
+ },
+ {
+  "text": "Danh mục",
+  "href": "/home"
+ },
+ {
+  "text": "Phân quyền",
+  "href": "/home"
+ },
+ {
+  "text": "Vai trò",
+  "href": "/role"
+ },
+ {
+  "text": "Người dùng",
+  "href": "/user"
+ },
+ {
+  "text": "Chi nhánh",
+  "href": "/branch"
+ },
+ {
+  "text": "Đơn vị",
+  "href": "/vendor"
+ },
+ {
+  "text": "Xem tất cả",
+  "href": "/appointment"
+ },
+ {
+  "text": "Xem tất cả",
+  "href": "/customer-care/reminder"
+ },
+ {
+  "text": "Xem kho hàng",
+  "href": "/inv-item"
+ },
+ {
+  "text": "Xem tất cả",
+  "href": "/examination"
+ }
+]

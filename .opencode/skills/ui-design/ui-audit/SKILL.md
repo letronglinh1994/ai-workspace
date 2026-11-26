@@ -75,8 +75,9 @@ Mỗi lỗi ghi **owner** (`ui-designer` / `ui-design-system` / `ui-motion-desig
 | **Structure** | một primary action; thứ bậc khối rõ; không frame rỗng; không layer tên `Frame 123` | đếm frame rỗng, đọc tên layer, đếm button Primary |
 | **Naming** | theo `.opencode/skills/design-system/references/layer-naming.md`: 0 tên mặc định ngoài instance; frame màn có `<Code>` khớp sitemap; component có path `Components/<Group>/<Name>`; sibling không trùng tên khác vai trò; trạng thái dùng property | `ui-naming/scripts/audit-naming.js` → `defaultNameRate`, `screenCodeCoverage`, `componentPathCoverage` |
 | **Layout** | padding/gap theo token; không overflow; cột FILL đúng; align theo trục | so padding với token; cộng chiều cao con vs frame |
-| **Typography** | 100% text có `textStyleId`; size theo scale của file; ≤ 3 bậc trong 1 khối | đếm text thiếu style, liệt kê size lạ |
+| **Typography** | 100% text có `textStyleId`; size theo scale của file; ≤ 3 bậc trong 1 khối | đếm text thiếu style bằng `.opencode/skills/ui-design/figma-designer/scripts/audit-text-styles.js` (`INCLUDE_INSTANCES = true`); liệt kê size lạ |
 | **Component** | instance ratio; không vẽ tay thứ đã có component; không override fill trong instance | `instance / tổng node`, đếm fill thô trong instance |
+| **Root fix** | lỗi style/token được chữa ở **component gốc** hay chỉ ở instance; master còn lỗi không | `.opencode/skills/design-system/ds-component-builder/scripts/audit-master-inheritance.js` (`CREATE_TEST_INSTANCE = true`) → master `unstyled`, override loại (a), kết quả instance mới vs master. Master còn lỗi **hoặc** override loại (a) > 0 = **blocker**, kể cả khi màn hình trông đúng |
 | **States** | default/hover/active/focus/disabled/empty/loading/error (theo loại) | kiểm sự tồn tại của variant, không chỉ nhìn ảnh |
 | **Color & contrast** | 3 nhóm nền × 5 state, theo `contrast-adaptive-color.md` | bảng `Background · Foreground · Ratio · Expected · Result` |
 | **Light/Dark** | cả 2 mode render đúng; không có màu copy từ light | so token 2 mode, tìm giá trị trùng |
@@ -93,6 +94,7 @@ Mỗi lỗi ghi **owner** (`ui-designer` / `ui-design-system` / `ui-motion-desig
 | **Legacy** | token/ramp còn tên thương hiệu cũ hoặc nằm ngoài thang |
 | **Typography** | mọi text style bind đủ 5 field; size/line-height theo công thức `ds-typography` |
 | **Component** | variant thừa (khác tên nhưng render giống); set thiếu state; property trùng nghĩa |
+| **Master hygiene** | master 0 text rời, 0 fill thô; instance mang override paint/style **có lý do** (dữ liệu riêng), không phải để vá master — đo bằng `.opencode/skills/design-system/ds-component-builder/scripts/audit-master-inheritance.js` + `audit-text-styles.js`; override loại (a) > 0 hoặc instance mới từ master không khớp = blocker |
 | **Documentation** | page có `≈` tài liệu khớp component hiện tại (số variant, token đã đổi) |
 
 ### 4.3 Doc audit (khi user comment "tài liệu không đúng quy chuẩn")
@@ -105,7 +107,8 @@ Audit trang tài liệu **so với trang mẫu đã được duyệt**, không s
 | Section order & count | so danh sách section với template | thiếu/thừa section, đổi thứ tự |
 | Block count | số block vs số `Type`/`Size` của component | thiếu block cho Type mới |
 | Instance thật | số instance + variant phủ `x/y` | copy default variant, hoặc 0 instance |
-| Text style | text thiếu `textStyleId` | > 0 (trừ text trong instance) |
+| Text style | text thiếu `textStyleId` (kể cả text trong component master; instance chỉ bị tính khi override làm mất style) | > 0 = blocker |
+| Sửa ở gốc | lỗi style/fill nằm ở master hay chỉ được vá trên instance | master còn lỗi, **hoặc** override loại (a) > 0, **hoặc** instance mới tạo từ master không khớp — đều là blocker |
 | Placeholder | `[AI viết content]`, `Label`, `Text` | còn placeholder |
 | Dark twin | có frame `· Dark` + pin mode | thiếu, hoặc chỉ đổi màu nền |
 | Số đo | size/hex đọc từ component/token | số bịa, hoặc lệch token hiện tại |

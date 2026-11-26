@@ -87,6 +87,17 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
         └── assets/board-sample.json
 ```
 
+Thêm nhánh dữ liệu:
+
+```
+└── ux-design/
+    └── ux-data-dictionary/            ← từ điển dữ liệu kiểu SQL trước khi wireframe
+        ├── SKILL.md
+        ├── references/field-schema.md
+        ├── templates/entity.md
+        └── scripts/audit-data-dictionary.py
+```
+
 **Quy ước**
 
 | Dấu hiệu | Ý nghĩa |
@@ -113,6 +124,7 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 | `.opencode/skills/ui-design/ui-audit/SKILL.md` | UI Design | **Audit UI trong Figma**: 2 chế độ — màn hình/page (structure, layout, typography, instance ratio, states, contrast 3 nền, light/dark) và DS health (token, alias, mode, legacy, variant thừa, doc lệch). Đo bằng `use_figma`, thang 25 điểm + severity, ghi `projects/<slug>/review/`. |
 | `.opencode/skills/ui-design/ui-naming/SKILL.md` | UI Design | **Đặt tên layer trong Figma**: page · section · layout · frame màn · container · component/set/instance · auto layout · text · icon · image · input · button · navigation · table · card · form · chart · overlay · modal · sidebar · header · footer. Bắt buộc khi dựng/sửa màn, component, wireframe và khi audit; kèm script đo tỉ lệ tên đạt chuẩn + rename an toàn. Chuẩn nội dung: `design-system/references/layer-naming.md`. |
 | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` | UX Design | **Nối luồng trong file Figma Design**: (A) board workflow bằng **component có sẵn** (Task Card, Avatar AI/Human, Role chip, connector master; 5 phase + legend; style đã duyệt) — dùng khi file có kit; (B) Mermaid → frame/text/vector khi chưa có kit. Dùng khi cần trả lời "màn A action gì thì sang màn B", hoặc dựng lại board workflow. Script: `scripts/mermaid2figma.py`. |
+| `.opencode/skills/ux-design/ux-data-dictionary/SKILL.md` | UX Design | **Từ điển dữ liệu kiểu SQL**: mỗi lần khảo sát hệ thống thật (web/app/API/DB) phải lập bảng trường — key · nhãn · kiểu · độ dài · null · enum/FK · kiểm tra · control UI · nguồn · trạng thái; kèm mapping màn ↔ trường và script audit coverage. Bắt buộc trước wireframe. |
 | `.opencode/skills/ui-design/figma-designer/SKILL.md` | Figma (bổ trợ) | **Dựng UI trong Figma**: màn hình, landing, mockup, dashboard. Đọc **trước mọi lần gọi `use_figma`**. Có 2 vai trò: (a) **khởi tạo** foundations khi file **chưa có DS**; (b) **trình bày** (Layout, Copy, Icons, Contrast, Motion) cho mọi file. Token/thang chữ của nó **không** thay DS đã có — xem §Luật phạm vi. |
 
 ### Từ khoá nhận diện nhanh
@@ -132,6 +144,7 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 | "audit UI", "review màn hình", "kiểm tra chất lượng thiết kế", "DS health", "chấm điểm UI", "soi lỗi màn" | `.opencode/skills/ui-design/ui-audit/SKILL.md` |
 | "đặt tên layer", "naming", "rename layer", "Frame 123", "tên layer", "cấu trúc layer", "section/container/header đặt tên sao", "dọn tên frame" | `.opencode/skills/ui-design/ui-naming/SKILL.md` |
 | "flow", "nối flow", "luồng", "sơ đồ màn hình", "màn A sang màn B", "điều kiện Yes/No", "mermaid", "state machine", "workflow board", "board 5 phase" | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
+| "dữ liệu gì", "trường nào", "field", "schema", "từ điển dữ liệu", "kiểu dữ liệu", "định dạng", "bắt buộc không", "enum", "data model", "kiểm hệ thống thật", "check web có field gì" | `.opencode/skills/ux-design/ux-data-dictionary/SKILL.md` |
 
 ## Ranh giới sở hữu (tránh làm sai thẩm quyền)
 
@@ -148,6 +161,7 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
 | Màn hình này có ship được không, sai chỗ nào, nặng bao nhiêu? DS còn sạch không? | `.opencode/skills/ui-design/ui-audit/SKILL.md` |
 | Layer/page/section/frame/component đặt tên thế nào, tên nào bị cấm, rename có an toàn không? | `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: `ui-design/ui-naming`) |
 | Luồng đi từ màn nào sang màn nào, action nào, điều kiện rẽ nhánh ra sao? | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
+| Thực thể này có trường nào, kiểu gì, dài bao nhiêu, bắt buộc không, enum gồm gì, lấy từ đâu? | `.opencode/skills/ux-design/ux-data-dictionary/SKILL.md` |
 | Trong file cụ thể này dùng token/value nào, thứ tự dựng màn, luật trình bày? | **File đó** (Design System của file). Nếu file chưa có DS → `.opencode/skills/ui-design/figma-designer/SKILL.md` |
 
 Khi hai file đụng nhau: **DS của file đang thiết kế thắng cả hai.** Nếu file chưa có DS: **phương pháp** lấy từ `ds-*`, **giá trị khởi tạo + cách trình bày** lấy từ `.opencode/skills/ui-design/figma-designer/SKILL.md`.

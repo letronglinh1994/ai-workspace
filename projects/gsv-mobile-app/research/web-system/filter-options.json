@@ -1,0 +1,153 @@
+[
+ {
+  "id": "appointment",
+  "path": "/appointment",
+  "dropdowns": {
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Tất cả 0 (0)"
+  ],
+  "ok": true
+ },
+ {
+  "id": "examination",
+  "path": "/examination",
+  "dropdowns": {
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)"
+  ],
+  "ok": true
+ },
+ {
+  "id": "prescription",
+  "path": "/prescription",
+  "dropdowns": {
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)"
+  ],
+  "ok": true
+ },
+ {
+  "id": "complain",
+  "path": "/complain",
+  "dropdowns": {
+   "Chọn trạng thái": [
+    "Đã xử lý",
+    "Chưa xử lý",
+    "Đang xử lý"
+   ],
+   "Chọn loại khiếu nại": [
+    "Dịch vụ",
+    "Nhân viên",
+    "Thuốc",
+    "Khác"
+   ],
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Chọn trạng thái",
+   "Chọn loại khiếu nại"
+  ],
+  "ok": true
+ },
+ {
+  "id": "customer",
+  "path": "/customer",
+  "dropdowns": {
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Sắp xếp theo Ngày tạo",
+   "Previous"
+  ],
+  "ok": true
+ },
+ {
+  "id": "reminder",
+  "path": "/customer-care/reminder",
+  "dropdowns": {
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)"
+  ],
+  "ok": true
+ },
+ {
+  "id": "care",
+  "path": "/care",
+  "dropdowns": {
+   "Điều trị": [
+    "Chăm sóc",
+    "Điều trị"
+   ],
+   "1 ngày": [
+    "1 ngày",
+    "7 ngày",
+    "1 tháng"
+   ],
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]",
+   "Điều trị",
+   "1 ngày"
+  ],
+  "ok": true
+ },
+ {
+  "id": "fin-pending",
+  "path": "/fin-pending",
+  "dropdowns": {
+   "BS CK1 Trần Văn Anh [account]": [
+    "BS CK1 Trần Văn Anh [account]",
+    "Đổi mật khẩu",
+    "Đăng xuất"
+   ]
+  },
+  "filterCandidates": [
+   "BS CK1 Trần Văn Anh [account]"
+  ],
+  "ok": true
+ }
+]

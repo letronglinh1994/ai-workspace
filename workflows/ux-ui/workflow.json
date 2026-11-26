@@ -2,21 +2,42 @@
   "schema_version": 2,
   "id": "ux-ui",
   "name": "UX/UI Workflow Template (generic)",
-  "version": "2.0.0",
-  "updated": "2026-11-24",
+  "version": "2.2.0",
+  "updated": "2026-11-26",
   "owner": "pm-orchestrator",
   "entry": "start",
   "terminal": "h7",
+  "entry_rule": "Mọi prompt của người dùng đi qua node intake (pm-orchestrator) trước khi bất kỳ agent chuyên môn nào nhận việc. Xem rules/orchestration.md §0.",
   "docs": {
     "readme": "README.md",
     "registry": "registry.json",
-    "rules": ["rules/orchestration.md", "rules/quality-gates.md", "rules/revision-loop.md", "rules/artifacts.md"],
-    "templates": ["templates/step-report.md", "templates/revision-task.md", "templates/gate-checklist.md", "templates/artifact-register.md"]
+    "rules": [
+      "rules/orchestration.md",
+      "rules/quality-gates.md",
+      "rules/revision-loop.md"
+    ],
+    "templates": [
+      "templates/step-report.md",
+      "templates/revision-task.md",
+      "templates/gate-checklist.md"
+    ]
   },
-  "artifact_statuses": ["draft", "in_review", "approved", "changes_requested", "final"],
+  "artifact_statuses": [
+    "draft",
+    "in_review",
+    "approved",
+    "changes_requested",
+    "final"
+  ],
   "project_types": [
-    "mobile-app", "web-app", "saas", "dashboard", "enterprise-system",
-    "e-commerce", "landing-page", "redesign-existing"
+    "mobile-app",
+    "web-app",
+    "saas",
+    "dashboard",
+    "enterprise-system",
+    "e-commerce",
+    "landing-page",
+    "redesign-existing"
   ],
   "scaling_rules": [
     "Task đánh dấu optional có thể bỏ qua; bỏ qua phải ghi lý do vào run state.",
@@ -26,12 +47,30 @@
     "Mọi loại dự án: H1, H2 và H7 luôn bắt buộc."
   ],
   "phases": [
-    { "id": "P00", "name": "Intake" },
-    { "id": "P01", "name": "Project Discovery" },
-    { "id": "P02", "name": "UX Architecture" },
-    { "id": "P03", "name": "Wireframe" },
-    { "id": "P04", "name": "Design System & UI" },
-    { "id": "P05", "name": "Finalization" }
+    {
+      "id": "P00",
+      "name": "Intake"
+    },
+    {
+      "id": "P01",
+      "name": "Project Discovery"
+    },
+    {
+      "id": "P02",
+      "name": "UX Architecture"
+    },
+    {
+      "id": "P03",
+      "name": "Wireframe"
+    },
+    {
+      "id": "P04",
+      "name": "Design System & UI"
+    },
+    {
+      "id": "P05",
+      "name": "Finalization"
+    }
   ],
   "nodes": [
     {
@@ -43,15 +82,101 @@
       "role": "human",
       "skills": [],
       "inputs": {
-        "required": ["Ý tưởng hoặc vấn đề cần giải quyết"],
-        "optional": ["Mục tiêu kinh doanh", "Yêu cầu chức năng", "Tài liệu tham khảo", "Link sản phẩm hiện tại"],
+        "required": [
+          "Ý tưởng hoặc vấn đề cần giải quyết"
+        ],
+        "optional": [
+          "Mục tiêu kinh doanh",
+          "Yêu cầu chức năng",
+          "Tài liệu tham khảo",
+          "Link sản phẩm hiện tại"
+        ],
         "upstream": [],
-        "human": ["Human Project Request"],
+        "human": [
+          "Human Project Request"
+        ],
         "generated": []
       },
-      "outputs": { "deliverables": ["Request đã ghi nhận"], "documents": [], "artifacts": ["request.md (nếu cần)"], "decisions": [], "open_questions": true },
-      "success_criteria": ["Có ít nhất 1 câu mô tả vấn đề/mục tiêu", "Tài liệu đính kèm được liệt kê hoặc ghi 'không có'"],
-      "failure_route": { "to": "start", "reason": "chưa có mô tả nào", "max_attempts": 3 },
+      "outputs": {
+        "deliverables": [
+          "Request đã ghi nhận"
+        ],
+        "documents": [],
+        "artifacts": [
+          "request.md (nếu cần)"
+        ],
+        "decisions": [],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Có ít nhất 1 câu mô tả vấn đề/mục tiêu",
+        "Tài liệu đính kèm được liệt kê hoặc ghi 'không có'"
+      ],
+      "failure_route": {
+        "to": "start",
+        "reason": "chưa có mô tả nào",
+        "max_attempts": 3
+      },
+      "next": "intake"
+    },
+    {
+      "id": "intake",
+      "name": "Intake & Triage — phân loại & điều phối",
+      "type": "agent",
+      "phase": "P00",
+      "agent": "pm-orchestrator",
+      "role": "pm",
+      "skills": [
+        "design-router"
+      ],
+      "entry_gate": true,
+      "inputs": {
+        "required": [
+          "Prompt / Request của người dùng"
+        ],
+        "optional": [
+          "Run state của dự án đang chạy",
+          "Tài liệu đính kèm",
+          "Link Figma hoặc sản phẩm hiện tại"
+        ],
+        "upstream": [
+          "start"
+        ],
+        "human": [
+          "Trả lời câu hỏi làm rõ (tối đa 3 câu)"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Task Classification",
+          "Route Decision",
+          "Scope Statement"
+        ],
+        "documents": [
+          "projects/<slug>/plan.md",
+          "projects/<slug>/decisions.md"
+        ],
+        "artifacts": [
+          "intake (draft)"
+        ],
+        "decisions": [
+          "nhánh A–E",
+          "agent + node được giao"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Prompt được phân loại vào đúng một nhánh A–E (rules/orchestration.md §0.1)",
+        "Xác định đúng slug, run state và node vào workflow (hoặc lý do không chạy workflow)",
+        "Phạm vi file được sửa/không được sửa đã ghi rõ",
+        "decisions.md có dòng: prompt · nhánh · agent · node"
+      ],
+      "failure_route": {
+        "to": "start",
+        "reason": "request chưa đủ để phân loại",
+        "max_attempts": 2
+      },
       "next": "setup"
     },
     {
@@ -61,17 +186,52 @@
       "phase": "P01",
       "agent": "pm-orchestrator",
       "role": "pm",
-      "skills": ["project-setup", "design-router"],
+      "skills": [
+        "project-setup",
+        "design-router"
+      ],
       "inputs": {
-        "required": ["Human Project Request"],
-        "optional": ["Reference files", "Existing product links"],
+        "required": [
+          "Human Project Request"
+        ],
+        "optional": [
+          "Reference files",
+          "Existing product links"
+        ],
         "upstream": [],
-        "human": ["Trả lời câu hỏi làm rõ"],
+        "human": [
+          "Trả lời câu hỏi làm rõ"
+        ],
         "generated": []
       },
-      "outputs": { "deliverables": ["Project Brief", "Project Scope", "Initial Requirements"], "documents": ["projects/<slug>/AGENTS.md", "brief.md"], "artifacts": ["brief (draft)"], "decisions": ["phân loại Confirmed / Assumption / Unknown"], "open_questions": true },
-      "success_criteria": ["Brief có mục tiêu, vấn đề, đối tượng sơ bộ, phạm vi", "Mọi thông tin gắn nhãn Confirmed/Assumption/Unknown", "Open Questions có danh sách + người trả lời"],
-      "failure_route": { "to": "setup", "reason": "brief chưa rõ mục tiêu/phạm vi", "max_attempts": 2 },
+      "outputs": {
+        "deliverables": [
+          "Project Brief",
+          "Project Scope",
+          "Initial Requirements"
+        ],
+        "documents": [
+          "projects/<slug>/AGENTS.md",
+          "brief.md"
+        ],
+        "artifacts": [
+          "brief (draft)"
+        ],
+        "decisions": [
+          "phân loại Confirmed / Assumption / Unknown"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Brief có mục tiêu, vấn đề, đối tượng sơ bộ, phạm vi",
+        "Mọi thông tin gắn nhãn Confirmed/Assumption/Unknown",
+        "Open Questions có danh sách + người trả lời"
+      ],
+      "failure_route": {
+        "to": "setup",
+        "reason": "brief chưa rõ mục tiêu/phạm vi",
+        "max_attempts": 2
+      },
       "next": "h1"
     },
     {
@@ -83,11 +243,43 @@
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["Project Brief (draft)", "Project Scope (draft)"], "optional": [], "upstream": ["setup"], "human": ["Quyết định duyệt"], "generated": [] },
-      "outputs": { "deliverables": ["Brief/Scope chuyển approved"], "documents": [], "artifacts": ["brief (approved)"], "decisions": ["APPROVED / CHANGES_REQUESTED"], "open_questions": false },
-      "success_criteria": ["User xác nhận rõ ràng", "Open Questions nghiệp vụ đã trả lời hoặc chấp nhận giả định"],
+      "inputs": {
+        "required": [
+          "Project Brief (draft)",
+          "Project Scope (draft)"
+        ],
+        "optional": [],
+        "upstream": [
+          "setup"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Brief/Scope chuyển approved"
+        ],
+        "documents": [],
+        "artifacts": [
+          "brief (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "User xác nhận rõ ràng",
+        "Open Questions nghiệp vụ đã trả lời hoặc chấp nhận giả định"
+      ],
       "on_approved": "research",
-      "failure_route": { "to": "setup", "reason": "user yêu cầu sửa mục tiêu/phạm vi", "max_attempts": 3 }
+      "failure_route": {
+        "to": "setup",
+        "reason": "user yêu cầu sửa mục tiêu/phạm vi",
+        "max_attempts": 3
+      }
     },
     {
       "id": "research",
@@ -96,17 +288,64 @@
       "phase": "P01",
       "agent": "ux-product-research",
       "role": "research",
-      "skills": ["ux-app-audit", "ui-naming"],
+      "skills": [
+        "ux-app-audit",
+        "ui-naming",
+        "ux-data-dictionary"
+      ],
       "inputs": {
-        "required": ["Project Brief (approved)", "Project Scope (approved)"],
-        "optional": ["Reference files", "Existing research"],
-        "upstream": ["h1"],
-        "human": ["Câu trả lời nghiệp vụ"],
-        "generated": ["câu hỏi nghiên cứu do agent đề xuất"]
+        "required": [
+          "Project Brief (approved)",
+          "Project Scope (approved)"
+        ],
+        "optional": [
+          "Reference files",
+          "Existing research"
+        ],
+        "upstream": [
+          "h1"
+        ],
+        "human": [
+          "Câu trả lời nghiệp vụ"
+        ],
+        "generated": [
+          "câu hỏi nghiên cứu do agent đề xuất"
+        ]
       },
-      "outputs": { "deliverables": ["Product Overview", "User & Stakeholder Analysis", "Business Analysis", "Functional Requirements", "Business Rules", "Research Findings"], "documents": ["projects/<slug>/research.md"], "artifacts": ["research (draft)"], "decisions": ["giả định được chấp nhận"], "open_questions": true },
-      "success_criteria": ["Mỗi Functional Requirement có nguồn hoặc nhãn Assumption", "Business Rules không mâu thuẫn", "Phân biệt dữ liệu thực tế vs giả định"],
-      "failure_route": { "to": "research", "reason": "thiếu phân tích / mâu thuẫn nghiệp vụ", "max_attempts": 2 },
+      "outputs": {
+        "deliverables": [
+          "Product Overview",
+          "User & Stakeholder Analysis",
+          "Business Analysis",
+          "Functional Requirements",
+          "Business Rules",
+          "Research Findings",
+          "Field Evidence"
+        ],
+        "documents": [
+          "projects/<slug>/research.md",
+          "projects/<slug>/research/<system>-fields.md"
+        ],
+        "artifacts": [
+          "research (draft)",
+          "bảng trường thô (field evidence)"
+        ],
+        "decisions": [
+          "giả định được chấp nhận"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Mỗi Functional Requirement có nguồn hoặc nhãn Assumption",
+        "Business Rules không mâu thuẫn",
+        "Phân biệt dữ liệu thực tế vs giả định",
+        "Có bảng trường thô cho mọi màn đã khảo sát: nhãn · control · enum · bắt buộc · nguồn"
+      ],
+      "failure_route": {
+        "to": "research",
+        "reason": "thiếu phân tích / mâu thuẫn nghiệp vụ",
+        "max_attempts": 2
+      },
       "next": "h2"
     },
     {
@@ -118,11 +357,44 @@
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["Research Findings", "Business Rules", "Danh sách Assumption"], "optional": [], "upstream": ["research"], "human": ["Quyết định duyệt"], "generated": [] },
-      "outputs": { "deliverables": ["Research approved"], "documents": [], "artifacts": ["research (approved)"], "decisions": ["APPROVED / CHANGES_REQUESTED"], "open_questions": false },
-      "success_criteria": ["Nghiệp vụ và đối tượng người dùng được xác nhận", "Giả định quan trọng được chấp nhận hoặc bác"],
+      "inputs": {
+        "required": [
+          "Research Findings",
+          "Business Rules",
+          "Danh sách Assumption"
+        ],
+        "optional": [],
+        "upstream": [
+          "research"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Research approved"
+        ],
+        "documents": [],
+        "artifacts": [
+          "research (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "Nghiệp vụ và đối tượng người dùng được xác nhận",
+        "Giả định quan trọng được chấp nhận hoặc bác"
+      ],
       "on_approved": "audit-d1",
-      "failure_route": { "to": "research", "reason": "user yêu cầu làm rõ nghiệp vụ", "max_attempts": 3 }
+      "failure_route": {
+        "to": "research",
+        "reason": "user yêu cầu làm rõ nghiệp vụ",
+        "max_attempts": 3
+      }
     },
     {
       "id": "audit-d1",
@@ -131,11 +403,46 @@
       "phase": "P01",
       "agent": "qa-ux-ui-audit",
       "role": "qa",
-      "skills": ["ux-audit"],
-      "inputs": { "required": ["brief.md", "research.md"], "optional": [], "upstream": ["h1", "h2"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Audit Report D1"], "documents": ["projects/<slug>/review/ux-audit-discovery-<date>.md"], "artifacts": ["audit-d1 (in_review)"], "decisions": ["verdict"], "open_questions": true },
-      "success_criteria": ["Đủ checklist D1", "Có verdict + điểm + bảng lỗi"],
-      "failure_route": { "to": "audit-d1", "reason": "không audit được vì thiếu tài liệu", "max_attempts": 1 },
+      "skills": [
+        "ux-audit"
+      ],
+      "inputs": {
+        "required": [
+          "brief.md",
+          "research.md"
+        ],
+        "optional": [],
+        "upstream": [
+          "h1",
+          "h2"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Audit Report D1"
+        ],
+        "documents": [
+          "projects/<slug>/review/ux-audit-discovery-<date>.md"
+        ],
+        "artifacts": [
+          "audit-d1 (in_review)"
+        ],
+        "decisions": [
+          "verdict"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đủ checklist D1",
+        "Có verdict + điểm + bảng lỗi"
+      ],
+      "failure_route": {
+        "to": "audit-d1",
+        "reason": "không audit được vì thiếu tài liệu",
+        "max_attempts": 1
+      },
       "next": "gate1"
     },
     {
@@ -146,11 +453,41 @@
       "agent": "pm-orchestrator",
       "role": "pm",
       "skills": [],
-      "inputs": { "required": ["Audit Report D1"], "optional": [], "upstream": ["audit-d1"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["PASS / REVISE / ESCALATE"], "documents": ["gate-checklist"], "artifacts": [], "decisions": ["gate1 decision"], "open_questions": false },
-      "success_criteria": ["0 blocker", "0 major"],
+      "inputs": {
+        "required": [
+          "Audit Report D1"
+        ],
+        "optional": [],
+        "upstream": [
+          "audit-d1"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "PASS / REVISE / ESCALATE"
+        ],
+        "documents": [
+          "gate-checklist"
+        ],
+        "artifacts": [],
+        "decisions": [
+          "gate1 decision"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "0 blocker",
+        "0 major"
+      ],
       "pass": "arch",
-      "failure_route": { "to": "research", "reason": "nghiệp vụ/nguồn thiếu", "max_attempts": 2, "then_to": "setup" },
+      "failure_route": {
+        "to": "research",
+        "reason": "nghiệp vụ/nguồn thiếu",
+        "max_attempts": 2,
+        "then_to": "setup"
+      },
       "escalate": "h7"
     },
     {
@@ -160,11 +497,259 @@
       "phase": "P02",
       "agent": "ux-architect",
       "role": "ux",
-      "skills": ["design-router", "flows-figmadesign", "ui-wireframe"],
-      "inputs": { "required": ["Research (approved)", "Project Scope (approved)", "Business Rules"], "optional": ["Existing IA"], "upstream": ["gate1"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Information Architecture", "Sitemap", "User Flow", "Navigation Structure", "UX Specification", "Edge Cases"], "documents": ["projects/<slug>/ux/*.md"], "artifacts": ["architecture (draft)"], "decisions": ["luồng chính"], "open_questions": true },
-      "success_criteria": ["100% Functional Requirement có flow/màn", "Mọi màn đến được", "Có edge case + trạng thái lỗi/rỗng"],
-      "failure_route": { "to": "arch", "reason": "thiếu flow/màn so với yêu cầu", "max_attempts": 2 },
+      "skills": [
+        "ui-naming",
+        "ux-data-dictionary"
+      ],
+      "inputs": {
+        "required": [
+          "Research (approved)",
+          "Project Scope (approved)",
+          "Business Rules",
+          "Field Evidence"
+        ],
+        "optional": [
+          "Existing IA"
+        ],
+        "upstream": [
+          "gate1"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Information Architecture",
+          "Navigation Structure",
+          "UX Specification",
+          "Edge Cases",
+          "Data Dictionary"
+        ],
+        "documents": [
+          "projects/<slug>/ux/ia.md",
+          "projects/<slug>/ux/data-model/index.md",
+          "projects/<slug>/ux/data-model/<entity>.md",
+          "projects/<slug>/ux/data-model/screens-fields.md"
+        ],
+        "artifacts": [
+          "architecture (draft)"
+        ],
+        "decisions": [
+          "nhóm nội dung & điều hướng theo vai trò",
+          "quy ước key dữ liệu"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "IA phủ đủ phân hệ trong phạm vi",
+        "Điều hướng theo vai trò + entry rõ ràng",
+        "Có danh mục trạng thái rỗng/lỗi/mất mạng/quyền hạn",
+        "Data dictionary phủ 100% thực thể trong phạm vi; 0 field thiếu nguồn/kiểu; audit-data-dictionary.py PASS"
+      ],
+      "failure_route": {
+        "to": "arch",
+        "reason": "thiếu flow/màn so với yêu cầu",
+        "max_attempts": 2
+      },
+      "next": "sitemap"
+    },
+    {
+      "id": "sitemap",
+      "name": "Sitemap",
+      "type": "agent",
+      "phase": "P02",
+      "agent": "ux-architect",
+      "role": "ux",
+      "skills": [
+        "ui-naming"
+      ],
+      "inputs": {
+        "required": [
+          "Information Architecture (approved)",
+          "Project Scope (approved)",
+          "Business Rules"
+        ],
+        "optional": [],
+        "upstream": [
+          "arch"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Sitemap"
+        ],
+        "documents": [
+          "projects/<slug>/ux/sitemap.md"
+        ],
+        "artifacts": [
+          "sitemap (draft)"
+        ],
+        "decisions": [
+          "mã màn & template/instance"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "100% màn có mã duy nhất (A1/B4/E2)",
+        "Mỗi màn ghi template hay instance",
+        "Không màn mồ côi; mọi màn đến được từ entry theo vai trò"
+      ],
+      "failure_route": {
+        "to": "sitemap",
+        "reason": "thiếu màn/mã màn/cây màn",
+        "max_attempts": 2
+      },
+      "next": "qa-sitemap"
+    },
+    {
+      "id": "qa-sitemap",
+      "name": "QA Review — Sitemap",
+      "type": "agent",
+      "phase": "P02",
+      "agent": "qa-ux-ui-audit",
+      "role": "qa",
+      "skills": [
+        "ux-audit"
+      ],
+      "inputs": {
+        "required": [
+          "Sitemap",
+          "IA"
+        ],
+        "optional": [],
+        "upstream": [
+          "sitemap"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Sitemap Audit"
+        ],
+        "documents": [
+          "projects/<slug>/review/ux-audit-sitemap-<date>.md"
+        ],
+        "artifacts": [
+          "audit-sitemap (in_review)"
+        ],
+        "decisions": [
+          "verdict"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đủ checklist cây màn: mã duy nhất, template/instance, không mồ côi",
+        "Bảng phủ phân hệ → màn"
+      ],
+      "failure_route": {
+        "to": "qa-sitemap",
+        "reason": "không audit được",
+        "max_attempts": 1
+      },
+      "next": "h3a"
+    },
+    {
+      "id": "h3a",
+      "name": "H3a — Duyệt Sitemap",
+      "type": "approval",
+      "phase": "P02",
+      "checkpoint": true,
+      "agent": "user",
+      "role": "human",
+      "skills": [],
+      "inputs": {
+        "required": [
+          "Sitemap",
+          "Sitemap Audit"
+        ],
+        "optional": [],
+        "upstream": [
+          "qa-sitemap"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Sitemap approved"
+        ],
+        "documents": [],
+        "artifacts": [
+          "sitemap (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "User duyệt cây màn + mã màn",
+        "Không còn blocker/major từ Sitemap Audit"
+      ],
+      "on_approved": "flows",
+      "failure_route": {
+        "to": "sitemap",
+        "reason": "user yêu cầu sửa cây màn",
+        "max_attempts": 3
+      }
+    },
+    {
+      "id": "flows",
+      "name": "User Flows",
+      "type": "agent",
+      "phase": "P02",
+      "agent": "ux-architect",
+      "role": "ux",
+      "skills": [
+        "flows-figmadesign",
+        "ui-naming"
+      ],
+      "inputs": {
+        "required": [
+          "Sitemap (approved)",
+          "Research (approved)",
+          "Business Rules"
+        ],
+        "optional": [
+          "Existing flows"
+        ],
+        "upstream": [
+          "h3a"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "User Flow",
+          "Edge Cases"
+        ],
+        "documents": [
+          "projects/<slug>/ux/flows.md"
+        ],
+        "artifacts": [
+          "flows (draft)"
+        ],
+        "decisions": [
+          "luồng chính theo vai trò"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Mỗi vai trò chính có ≥1 flow",
+        "Mỗi flow có happy path + ≥1 edge case (rỗng/lỗi/mất mạng/quyền hạn)",
+        "Mọi bước dùng mã màn từ sitemap"
+      ],
+      "failure_route": {
+        "to": "flows",
+        "reason": "thiếu flow/edge case",
+        "max_attempts": 2
+      },
       "next": "qa-arch"
     },
     {
@@ -174,27 +759,96 @@
       "phase": "P02",
       "agent": "qa-ux-ui-audit",
       "role": "qa",
-      "skills": ["ux-audit"],
-      "inputs": { "required": ["Sitemap", "User Flow", "IA", "UX Spec"], "optional": [], "upstream": ["arch"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Architecture Audit"], "documents": ["projects/<slug>/review/ux-audit-architecture-<date>.md"], "artifacts": ["audit-d2 (in_review)"], "decisions": ["verdict"], "open_questions": true },
-      "success_criteria": ["Đủ checklist D2", "Bảng phủ yêu cầu → flow"],
-      "failure_route": { "to": "qa-arch", "reason": "không audit được", "max_attempts": 1 },
-      "next": "h3"
+      "skills": [
+        "ux-audit"
+      ],
+      "inputs": {
+        "required": [
+          "Sitemap",
+          "User Flow",
+          "IA",
+          "UX Spec"
+        ],
+        "optional": [],
+        "upstream": [
+          "flows"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Architecture Audit"
+        ],
+        "documents": [
+          "projects/<slug>/review/ux-audit-architecture-<date>.md"
+        ],
+        "artifacts": [
+          "audit-d2 (in_review)"
+        ],
+        "decisions": [
+          "verdict"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đủ checklist D2",
+        "Bảng phủ yêu cầu → flow",
+        "Mã màn khớp sitemap"
+      ],
+      "failure_route": {
+        "to": "qa-arch",
+        "reason": "không audit được",
+        "max_attempts": 1
+      },
+      "next": "h3b"
     },
     {
-      "id": "h3",
-      "name": "H3 — Duyệt Sitemap & User Flow",
+      "id": "h3b",
+      "name": "H3b — Duyệt User Flows",
       "type": "approval",
       "phase": "P02",
       "checkpoint": true,
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["Sitemap", "User Flow", "Architecture Audit"], "optional": [], "upstream": ["qa-arch"], "human": ["Quyết định duyệt"], "generated": [] },
-      "outputs": { "deliverables": ["Architecture approved"], "documents": [], "artifacts": ["architecture (approved)"], "decisions": ["APPROVED / CHANGES_REQUESTED"], "open_questions": false },
-      "success_criteria": ["User duyệt sitemap + flow", "Không còn blocker/major từ QA"],
+      "inputs": {
+        "required": [
+          "User Flow",
+          "Architecture Audit"
+        ],
+        "optional": [],
+        "upstream": [
+          "qa-arch"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Architecture approved (flows)"
+        ],
+        "documents": [],
+        "artifacts": [
+          "architecture (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "User duyệt flows theo vai trò",
+        "Không còn blocker/major từ QA Review"
+      ],
       "on_approved": "gate2",
-      "failure_route": { "to": "arch", "reason": "user yêu cầu sửa luồng/IA", "max_attempts": 3 }
+      "failure_route": {
+        "to": "flows",
+        "reason": "user yêu cầu sửa luồng",
+        "max_attempts": 3
+      }
     },
     {
       "id": "gate2",
@@ -204,11 +858,53 @@
       "agent": "pm-orchestrator",
       "role": "pm",
       "skills": [],
-      "inputs": { "required": ["Architecture Audit", "H3 approval"], "optional": [], "upstream": ["h3"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["PASS / REVISE / ESCALATE"], "documents": ["gate-checklist"], "artifacts": [], "decisions": ["gate2 decision"], "open_questions": false },
-      "success_criteria": ["0 blocker", "0 major", "điểm ≥ 18/25"],
+      "inputs": {
+        "required": [
+          "Architecture Audit",
+          "H3b approval"
+        ],
+        "optional": [],
+        "upstream": [
+          "h3b"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "PASS / REVISE / ESCALATE"
+        ],
+        "documents": [
+          "gate-checklist"
+        ],
+        "artifacts": [],
+        "decisions": [
+          "gate2 decision"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "0 blocker",
+        "0 major",
+        "điểm ≥ 18/25",
+        "mã màn duy nhất, 100% màn có template/instance; mỗi vai trò chính có ≥1 flow"
+      ],
       "pass": "wire",
-      "failure_route": { "to": "arch", "reason": "lỗi nghiệp vụ/điều hướng/trạng thái", "max_attempts": 2 },
+      "failure_route": {
+        "to": "flows",
+        "reason": "lỗi nghiệp vụ/điều hướng/trạng thái",
+        "max_attempts": 2,
+        "rules": [
+          {
+            "when": "lỗi cây màn/mã màn",
+            "to": "sitemap"
+          },
+          {
+            "when": "lỗi IA/điều hướng",
+            "to": "arch"
+          }
+        ]
+      },
       "escalate": "h7"
     },
     {
@@ -218,11 +914,56 @@
       "phase": "P03",
       "agent": "ui-designer",
       "role": "ui",
-      "skills": ["ui-wireframe", "ui-naming", "figma-designer"],
-      "inputs": { "required": ["Architecture (approved)", "Screen Requirements"], "optional": ["Existing UI Kit"], "upstream": ["gate2"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Wireframes", "Screen Specification", "Component Requirements", "Interaction States"], "documents": ["projects/<slug>/ux/wireframe.md"], "artifacts": ["wireframe (draft)"], "decisions": ["phương án khi thiếu UI Kit"], "open_questions": true },
-      "success_criteria": ["Đủ màn theo flow", "0 placeholder", "Dữ liệu mẫu thật", "Ghi rõ thiếu kit nếu có"],
-      "failure_route": { "to": "wire", "reason": "thiếu màn/sai nghiệp vụ", "max_attempts": 2 },
+      "skills": [
+        "ui-wireframe",
+        "ui-naming",
+        "figma-designer"
+      ],
+      "inputs": {
+        "required": [
+          "Architecture (approved)",
+          "Screen Requirements",
+          "Data Dictionary (approved)"
+        ],
+        "optional": [
+          "Existing UI Kit"
+        ],
+        "upstream": [
+          "gate2"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Wireframes",
+          "Screen Specification",
+          "Component Requirements",
+          "Interaction States"
+        ],
+        "documents": [
+          "projects/<slug>/ux/wireframe.md"
+        ],
+        "artifacts": [
+          "wireframe (draft)"
+        ],
+        "decisions": [
+          "phương án khi thiếu UI Kit"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đủ màn theo flow",
+        "0 placeholder",
+        "Dữ liệu mẫu thật",
+        "Ghi rõ thiếu kit nếu có",
+        "Mọi field trên wireframe có key trong data dictionary (field ngoài từ điển = blocker)"
+      ],
+      "failure_route": {
+        "to": "wire",
+        "reason": "thiếu màn/sai nghiệp vụ",
+        "max_attempts": 2
+      },
       "next": "qa-wire"
     },
     {
@@ -232,11 +973,49 @@
       "phase": "P03",
       "agent": "qa-ux-ui-audit",
       "role": "qa",
-      "skills": ["ux-audit", "ui-audit", "ui-naming"],
-      "inputs": { "required": ["Wireframe frames", "Screen Spec", "User Flow"], "optional": [], "upstream": ["wire"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Wireframe Audit"], "documents": ["projects/<slug>/review/ux-audit-wireframe-<date>.md"], "artifacts": ["audit-d3 (in_review)"], "decisions": ["verdict"], "open_questions": true },
-      "success_criteria": ["Đủ checklist D3", "0 placeholder", "Layout/hierarchy đạt"],
-      "failure_route": { "to": "qa-wire", "reason": "không audit được", "max_attempts": 1 },
+      "skills": [
+        "ux-audit",
+        "ui-audit",
+        "ui-naming"
+      ],
+      "inputs": {
+        "required": [
+          "Wireframe frames",
+          "Screen Spec",
+          "User Flow"
+        ],
+        "optional": [],
+        "upstream": [
+          "wire"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Wireframe Audit"
+        ],
+        "documents": [
+          "projects/<slug>/review/ux-audit-wireframe-<date>.md"
+        ],
+        "artifacts": [
+          "audit-d3 (in_review)"
+        ],
+        "decisions": [
+          "verdict"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đủ checklist D3",
+        "0 placeholder",
+        "Layout/hierarchy đạt"
+      ],
+      "failure_route": {
+        "to": "qa-wire",
+        "reason": "không audit được",
+        "max_attempts": 1
+      },
       "next": "h4"
     },
     {
@@ -248,11 +1027,44 @@
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["Wireframe", "Screen Spec", "Wireframe Audit"], "optional": [], "upstream": ["qa-wire"], "human": ["Quyết định duyệt"], "generated": [] },
-      "outputs": { "deliverables": ["Wireframe approved"], "documents": [], "artifacts": ["wireframe (approved)"], "decisions": ["APPROVED / CHANGES_REQUESTED"], "open_questions": false },
-      "success_criteria": ["User duyệt cấu trúc", "Không còn blocker/major"],
+      "inputs": {
+        "required": [
+          "Wireframe",
+          "Screen Spec",
+          "Wireframe Audit"
+        ],
+        "optional": [],
+        "upstream": [
+          "qa-wire"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Wireframe approved"
+        ],
+        "documents": [],
+        "artifacts": [
+          "wireframe (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "User duyệt cấu trúc",
+        "Không còn blocker/major"
+      ],
       "on_approved": "gate3",
-      "failure_route": { "to": "wire", "reason": "user yêu cầu sửa cấu trúc", "max_attempts": 3 }
+      "failure_route": {
+        "to": "wire",
+        "reason": "user yêu cầu sửa cấu trúc",
+        "max_attempts": 3
+      }
     },
     {
       "id": "gate3",
@@ -262,11 +1074,41 @@
       "agent": "pm-orchestrator",
       "role": "pm",
       "skills": [],
-      "inputs": { "required": ["Wireframe Audit", "H4 approval"], "optional": [], "upstream": ["h4"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["PASS / REVISE / ESCALATE"], "documents": ["gate-checklist"], "artifacts": [], "decisions": ["gate3 decision"], "open_questions": false },
-      "success_criteria": ["0 blocker", "0 major"],
+      "inputs": {
+        "required": [
+          "Wireframe Audit",
+          "H4 approval"
+        ],
+        "optional": [],
+        "upstream": [
+          "h4"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "PASS / REVISE / ESCALATE"
+        ],
+        "documents": [
+          "gate-checklist"
+        ],
+        "artifacts": [],
+        "decisions": [
+          "gate3 decision"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "0 blocker",
+        "0 major"
+      ],
       "pass": "ds",
-      "failure_route": { "to": "wire", "reason": "thiếu màn / sai flow / placeholder", "max_attempts": 2 },
+      "failure_route": {
+        "to": "wire",
+        "reason": "thiếu màn / sai flow / placeholder",
+        "max_attempts": 2
+      },
       "escalate": "h7"
     },
     {
@@ -276,12 +1118,61 @@
       "phase": "P04",
       "agent": "ui-design-system",
       "role": "ds",
-      "skills": ["design-router", "ds-token-builder", "ds-typography", "ds-component-builder", "ui-naming"],
+      "skills": [
+        "design-router",
+        "ds-token-builder",
+        "ds-typography",
+        "ds-component-builder",
+        "ui-naming"
+      ],
       "optional": false,
-      "inputs": { "required": ["Wireframe (approved)", "Component Requirements"], "optional": ["Existing Design System", "Existing UI Kit", "Project Visual Requirements"], "upstream": ["gate3"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Design System Strategy", "Project Tokens", "Typography", "Components", "Guidelines"], "documents": ["design-systems/projects/<slug>/"], "artifacts": ["design-system (draft)"], "decisions": ["reuse vs create"], "open_questions": true },
-      "success_criteria": ["Đã kiểm tra khả năng tái sử dụng trước khi tạo mới", "Không sửa my-design-system", "Component thiếu được liệt kê hoặc bổ sung"],
-      "failure_route": { "to": "ds", "reason": "DS thiếu nhưng chưa xử lý", "max_attempts": 2 },
+      "inputs": {
+        "required": [
+          "Wireframe (approved)",
+          "Component Requirements"
+        ],
+        "optional": [
+          "Existing Design System",
+          "Existing UI Kit",
+          "Project Visual Requirements"
+        ],
+        "upstream": [
+          "gate3"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Design System Strategy",
+          "Project Tokens",
+          "Typography",
+          "Components",
+          "Guidelines"
+        ],
+        "documents": [
+          "design-systems/projects/<slug>/"
+        ],
+        "artifacts": [
+          "design-system (draft)"
+        ],
+        "decisions": [
+          "reuse vs create"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đã kiểm tra khả năng tái sử dụng trước khi tạo mới",
+        "Không sửa my-design-system",
+        "Component thiếu được liệt kê hoặc bổ sung",
+        "0 text rời trong component (textStyleId null) — đo bằng figma-designer/scripts/audit-text-styles.js",
+        "Sửa ở component gốc: master 0 lỗi style/token, override loại (a) = 0, instance mới tạo từ master khớp 100% — đo bằng ds-component-builder/scripts/audit-master-inheritance.js"
+      ],
+      "failure_route": {
+        "to": "ds",
+        "reason": "DS thiếu nhưng chưa xử lý",
+        "max_attempts": 2
+      },
       "next": "h5"
     },
     {
@@ -295,11 +1186,43 @@
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["Design System Strategy", "Project Tokens"], "optional": [], "upstream": ["ds"], "human": ["Quyết định duyệt"], "generated": [] },
-      "outputs": { "deliverables": ["Visual direction approved"], "documents": [], "artifacts": ["design-system (approved)"], "decisions": ["APPROVED / CHANGES_REQUESTED / SKIPPED"], "open_questions": false },
-      "success_criteria": ["Chỉ bắt buộc khi thay đổi đáng kể visual direction hoặc DS", "Nếu bỏ qua: ghi lý do vào run state"],
+      "inputs": {
+        "required": [
+          "Design System Strategy",
+          "Project Tokens"
+        ],
+        "optional": [],
+        "upstream": [
+          "ds"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Visual direction approved"
+        ],
+        "documents": [],
+        "artifacts": [
+          "design-system (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED / SKIPPED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "Chỉ bắt buộc khi thay đổi đáng kể visual direction hoặc DS",
+        "Nếu bỏ qua: ghi lý do vào run state"
+      ],
       "on_approved": "ui",
-      "failure_route": { "to": "ds", "reason": "user yêu cầu đổi hướng visual", "max_attempts": 3 }
+      "failure_route": {
+        "to": "ds",
+        "reason": "user yêu cầu đổi hướng visual",
+        "max_attempts": 3
+      }
     },
     {
       "id": "ui",
@@ -308,11 +1231,52 @@
       "phase": "P04",
       "agent": "ui-designer",
       "role": "ui",
-      "skills": ["figma-designer", "ui-naming", "ui-data-table"],
-      "inputs": { "required": ["Wireframe (approved)", "Design Direction", "Design System", "Component Requirements"], "optional": [], "upstream": ["h5"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["High-fidelity UI", "Component Instances", "Responsive Screens", "UI Specifications"], "documents": ["projects/<slug>/ui/screens/*.md"], "artifacts": ["ui (draft)"], "decisions": [], "open_questions": true },
-      "success_criteria": ["100% text có style", "0 fill thô ngoài ảnh", "Dùng instance/variant", "Layer naming đạt"],
-      "failure_route": { "to": "ui", "reason": "lệch DS / lỗi layout", "max_attempts": 2 },
+      "skills": [
+        "figma-designer",
+        "ui-naming",
+        "ui-data-table"
+      ],
+      "inputs": {
+        "required": [
+          "Wireframe (approved)",
+          "Design Direction",
+          "Design System",
+          "Component Requirements"
+        ],
+        "optional": [],
+        "upstream": [
+          "h5"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "High-fidelity UI",
+          "Component Instances",
+          "Responsive Screens",
+          "UI Specifications"
+        ],
+        "documents": [
+          "projects/<slug>/ui/screens/*.md"
+        ],
+        "artifacts": [
+          "ui (draft)"
+        ],
+        "decisions": [],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "100% text có style",
+        "0 fill thô ngoài ảnh",
+        "Dùng instance/variant",
+        "Layer naming đạt"
+      ],
+      "failure_route": {
+        "to": "ui",
+        "reason": "lệch DS / lỗi layout",
+        "max_attempts": 2
+      },
       "next": "qa-ui"
     },
     {
@@ -322,11 +1286,48 @@
       "phase": "P04",
       "agent": "qa-ux-ui-audit",
       "role": "qa",
-      "skills": ["ui-audit", "ui-naming"],
-      "inputs": { "required": ["UI frames", "Design System", "Wireframe"], "optional": [], "upstream": ["ui"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["UI Audit"], "documents": ["projects/<slug>/review/ui-audit-<date>.md"], "artifacts": ["audit-ui (in_review)"], "decisions": ["verdict"], "open_questions": true },
-      "success_criteria": ["0 blocker", "0 major", "contrast 3 nền × 5 state đạt"],
-      "failure_route": { "to": "qa-ui", "reason": "không audit được", "max_attempts": 1 },
+      "skills": [
+        "ui-audit",
+        "ui-naming"
+      ],
+      "inputs": {
+        "required": [
+          "UI frames",
+          "Design System",
+          "Wireframe"
+        ],
+        "optional": [],
+        "upstream": [
+          "ui"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "UI Audit"
+        ],
+        "documents": [
+          "projects/<slug>/review/ui-audit-<date>.md"
+        ],
+        "artifacts": [
+          "audit-ui (in_review)"
+        ],
+        "decisions": [
+          "verdict"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "0 blocker",
+        "0 major",
+        "contrast 3 nền × 5 state đạt"
+      ],
+      "failure_route": {
+        "to": "qa-ui",
+        "reason": "không audit được",
+        "max_attempts": 1
+      },
       "next": "h6"
     },
     {
@@ -338,11 +1339,43 @@
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["High-fidelity UI", "UI Audit"], "optional": [], "upstream": ["qa-ui"], "human": ["Quyết định duyệt"], "generated": [] },
-      "outputs": { "deliverables": ["UI approved"], "documents": [], "artifacts": ["ui (approved)"], "decisions": ["APPROVED / CHANGES_REQUESTED"], "open_questions": false },
-      "success_criteria": ["User duyệt giao diện", "Không còn blocker/major"],
+      "inputs": {
+        "required": [
+          "High-fidelity UI",
+          "UI Audit"
+        ],
+        "optional": [],
+        "upstream": [
+          "qa-ui"
+        ],
+        "human": [
+          "Quyết định duyệt"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "UI approved"
+        ],
+        "documents": [],
+        "artifacts": [
+          "ui (approved)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "User duyệt giao diện",
+        "Không còn blocker/major"
+      ],
       "on_approved": "gate4",
-      "failure_route": { "to": "ui", "reason": "user yêu cầu sửa giao diện", "max_attempts": 3 }
+      "failure_route": {
+        "to": "ui",
+        "reason": "user yêu cầu sửa giao diện",
+        "max_attempts": 3
+      }
     },
     {
       "id": "gate4",
@@ -352,15 +1385,51 @@
       "agent": "pm-orchestrator",
       "role": "pm",
       "skills": [],
-      "inputs": { "required": ["UI Audit", "H6 approval"], "optional": [], "upstream": ["h6"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["PASS / REVISE (DS) / REVISE (UI) / ESCALATE"], "documents": ["gate-checklist"], "artifacts": [], "decisions": ["gate4 decision"], "open_questions": false },
-      "success_criteria": ["0 blocker", "0 major", "điểm ≥ 18/25"],
+      "inputs": {
+        "required": [
+          "UI Audit",
+          "H6 approval"
+        ],
+        "optional": [],
+        "upstream": [
+          "h6"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "PASS / REVISE (DS) / REVISE (UI) / ESCALATE"
+        ],
+        "documents": [
+          "gate-checklist"
+        ],
+        "artifacts": [],
+        "decisions": [
+          "gate4 decision"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "0 blocker",
+        "0 major",
+        "điểm ≥ 18/25"
+      ],
       "pass": "motion",
       "failure_route": {
         "to": "ui",
         "reason": "lỗi UI/layout/typography",
         "max_attempts": 2,
-        "rules": [{ "when": "lỗi token/component/DS", "to": "ds" }, { "when": "lỗi màn hình/visual", "to": "ui" }]
+        "rules": [
+          {
+            "when": "lỗi token/component/DS",
+            "to": "ds"
+          },
+          {
+            "when": "lỗi màn hình/visual",
+            "to": "ui"
+          }
+        ]
       },
       "escalate": "h7"
     },
@@ -375,10 +1444,40 @@
       "optional": true,
       "condition": "dự án có yêu cầu motion",
       "skip_to": "final-audit",
-      "inputs": { "required": ["UI (approved)", "Interaction list"], "optional": [], "upstream": ["gate4"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Motion Specification"], "documents": ["projects/<slug>/motion/spec.md"], "artifacts": ["motion (draft)"], "decisions": [], "open_questions": false },
-      "success_criteria": ["Mỗi interaction có duration/easing/trigger", "Có prefers-reduced-motion"],
-      "failure_route": { "to": "motion", "reason": "spec thiếu", "max_attempts": 1 },
+      "inputs": {
+        "required": [
+          "UI (approved)",
+          "Interaction list"
+        ],
+        "optional": [],
+        "upstream": [
+          "gate4"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Motion Specification"
+        ],
+        "documents": [
+          "projects/<slug>/motion/spec.md"
+        ],
+        "artifacts": [
+          "motion (draft)"
+        ],
+        "decisions": [],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "Mỗi interaction có duration/easing/trigger",
+        "Có prefers-reduced-motion"
+      ],
+      "failure_route": {
+        "to": "motion",
+        "reason": "spec thiếu",
+        "max_attempts": 1
+      },
       "next": "final-audit"
     },
     {
@@ -388,11 +1487,48 @@
       "phase": "P05",
       "agent": "qa-ux-ui-audit",
       "role": "qa",
-      "skills": ["ui-audit", "ux-audit", "ui-naming"],
-      "inputs": { "required": ["Toàn bộ output các phase", "Handoff docs"], "optional": [], "upstream": ["motion"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Final Audit"], "documents": ["projects/<slug>/review/final-audit-<date>.md"], "artifacts": ["final-audit (in_review)"], "decisions": ["verdict"], "open_questions": true },
-      "success_criteria": ["0 blocker", "Handoff đủ", "Tài liệu khớp thiết kế"],
-      "failure_route": { "to": "ui", "reason": "lỗi tổng thể", "max_attempts": 1 },
+      "skills": [
+        "ui-audit",
+        "ux-audit",
+        "ui-naming"
+      ],
+      "inputs": {
+        "required": [
+          "Toàn bộ output các phase",
+          "Handoff docs"
+        ],
+        "optional": [],
+        "upstream": [
+          "motion"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Final Audit"
+        ],
+        "documents": [
+          "projects/<slug>/review/final-audit-<date>.md"
+        ],
+        "artifacts": [
+          "final-audit (in_review)"
+        ],
+        "decisions": [
+          "verdict"
+        ],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "0 blocker",
+        "Handoff đủ",
+        "Tài liệu khớp thiết kế"
+      ],
+      "failure_route": {
+        "to": "ui",
+        "reason": "lỗi tổng thể",
+        "max_attempts": 1
+      },
       "next": "handoff"
     },
     {
@@ -402,11 +1538,48 @@
       "phase": "P05",
       "agent": "ui-designer",
       "role": "ui",
-      "skills": ["ui-naming", "figma-designer"],
-      "inputs": { "required": ["Final Audit", "UI (approved)", "Design System"], "optional": [], "upstream": ["final-audit"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Handoff package", "Component inventory", "Screen index"], "documents": ["projects/<slug>/ui/handoff.md"], "artifacts": ["handoff (draft)"], "decisions": [], "open_questions": false },
-      "success_criteria": ["Mọi màn có spec + link frame", "Component map đầy đủ", "Không còn [cần xác nhận]"],
-      "failure_route": { "to": "handoff", "reason": "thiếu spec", "max_attempts": 1 },
+      "skills": [
+        "ui-naming",
+        "figma-designer"
+      ],
+      "inputs": {
+        "required": [
+          "Final Audit",
+          "UI (approved)",
+          "Design System"
+        ],
+        "optional": [],
+        "upstream": [
+          "final-audit"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Handoff package",
+          "Component inventory",
+          "Screen index"
+        ],
+        "documents": [
+          "projects/<slug>/ui/handoff.md"
+        ],
+        "artifacts": [
+          "handoff (draft)"
+        ],
+        "decisions": [],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "Mọi màn có spec + link frame",
+        "Component map đầy đủ",
+        "Không còn [cần xác nhận]"
+      ],
+      "failure_route": {
+        "to": "handoff",
+        "reason": "thiếu spec",
+        "max_attempts": 1
+      },
       "next": "final-report"
     },
     {
@@ -417,10 +1590,38 @@
       "agent": "pm-orchestrator",
       "role": "pm",
       "skills": [],
-      "inputs": { "required": ["Tất cả báo cáo + trạng thái node"], "optional": [], "upstream": ["handoff"], "human": [], "generated": [] },
-      "outputs": { "deliverables": ["Final Report"], "documents": ["projects/<slug>/review/final-report-<date>.md"], "artifacts": ["final-report (draft)"], "decisions": [], "open_questions": true },
-      "success_criteria": ["Đủ 5 mục: đã làm · tài liệu · lỗi còn · cần duyệt · chưa làm"],
-      "failure_route": { "to": "final-report", "reason": "thiếu dữ liệu", "max_attempts": 1 },
+      "inputs": {
+        "required": [
+          "Tất cả báo cáo + trạng thái node"
+        ],
+        "optional": [],
+        "upstream": [
+          "handoff"
+        ],
+        "human": [],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Final Report"
+        ],
+        "documents": [
+          "projects/<slug>/review/final-report-<date>.md"
+        ],
+        "artifacts": [
+          "final-report (draft)"
+        ],
+        "decisions": [],
+        "open_questions": true
+      },
+      "success_criteria": [
+        "Đủ 5 mục: đã làm · tài liệu · lỗi còn · cần duyệt · chưa làm"
+      ],
+      "failure_route": {
+        "to": "final-report",
+        "reason": "thiếu dữ liệu",
+        "max_attempts": 1
+      },
       "next": "h7"
     },
     {
@@ -433,57 +1634,327 @@
       "agent": "user",
       "role": "human",
       "skills": [],
-      "inputs": { "required": ["Final Report", "Toàn bộ deliverables"], "optional": [], "upstream": ["final-report"], "human": ["Quyết định nghiệm thu"], "generated": [] },
-      "outputs": { "deliverables": ["Nghiệm thu dự án"], "documents": [], "artifacts": ["tất cả (final)"], "decisions": ["APPROVED / CHANGES_REQUESTED / REJECTED"], "open_questions": false },
-      "success_criteria": ["User xác nhận rõ ràng", "Không còn mục cần duyệt"],
+      "inputs": {
+        "required": [
+          "Final Report",
+          "Toàn bộ deliverables"
+        ],
+        "optional": [],
+        "upstream": [
+          "final-report"
+        ],
+        "human": [
+          "Quyết định nghiệm thu"
+        ],
+        "generated": []
+      },
+      "outputs": {
+        "deliverables": [
+          "Nghiệm thu dự án"
+        ],
+        "documents": [],
+        "artifacts": [
+          "tất cả (final)"
+        ],
+        "decisions": [
+          "APPROVED / CHANGES_REQUESTED / REJECTED"
+        ],
+        "open_questions": false
+      },
+      "success_criteria": [
+        "User xác nhận rõ ràng",
+        "Không còn mục cần duyệt"
+      ],
       "on_approved": "END",
-      "failure_route": { "to": "final-report", "reason": "user yêu cầu sửa", "max_attempts": 3 }
+      "failure_route": {
+        "to": "final-report",
+        "reason": "user yêu cầu sửa",
+        "max_attempts": 3
+      }
     }
   ],
   "edges": [
-    { "from": "start", "to": "setup", "type": "main" },
-    { "from": "setup", "to": "h1", "type": "approval" },
-    { "from": "h1", "to": "research", "type": "approval", "label": "APPROVED" },
-    { "from": "h1", "to": "setup", "type": "revision", "label": "CHANGES" },
-    { "from": "research", "to": "h2", "type": "approval" },
-    { "from": "h2", "to": "audit-d1", "type": "approval", "label": "APPROVED" },
-    { "from": "h2", "to": "research", "type": "revision", "label": "CHANGES" },
-    { "from": "audit-d1", "to": "gate1", "type": "main" },
-    { "from": "gate1", "to": "arch", "type": "pass", "label": "PASS" },
-    { "from": "gate1", "to": "research", "type": "revision", "label": "FAIL" },
-    { "from": "gate1", "to": "h7", "type": "escalation", "label": "ESCALATE" },
-    { "from": "arch", "to": "qa-arch", "type": "main" },
-    { "from": "qa-arch", "to": "h3", "type": "approval" },
-    { "from": "h3", "to": "gate2", "type": "approval", "label": "APPROVED" },
-    { "from": "h3", "to": "arch", "type": "revision", "label": "CHANGES" },
-    { "from": "gate2", "to": "wire", "type": "pass", "label": "PASS" },
-    { "from": "gate2", "to": "arch", "type": "revision", "label": "FAIL" },
-    { "from": "gate2", "to": "h7", "type": "escalation", "label": "ESCALATE" },
-    { "from": "wire", "to": "qa-wire", "type": "main" },
-    { "from": "qa-wire", "to": "h4", "type": "approval" },
-    { "from": "h4", "to": "gate3", "type": "approval", "label": "APPROVED" },
-    { "from": "h4", "to": "wire", "type": "revision", "label": "CHANGES" },
-    { "from": "gate3", "to": "ds", "type": "pass", "label": "PASS" },
-    { "from": "gate3", "to": "wire", "type": "revision", "label": "FAIL" },
-    { "from": "gate3", "to": "h7", "type": "escalation", "label": "ESCALATE" },
-    { "from": "ds", "to": "h5", "type": "approval" },
-    { "from": "h5", "to": "ui", "type": "approval", "label": "APPROVED" },
-    { "from": "h5", "to": "ui", "type": "optional-skip", "label": "SKIP (không đổi visual direction)" },
-    { "from": "h5", "to": "ds", "type": "revision", "label": "CHANGES" },
-    { "from": "ui", "to": "qa-ui", "type": "main" },
-    { "from": "qa-ui", "to": "h6", "type": "approval" },
-    { "from": "h6", "to": "gate4", "type": "approval", "label": "APPROVED" },
-    { "from": "h6", "to": "ui", "type": "revision", "label": "CHANGES" },
-    { "from": "gate4", "to": "motion", "type": "pass", "label": "PASS" },
-    { "from": "gate4", "to": "ds", "type": "revision", "label": "REVISE (DS)" },
-    { "from": "gate4", "to": "ui", "type": "revision", "label": "REVISE (UI)" },
-    { "from": "gate4", "to": "h7", "type": "escalation", "label": "ESCALATE" },
-    { "from": "motion", "to": "final-audit", "type": "main" },
-    { "from": "motion", "to": "final-audit", "type": "optional-skip", "label": "SKIP (không có motion)" },
-    { "from": "final-audit", "to": "handoff", "type": "main" },
-    { "from": "handoff", "to": "final-report", "type": "main" },
-    { "from": "final-report", "to": "h7", "type": "approval" },
-    { "from": "h7", "to": "final-report", "type": "revision", "label": "CHANGES" },
-    { "from": "h7", "to": "END", "type": "approval", "label": "APPROVED" }
+    {
+      "from": "start",
+      "to": "intake",
+      "type": "main"
+    },
+    {
+      "from": "intake",
+      "to": "setup",
+      "type": "main",
+      "label": "A — dự án mới"
+    },
+    {
+      "from": "setup",
+      "to": "h1",
+      "type": "approval"
+    },
+    {
+      "from": "h1",
+      "to": "research",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h1",
+      "to": "setup",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "research",
+      "to": "h2",
+      "type": "approval"
+    },
+    {
+      "from": "h2",
+      "to": "audit-d1",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h2",
+      "to": "research",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "audit-d1",
+      "to": "gate1",
+      "type": "main"
+    },
+    {
+      "from": "gate1",
+      "to": "arch",
+      "type": "pass",
+      "label": "PASS"
+    },
+    {
+      "from": "gate1",
+      "to": "research",
+      "type": "revision",
+      "label": "FAIL"
+    },
+    {
+      "from": "gate1",
+      "to": "h7",
+      "type": "escalation",
+      "label": "ESCALATE"
+    },
+    {
+      "from": "gate2",
+      "to": "wire",
+      "type": "pass",
+      "label": "PASS"
+    },
+    {
+      "from": "gate2",
+      "to": "h7",
+      "type": "escalation",
+      "label": "ESCALATE"
+    },
+    {
+      "from": "arch",
+      "to": "sitemap",
+      "type": "main"
+    },
+    {
+      "from": "sitemap",
+      "to": "qa-sitemap",
+      "type": "main"
+    },
+    {
+      "from": "qa-sitemap",
+      "to": "h3a",
+      "type": "approval"
+    },
+    {
+      "from": "h3a",
+      "to": "flows",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h3a",
+      "to": "sitemap",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "flows",
+      "to": "qa-arch",
+      "type": "main"
+    },
+    {
+      "from": "qa-arch",
+      "to": "h3b",
+      "type": "approval"
+    },
+    {
+      "from": "h3b",
+      "to": "gate2",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h3b",
+      "to": "flows",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "gate2",
+      "to": "flows",
+      "type": "revision",
+      "label": "FAIL"
+    },
+    {
+      "from": "wire",
+      "to": "qa-wire",
+      "type": "main"
+    },
+    {
+      "from": "qa-wire",
+      "to": "h4",
+      "type": "approval"
+    },
+    {
+      "from": "h4",
+      "to": "gate3",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h4",
+      "to": "wire",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "gate3",
+      "to": "ds",
+      "type": "pass",
+      "label": "PASS"
+    },
+    {
+      "from": "gate3",
+      "to": "wire",
+      "type": "revision",
+      "label": "FAIL"
+    },
+    {
+      "from": "gate3",
+      "to": "h7",
+      "type": "escalation",
+      "label": "ESCALATE"
+    },
+    {
+      "from": "ds",
+      "to": "h5",
+      "type": "approval"
+    },
+    {
+      "from": "h5",
+      "to": "ui",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h5",
+      "to": "ui",
+      "type": "optional-skip",
+      "label": "SKIP (không đổi visual direction)"
+    },
+    {
+      "from": "h5",
+      "to": "ds",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "ui",
+      "to": "qa-ui",
+      "type": "main"
+    },
+    {
+      "from": "qa-ui",
+      "to": "h6",
+      "type": "approval"
+    },
+    {
+      "from": "h6",
+      "to": "gate4",
+      "type": "approval",
+      "label": "APPROVED"
+    },
+    {
+      "from": "h6",
+      "to": "ui",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "gate4",
+      "to": "motion",
+      "type": "pass",
+      "label": "PASS"
+    },
+    {
+      "from": "gate4",
+      "to": "ds",
+      "type": "revision",
+      "label": "REVISE (DS)"
+    },
+    {
+      "from": "gate4",
+      "to": "ui",
+      "type": "revision",
+      "label": "REVISE (UI)"
+    },
+    {
+      "from": "gate4",
+      "to": "h7",
+      "type": "escalation",
+      "label": "ESCALATE"
+    },
+    {
+      "from": "motion",
+      "to": "final-audit",
+      "type": "main"
+    },
+    {
+      "from": "motion",
+      "to": "final-audit",
+      "type": "optional-skip",
+      "label": "SKIP (không có motion)"
+    },
+    {
+      "from": "final-audit",
+      "to": "handoff",
+      "type": "main"
+    },
+    {
+      "from": "handoff",
+      "to": "final-report",
+      "type": "main"
+    },
+    {
+      "from": "final-report",
+      "to": "h7",
+      "type": "approval"
+    },
+    {
+      "from": "h7",
+      "to": "final-report",
+      "type": "revision",
+      "label": "CHANGES"
+    },
+    {
+      "from": "h7",
+      "to": "END",
+      "type": "approval",
+      "label": "APPROVED"
+    }
   ]
 }

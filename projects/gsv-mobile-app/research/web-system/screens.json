@@ -1,0 +1,527 @@
+[
+ {
+  "id": "home",
+  "path": "/home",
+  "headings": [
+   "Xin chào, BS CK1 Trần Văn Anh 👋",
+   "Khởi tạo"
+  ],
+  "tableHeaders": [],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,...",
+   "dd/MM/yyyy"
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "customer",
+  "path": "/customer",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "STT",
+   "Mã",
+   "Họ tên",
+   "Điện thoại",
+   "Giới tính",
+   "Ngày sinh",
+   "Hạng",
+   "Địa chỉ",
+   "Nguồn KH",
+   "Ngày tạo",
+   "Người tạo",
+   "Ngày giao dịch",
+   "Nhân viên chăm sóc",
+   "Chi nhánh"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Excel",
+   "Làm mới",
+   "Thêm mới",
+   "Sắp xếp theo Ngày tạo",
+   "20",
+   "50",
+   "100",
+   "200",
+   "500",
+   "Previous",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,...",
+   "Tìm kiếm",
+   "dd/MM/yyyy",
+   "dd/MM/yyyy – dd/MM/yyyy"
+  ],
+  "selects": [],
+  "rowCount": 20,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "appointment",
+  "path": "/appointment",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Trạng thái",
+   "Thời gian",
+   "Mã KH",
+   "Khách hàng",
+   "Điện thoại",
+   "Địa chỉ",
+   "Loại",
+   "Bác sĩ/Tư vấn",
+   "KTV",
+   "Telesale",
+   "Ngày tạo",
+   "Người tạo",
+   "Ngày sửa",
+   "Người sửa",
+   "Dịch vụ",
+   "Ghi chú",
+   "Chi nhánh",
+   "Nguồn"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Phòng khám da liễu ABC, Nhà Thuốc ABC",
+   "Hôm nay (ngày 26/11)",
+   "Làm mới",
+   "Thêm mới",
+   "Tất cả 0 (0)",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Tất cả",
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "examination",
+  "path": "/examination",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Mã khám bệnh",
+   "Trạng thái",
+   "Bệnh nhân",
+   "Mã KH",
+   "Bác sĩ",
+   "Ghi chú",
+   "Loại khám",
+   "Tổng tiền",
+   "Đã TT",
+   "Ngày khám",
+   "Mẫu khám",
+   "Chi nhánh",
+   "Chẩn đoán",
+   "Kết luận"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Phòng khám da liễu ABC, Nhà Thuốc ABC",
+   "Làm mới",
+   "Thêm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "prescription",
+  "path": "/prescription",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Thao tác",
+   "Chi nhánh",
+   "Mã",
+   "Ngày",
+   "Khách hàng",
+   "Bác sĩ",
+   "Chẩn đoán & Lời dặn",
+   "Kê toa và bán hàng"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Dạng bảng",
+   "Dạng danh sách",
+   "Phòng khám da liễu ABC, Nhà Thuốc ABC",
+   "Hôm nay (ngày 26/11)",
+   "Làm mới",
+   "Thêm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "fin-receipt",
+  "path": "/fin-receipt",
+  "headings": [
+   "tabs navigation",
+   "Khởi tạo"
+  ],
+  "tableHeaders": [],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Thêm tab mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "fin-pending",
+  "path": "/fin-pending",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Loại",
+   "Chi nhánh",
+   "Mã",
+   "Họ tên",
+   "Điện thoại",
+   "Mã hàng",
+   "Tên hàng",
+   "NV Tư vấn",
+   "NV Hỗ trợ",
+   "ĐVT",
+   "SL",
+   "Đơn giá",
+   "Thành tiền",
+   "% CK",
+   "Tiền CK",
+   "Phải thu",
+   "Đã thu",
+   "Còn lại"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Làm mới",
+   "Tải xuống",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "reminder",
+  "path": "/customer-care/reminder",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "GT",
+   "Ngày sinh",
+   "Lịch hẹn",
+   "Loại",
+   "Dịch vụ",
+   "Ghi chú",
+   "Ghi chú nhắc hẹn",
+   "Chi nhánh",
+   "Nguồn nhắc lịch",
+   "Ngày nhắc",
+   "Người nhắc",
+   "Xử lý",
+   "Nhắc hẹn"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Phòng khám da liễu ABC, Nhà Thuốc ABC",
+   "Làm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "care",
+  "path": "/care",
+  "headings": [
+   "Chăm sóc sau điều trị",
+   "Khởi tạo"
+  ],
+  "tableHeaders": [],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Xuất excel",
+   "Điều trị",
+   "1 ngày",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,...",
+   "Tìm kiếm khách hàng",
+   "Từ ngày",
+   "Đến ngày"
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "missed-appointment",
+  "path": "/customer-care/missed-appointment",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "GT",
+   "Ngày sinh",
+   "Lịch hẹn",
+   "Loại",
+   "Dịch vụ",
+   "Ghi chú",
+   "Ghi chú nhắc hẹn",
+   "Chi nhánh",
+   "Nguồn nhắc lịch",
+   "Ngày nhắc",
+   "Người nhắc",
+   "Xử lý",
+   "Nhắc hẹn"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Từ ngày 25/11",
+   "Phòng khám da liễu ABC, Nhà Thuốc ABC",
+   "Làm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "holiday",
+  "path": "/holiday",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "Giới tính",
+   "Ngày sinh",
+   "Tuổi",
+   "Nguồn chăm sóc",
+   "Người xử lý",
+   "Xử lý"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Từ ngày 26/11 – 30/11",
+   "Tổng hợp",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,..."
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ },
+ {
+  "id": "complain",
+  "path": "/complain",
+  "headings": [
+   "Khởi tạo"
+  ],
+  "tableHeaders": [
+   "#",
+   "Thao tác",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "Giới tính",
+   "Loại",
+   "Nội dung khiếu nại",
+   "Nội dung xử lý",
+   "Ngày xử lý",
+   "Người xử lý"
+  ],
+  "buttons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Chọn trạng thái",
+   "Chọn loại khiếu nại",
+   "Làm mới",
+   "Thêm mới",
+   "Hiển thị cột",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "tabs": [],
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "placeholders": [
+   "Tìm kiếm chức năng",
+   "Tìm kiếm họ tên, số điện thoại,...",
+   "Từ ngày",
+   "Đến ngày"
+  ],
+  "selects": [],
+  "rowCount": 0,
+  "chips": [],
+  "ok": true
+ }
+]

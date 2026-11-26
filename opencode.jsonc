@@ -14,6 +14,13 @@
   // Dùng ~/ để đường dẫn đúng dù mở OpenCode ở thư mục nào.
   "skills": ["~/Documents/skills/skills"],
 
+  // Luật điều phối được nạp cho MỌI agent (kể cả session đang chạy build),
+  // không chỉ riêng AGENTS.md. Đây là file có hiệu lực, không phải tài liệu.
+  "instructions": [
+    "workflows/ux-ui/rules/orchestration.md",
+    "workflows/ux-ui/rules/quality-gates.md"
+  ],
+
   // Luật an toàn tối thiểu. Rule sau ghi đè rule trước (last match wins).
   "permissions": [
     { "action": "shell", "resource": "git push *", "effect": "ask" },

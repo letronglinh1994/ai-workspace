@@ -1,0 +1,533 @@
+[
+ {
+  "id": "customer",
+  "path": "/customer",
+  "dropdowns": {
+   "Chọn giới tính": [
+    "Nam",
+    "Nữ"
+   ],
+   "Chọn chi nhánh": [
+    "Chi nhánh: Phòng khám da liễu ABC",
+    "Chi nhánh: Nhà Thuốc ABC"
+   ],
+   "Chọn tỉnh": [
+    "Thành phố Hà Nội",
+    "Tỉnh Cao Bằng",
+    "Tỉnh Tuyên Quang",
+    "Tỉnh Điện Biên",
+    "Tỉnh Lai Châu",
+    "Tỉnh Sơn La",
+    "Tỉnh Lào Cai",
+    "Tỉnh Thái Nguyên",
+    "Tỉnh Lạng Sơn",
+    "Tỉnh Quảng Ninh",
+    "Tỉnh Bắc Ninh",
+    "Tỉnh Phú Thọ",
+    "Thành phố Hải Phòng",
+    "Tỉnh Hưng Yên",
+    "Tỉnh Ninh Bình",
+    "Tỉnh Thanh Hóa",
+    "Tỉnh Nghệ An",
+    "Tỉnh Hà Tĩnh",
+    "Tỉnh Quảng Trị",
+    "Thành phố Huế",
+    "Thành phố Đà Nẵng",
+    "Tỉnh Quảng Ngãi",
+    "Tỉnh Gia Lai",
+    "Tỉnh Khánh Hòa",
+    "Tỉnh Đắk Lắk",
+    "Tỉnh Lâm Đồng",
+    "Tỉnh Đồng Nai",
+    "Thành phố Hồ Chí Minh",
+    "Tỉnh Tây Ninh",
+    "Tỉnh Đồng Tháp",
+    "Tỉnh Vĩnh Long",
+    "Tỉnh An Giang",
+    "Thành phố Cần Thơ",
+    "Tỉnh Cà Mau"
+   ]
+  },
+  "ok": true
+ },
+ {
+  "id": "appointment",
+  "path": "/appointment",
+  "dropdowns": {
+   "Chọn thời lượng": [
+    "Chăm sóc da",
+    "Làm đẹp",
+    "15 phút",
+    "30 phút",
+    "60 phút",
+    "90 phút",
+    "120 phút"
+   ],
+   "Chọn chi nhánh": [
+    "Chăm sóc da",
+    "Làm đẹp",
+    "Chi nhánh: Phòng khám da liễu ABC",
+    "Chi nhánh: Nhà Thuốc ABC"
+   ],
+   "Chọn bác sĩ": [
+    "Chăm sóc da",
+    "Làm đẹp",
+    "Trần Văn Anh",
+    "Vũ Thanh Bình"
+   ],
+   "Chọn tư vấn viên": [
+    "Chăm sóc da",
+    "Làm đẹp",
+    "Đỗ Thị Huệ"
+   ],
+   "Chọn nguồn lịch hẹn": [
+    "Chăm sóc da",
+    "Làm đẹp"
+   ]
+  },
+  "ok": true
+ },
+ {
+  "id": "examination",
+  "path": "/examination",
+  "dropdowns": {
+   "Chưa thực hiện": [
+    "Chưa thực hiện",
+    "Đã thực hiện",
+    "Hủy bỏ"
+   ],
+   "Mẫu khám": [],
+   "Mục khám": [
+    "Khám da liễu",
+    "Khám thẩm mỹ",
+    "Tái khám (Không thu tiền)",
+    "Khám online",
+    "Khám làm tiếp liệu trình",
+    "Khám lại sau 7 ngày"
+   ]
+  },
+  "ok": true
+ },
+ {
+  "id": "prescription",
+  "path": "/prescription",
+  "dropdowns": {
+   "Chọn kho": []
+  },
+  "ok": true
+ },
+ {
+  "id": "complain",
+  "path": "/complain",
+  "dropdowns": {
+   "Chọn loại khiếu nại": [
+    "Dịch vụ",
+    "Nhân viên",
+    "Thuốc",
+    "Khác"
+   ]
+  },
+  "ok": true
+ },
+ {
+  "id": "appointment",
+  "path": "/appointment",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Làm mới",
+   "Thêm mới",
+   "Tất cả 0 (0)",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Trạng thái",
+   "Thời gian",
+   "Mã KH",
+   "Khách hàng",
+   "Điện thoại",
+   "Địa chỉ",
+   "Loại",
+   "Bác sĩ/Tư vấn",
+   "KTV",
+   "Telesale",
+   "Ngày tạo",
+   "Người tạo",
+   "Ngày sửa",
+   "Người sửa",
+   "Dịch vụ",
+   "Ghi chú",
+   "Chi nhánh",
+   "Nguồn"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "examination",
+  "path": "/examination",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Làm mới",
+   "Thêm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Mã khám bệnh",
+   "Trạng thái",
+   "Bệnh nhân",
+   "Mã KH",
+   "Bác sĩ",
+   "Ghi chú",
+   "Loại khám",
+   "Tổng tiền",
+   "Đã TT",
+   "Ngày khám",
+   "Mẫu khám",
+   "Chi nhánh",
+   "Chẩn đoán",
+   "Kết luận"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "prescription",
+  "path": "/prescription",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Dạng bảng",
+   "Dạng danh sách",
+   "Hôm nay (ngày 26/11)",
+   "Làm mới",
+   "Thêm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Thao tác",
+   "Chi nhánh",
+   "Mã",
+   "Ngày",
+   "Khách hàng",
+   "Bác sĩ",
+   "Chẩn đoán & Lời dặn",
+   "Kê toa và bán hàng"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "fin-pending",
+  "path": "/fin-pending",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Làm mới",
+   "Tải xuống",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Loại",
+   "Chi nhánh",
+   "Mã",
+   "Họ tên",
+   "Điện thoại",
+   "Mã hàng",
+   "Tên hàng",
+   "NV Tư vấn",
+   "NV Hỗ trợ",
+   "ĐVT",
+   "SL",
+   "Đơn giá",
+   "Thành tiền",
+   "% CK",
+   "Tiền CK",
+   "Phải thu",
+   "Đã thu",
+   "Còn lại"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "reminder",
+  "path": "/customer-care/reminder",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Làm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "GT",
+   "Ngày sinh",
+   "Lịch hẹn",
+   "Loại",
+   "Dịch vụ",
+   "Ghi chú",
+   "Ghi chú nhắc hẹn",
+   "Chi nhánh",
+   "Nguồn nhắc lịch",
+   "Ngày nhắc",
+   "Người nhắc",
+   "Xử lý",
+   "Nhắc hẹn"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "care",
+  "path": "/care",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Xuất excel",
+   "Điều trị",
+   "1 ngày",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "missed-appointment",
+  "path": "/customer-care/missed-appointment",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Từ ngày 25/11",
+   "Làm mới",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "GT",
+   "Ngày sinh",
+   "Lịch hẹn",
+   "Loại",
+   "Dịch vụ",
+   "Ghi chú",
+   "Ghi chú nhắc hẹn",
+   "Chi nhánh",
+   "Nguồn nhắc lịch",
+   "Ngày nhắc",
+   "Người nhắc",
+   "Xử lý",
+   "Nhắc hẹn"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "holiday",
+  "path": "/holiday",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Từ ngày 26/11 – 30/11",
+   "Tổng hợp",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "Giới tính",
+   "Ngày sinh",
+   "Tuổi",
+   "Nguồn chăm sóc",
+   "Người xử lý",
+   "Xử lý"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "complain",
+  "path": "/complain",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Chọn trạng thái",
+   "Chọn loại khiếu nại",
+   "Làm mới",
+   "Thêm mới",
+   "Hiển thị cột",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Thao tác",
+   "Trạng thái",
+   "Khách hàng",
+   "Mã KH",
+   "Điện thoại",
+   "Giới tính",
+   "Loại",
+   "Nội dung khiếu nại",
+   "Nội dung xử lý",
+   "Ngày xử lý",
+   "Người xử lý"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ },
+ {
+  "id": "customer",
+  "path": "/customer",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Excel",
+   "Làm mới",
+   "Thêm mới",
+   "Sắp xếp theo Ngày tạo",
+   "20",
+   "50",
+   "100",
+   "200",
+   "500",
+   "Previous",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "STT",
+   "Mã",
+   "Họ tên",
+   "Điện thoại",
+   "Giới tính",
+   "Ngày sinh",
+   "Hạng",
+   "Địa chỉ",
+   "Nguồn KH",
+   "Ngày tạo",
+   "Người tạo",
+   "Ngày giao dịch",
+   "Nhân viên chăm sóc",
+   "Chi nhánh"
+  ],
+  "rows": 20,
+  "rowCells": 15,
+  "ok": true
+ },
+ {
+  "id": "fin-receipt-report",
+  "path": "/fin-receipt-report",
+  "kind": "list",
+  "tabs": [],
+  "chips": [],
+  "segButtons": [
+   "Thu nhỏ",
+   "Chọn chi nhánh",
+   "BS CK1 Trần Văn Anh [account]",
+   "Hôm nay (ngày 26/11)",
+   "Tạo mới, Hoàn thành, Nộp thiếu",
+   "Tổng hợp",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "cols": [
+   "#",
+   "Chi nhánh",
+   "Mã phiếu",
+   "Khách hàng",
+   "Điện thoại",
+   "Địa chỉ",
+   "Nội dung",
+   "Trạng thái",
+   "Tổng số tiền",
+   "Hình thức thu",
+   "Ngày tạo",
+   "Chi tiết hình thức thu",
+   "Ghi chú",
+   "Mã",
+   "Họ tên",
+   "Phải thu",
+   "Đã thu"
+  ],
+  "rows": 0,
+  "rowCells": 0,
+  "ok": true
+ }
+]

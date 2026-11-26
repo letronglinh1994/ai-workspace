@@ -130,8 +130,26 @@ else {
 // checkpoints H1..H7
 const checkpoints = wf.nodes.filter((n) => n.checkpoint);
 const missingH = [];
-for (let i = 1; i <= 7; i++) if (!checkpoints.some((n) => new RegExp(`^H${i}\\b`).test(n.name))) missingH.push(`H${i}`);
+// H3 có thể tách thành H3a/H3b (duyệt sitemap và duyệt flows riêng).
+for (let i = 1; i <= 7; i++) if (!checkpoints.some((n) => new RegExp(`^H${i}[a-z]?\\b`).test(n.name))) missingH.push(`H${i}`);
 if (missingH.length) warnings.push(`missing human checkpoint(s): ${missingH.join(", ")}`);
+
+// orchestration guard — chống ghi đè workflow.json bằng bản cũ (đã xảy ra: v2.2.0 → v2.0.0)
+const REQUIRED_NODES = {
+  intake: "cổng vào bắt buộc — rules/orchestration.md §0",
+  sitemap: "sitemap tách riêng (P02-05a)",
+  "qa-sitemap": "QA sitemap trước H3a",
+  h3a: "human checkpoint duyệt sitemap",
+  flows: "user flows tách riêng (P02-05d)",
+  h3b: "human checkpoint duyệt flows",
+};
+const missingRequired = Object.keys(REQUIRED_NODES).filter((id) => !wf.nodes.some((n) => n.id === id));
+if (missingRequired.length) {
+  errors.push(`thiếu node điều phối (workflow bị ghi đè bằng bản cũ?): ${missingRequired.map((id) => `${id} — ${REQUIRED_NODES[id]}`).join("; ")}`);
+}
+if (!wf.entry_rule) errors.push("entry_rule missing — mọi prompt phải qua node intake");
+const startNode = wf.nodes.find((n) => n.id === "start");
+if (startNode && startNode.next !== "intake") errors.push(`start.next phải là intake (đang là ${startNode.next})`);
 
 // artifact statuses referenced anywhere
 const statusBlob = JSON.stringify(wf);

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "customer",
+  "path": "/customer",
+  "labels": [
+   "Mã khách hàng*",
+   "Họ tên*",
+   "Điện thoại",
+   "Ngày sinh",
+   "Giới tính",
+   "Chi nhánh",
+   "Tỉnh/Thành phố",
+   "Xã/Phường",
+   "Địa chỉ"
+  ],
+  "fields": [
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "Mã khách hàng"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "Họ tên"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "Điện thoại"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "dd/MM/yyyy"
+   },
+   {
+    "type": "text",
+    "name": "address",
+    "placeholder": "Địa chỉ"
+   }
+  ],
+  "selects": [],
+  "sections": [],
+  "buttons": [
+   "Chọn giới tính",
+   "Chọn chi nhánh",
+   "Chọn tỉnh",
+   "Chọn xã",
+   "Lưu thông tin"
+  ],
+  "radios": [],
+  "tabs": [],
+  "dialogText": "Thêm mới Thông tin chính Mã khách hàng* Họ tên* Điện thoại Ngày sinh Giới tính Chọn giới tính Chi nhánh Chọn chi nhánh Thông tin bổ sung Địa chỉ Tỉnh/Thành phố Chọn tỉnh Xã/Phường Chọn xã Địa chỉ Thông tin khác Thông tin chi tiết Lưu thông tin",
+  "ok": true
+ },
+ {
+  "id": "appointment",
+  "path": "/appointment",
+  "labels": [
+   "Tư vấn",
+   "Điều trị",
+   "Ngày hẹn",
+   "Giờ hẹn",
+   "Thời lượng",
+   "Mã khách hàng",
+   "Họ tên",
+   "Điện thoại",
+   "Chi nhánh",
+   "Bác sĩ",
+   "KTV/Phụ tá",
+   "Tele phụ trách",
+   "Nguồn lịch hẹn",
+   "Dịch vụ quan tâm",
+   "Ghi chú"
+  ],
+  "fields": [
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "dd/MM/yyyy"
+   },
+   {
+    "type": "number",
+    "name": "",
+    "placeholder": ""
+   },
+   {
+    "type": "time",
+    "name": "",
+    "placeholder": ""
+   },
+   {
+    "type": "number",
+    "name": "",
+    "placeholder": ""
+   },
+   {
+    "type": "radio",
+    "name": "appointment_type",
+    "placeholder": ""
+   },
+   {
+    "type": "radio",
+    "name": "appointment_type",
+    "placeholder": ""
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "dd/MM/yyyy"
+   },
+   {
+    "type": "time",
+    "name": "",
+    "placeholder": ""
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "Mã khách hàng"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "Họ tên"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "Điện thoại"
+   },
+   {
+    "type": "text",
+    "name": ":r9t:",
+    "placeholder": "Chọn dịch vụ"
+   },
+   {
+    "type": "textarea",
+    "name": "",
+    "placeholder": ""
+   }
+  ],
+  "selects": [],
+  "sections": [],
+  "buttons": [
+   "Tháng 11",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "Hôm nay 26/11/2026",
+   "06:00",
+   "08:00",
+   "08:30",
+   "09:00",
+   "09:30",
+   "10:00",
+   "10:30",
+   "11:00",
+   "11:30",
+   "12:00",
+   "12:30",
+   "13:00",
+   "13:30",
+   "14:00",
+   "14:30",
+   "15:00",
+   "15:30",
+   "16:00",
+   "16:30",
+   "17:00",
+   "17:30",
+   "18:00",
+   "18:30",
+   "19:00",
+   "19:30",
+   "20:00",
+   "20:30",
+   "21:00",
+   "Chọn khách hàng",
+   "Chọn thời lượng",
+   "Chọn chi nhánh",
+   "Chọn bác sĩ",
+   "Vũ Văn Hải",
+   "Chọn tư vấn viên",
+   "Chọn nguồn lịch hẹn",
+   "Đóng",
+   "Thêm mới"
+  ],
+  "radios": [],
+  "tabs": [],
+  "dialogText": "Lịch hẹn CHỌN NGÀY HẸN Năm Tháng 11 Th 2 Th 3 Th 4 Th 5 Th 6 Th 7 CN 26 27 28 29 30 31 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 Hôm nay 26/11/2026 CHỌN GIỜ HẸN 06:00 08:00 08:30 09:00 09:30 10:00 10:30 11:00 11:30 12:00 12:30 13:00 13:30 14:00 14:30 15:00 15:30 16:00 16:30 17:00 17:30 18:00 18:30 19:00 19:30 20:00 20:30 21:00 CHỌN THỜI LƯỢNG phút Lịch hẹn Tư vấn Điều trị Chọn khách hàng Ngày hẹn Giờ hẹn Thời lượng Chọn thời lượng Mã khách hàng Họ tên Điện thoại Chi nhánh Chọn chi nhánh Bác sĩ Chọn bác sĩ KTV/Phụ tá Vũ Văn Hải Tele phụ trách Chọn tư vấn viên Nguồn lịch hẹn Chọn nguồn lịch hẹn Dịch vụ quan tâm Chăm sóc da Làm đẹp Ghi chú Đóng Thêm mới",
+  "ok": true
+ },
+ {
+  "id": "examination",
+  "path": "/examination",
+  "labels": [
+   "Bệnh nhân",
+   "Bác sĩ",
+   "Mục khám *",
+   "Mẫu khám *",
+   "Trạng thái khám *",
+   "Ngày khám *",
+   "Ghi chú trước khám",
+   "Ghi chú trên hóa đơn điện tử",
+   "Số tiền",
+   "Chiết khấu",
+   "Tổng tiền sau CK"
+  ],
+  "fields": [
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "dd/MM/yyyy"
+   },
+   {
+    "type": "textarea",
+    "name": "",
+    "placeholder": "Gõ phím @ để mở cửa sổ mẫu câu"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "VD: Chương trình khuyến mại tháng 11"
+   },
+   {
+    "type": "text",
+    "name": "",
+    "placeholder": "0"
+   }
+  ],
+  "selects": [],
+  "sections": [],
+  "buttons": [
+   "Chọn khách hàng",
+   "Bác sĩ",
+   "Mục khám",
+   "Mẫu khám",
+   "Chưa thực hiện",
+   "Đóng",
+   "Thêm mới",
+   "Thêm mới và đi tới khám bệnh"
+  ],
+  "radios": [],
+  "tabs": [],
+  "dialogText": "Thêm mới Bệnh nhân Chọn khách hàng Bác sĩ Bác sĩ Mục khám * Mục khám Mẫu khám * Mẫu khám Trạng thái khám * Chưa thực hiện Ngày khám * Ghi chú trước khám Ghi chú trên hóa đơn điện tử Ghi chú sẽ được cộng thêm vào tên hàng hóa khi xuất hóa đơn điện tử (dùng cho chương trình khuyến mại, quà tặng...). Số tiền 0 Chiết khấu đ Tổng tiền sau CK 0 Đóng Thêm mới Thêm mới và đi tới khám bệnh",
+  "ok": true
+ },
+ {
+  "id": "prescription",
+  "path": "/prescription",
+  "labels": [
+   "Mã khách hàng *",
+   "Tên bác sĩ *",
+   "Chẩn đoán",
+   "Lời dặn bác sĩ",
+   "Ghi chú"
+  ],
+  "fields": [
+   {
+    "type": "textarea",
+    "name": "",
+    "placeholder": "Gõ phím @ để mở cửa sổ mẫu câu"
+   },
+   {
+    "type": "textarea",
+    "name": "",
+    "placeholder": "Gõ phím @ để mở cửa sổ mẫu câu"
+   },
+   {
+    "type": "textarea",
+    "name": "",
+    "placeholder": "Gõ phím @ để mở cửa sổ mẫu câu"
+   }
+  ],
+  "selects": [],
+  "sections": [],
+  "buttons": [
+   "Chọn kho",
+   "Thêm thuốc",
+   "Chọn khách hàng",
+   "Trần Văn Anh",
+   "Cập nhật"
+  ],
+  "radios": [],
+  "tabs": [],
+  "dialogText": "Thêm mới Danh sách thuốc Tự động điền liều dùng mặc định On Chọn kho Thêm thuốc Tổng tiền 0 Thông tin chung Mã khách hàng * Chọn khách hàng Tên bác sĩ * Trần Văn Anh Chẩn đoán Lời dặn bác sĩ Ghi chú Cập nhật",
+  "ok": true
+ },
+ {
+  "id": "complain",
+  "path": "/complain",
+  "labels": [
+   "Khách hàng *",
+   "Loại khiếu nại*",
+   "Nội dung khiếu nại*"
+  ],
+  "fields": [
+   {
+    "type": "textarea",
+    "name": "",
+    "placeholder": ""
+   }
+  ],
+  "selects": [],
+  "sections": [],
+  "buttons": [
+   "Chọn khách hàng",
+   "Chọn loại khiếu nại",
+   "Đóng",
+   "Lưu"
+  ],
+  "radios": [],
+  "tabs": [],
+  "dialogText": "Thêm mới khiếu nại Khách hàng * Chọn khách hàng Loại khiếu nại* Chọn loại khiếu nại Nội dung khiếu nại* Đóng Lưu",
+  "ok": true
+ },
+ {
+  "id": "fin-receipt",
+  "path": "/fin-receipt",
+  "labels": [
+   "Chọn chi nhánh"
+  ],
+  "fields": [],
+  "selects": [],
+  "sections": [],
+  "buttons": [
+   "Chọn chi nhánh",
+   "Đăng xuất",
+   "Xác nhận"
+  ],
+  "radios": [],
+  "tabs": [],
+  "dialogText": "Khởi tạo Chọn chi nhánh Chọn chi nhánh Vui lòng chọn chi nhánh Anh/ Chị có thể thay đổi chi nhánh mặc định ở góc trên bên phải menu Đăng xuất Xác nhận",
+  "ok": true
+ }
+]

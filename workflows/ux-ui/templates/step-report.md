@@ -1,6 +1,17 @@
 # Step Report — <slug> · <YYYY-MM-DD>
 
-Run: `<run id>` · Workflow `ux-ui v1.0.0`
+Run: `<run id>` · Workflow `ux-ui v2.2.0`
+
+## Phân loại prompt (bắt buộc)
+
+| Mục | Giá trị |
+|---|---|
+| Prompt gốc | <nguyên văn, 1 dòng> |
+| Slug | <slug> |
+| Nhánh | A dự án mới · B chạy tiếp · C một deliverable · D ngoài workflow · E comment Figma |
+| Node vào | `<node id>` hoặc `—` (D) |
+| Phạm vi được sửa | <file/folder> |
+| Agent được giao | <agent id> |
 
 ## Trạng thái node
 
@@ -24,6 +35,7 @@ Success criteria:
   - [x] ……
   - [ ] ……  (nếu fail → REVISE)
 Bằng chứng: <số liệu / report path>
+  - Nếu chạm Figma component/token: master 0 lỗi · override loại (a) = 0 · instance mới tạo từ master khớp 100% (kèm số)
 ```
 
 ## Bộ đếm revision
