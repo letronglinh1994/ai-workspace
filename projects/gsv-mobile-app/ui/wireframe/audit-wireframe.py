@@ -140,6 +140,33 @@ def audit_role(role):
     if off_scale:
         err(f"[{role}] Cỡ chữ ngoài thang {sorted(TYPE_SCALE)}: {off_scale}")
 
+    # 8. auth shell S-00…S-05 — đo riêng vì không thuộc ORDER của role nào
+    au = r.get("auth") or {}
+    auth_rep = None
+    if au.get("expected"):
+        if au["missing"]:
+            err(f"[{role}] Thiếu màn auth: {', '.join(au['missing'])}")
+        if au.get("structureBad"):
+            err(f"[{role}] auth render sai cấu trúc (phải đúng 1 gốc .screen): {', '.join(au['structureBad'])}")
+        a_sizes = sorted(float(k) for k in (au.get("sizes") or {}).keys())
+        a_off = [s for s in a_sizes if s not in TYPE_SCALE]
+        if a_off:
+            err(f"[{role}] auth: cỡ chữ ngoài thang {sorted(TYPE_SCALE)}: {a_off}")
+        for v in (au["contrast"]["violations"] or [])[:5]:
+            err(f"[{role}] auth contrast {v['ratio']}:1 < {v['need']} — {v['screen']} “{v['text']}”")
+        for st in (au["targets"]["small"] or [])[:5]:
+            err(f"[{role}] auth target {st['w']}×{st['h']} < {MIN_TARGET} — {st['screen']} .{st['cls']} “{st['label']}”")
+        auth_rep = {
+            "found": len(au["screens"]),
+            "expected": len(au["expected"]),
+            "text": sum(s["text"] for s in au["screens"]),
+            "targets": au["targets"]["checked"],
+            "small": len(au["targets"]["small"]),
+            "contrast": au["contrast"]["checked"],
+            "violations": len(au["contrast"]["violations"]),
+            "sizes": a_sizes,
+        }
+
     return {
         "role": role,
         "label": label,
@@ -156,6 +183,7 @@ def audit_role(role):
         "dead": len(lk["dead"]),
         "orphan": len(lk["unreachable"]),
         "sizes": used_sizes,
+        "auth": auth_rep,
         "detail": sc["detail"],
     }
 
@@ -222,6 +250,13 @@ for x in results:
 
 all_sizes = sorted({s for x in results for s in x["sizes"]})
 print(f"\nCỡ chữ dùng trong DOM (6 vai trò): {all_sizes}")
+
+auth_rows = [x for x in results if x.get("auth")]
+if auth_rows:
+    a = auth_rows[0]["auth"]
+    print(f"Auth shell S-00…S-05 (đo riêng · dùng chung 6 vai trò): {a['found']}/{a['expected']} màn · "
+          f"{a['text']} nút chữ · target {a['targets']}/{a['small']} nhỏ · "
+          f"contrast {a['contrast']}/{a['violations']} · cỡ chữ {a['sizes']}")
 
 if notes:
     print("\nGhi nhận:")

@@ -329,6 +329,13 @@ window.roleAllScreens = function (id) {
   return out;
 };
 
+/* ================= AUTH SHELL =================
+   6 màn TRƯỚC PHIÊN, dùng chung cho cả 6 vai trò và KHÔNG tính vào số màn của
+   role nào (sitemap §0: 6 auth + 129 dòng role = 135). Vì vậy khai báo riêng ở
+   đây, không nhét vào `tabs` — `roleAllScreens` không trả về các mã này, nên
+   89 màn nghiệp vụ và audit không đổi. */
+window.AUTH_SCREENS = ['S-00', 'S-01', 'S-02', 'S-03', 'S-04', 'S-05'];
+
 
 /* Màn thuộc tab nào / tab con nào — dùng để shell tự suy dock + subnav. */
 window.roleLocate = function (id, code) {

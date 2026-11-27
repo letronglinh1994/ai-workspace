@@ -35,8 +35,14 @@
 | `S-30` Danh sách khám | filter theo `Trạng thái khám`; dòng: bệnh nhân, `Mục khám`, `STT`, `Đã TT`, giờ | `screen-inventory.md:54` (15 cột, M-S6 giữ `Trạng thái`/`Bệnh nhân`/`Loại khám`/`Đã TT`) |
 | `S-31` Ca khám | `Mã khám bệnh`, `Mục khám`, `Trạng thái khám`, `Ngày khám`, `Tổng tiền`, `Đã TT`, `Mẫu khám`, `Ghi chú trước khám`, `Chẩn đoán`, `Kết luận` · 4 việc sau khám: `Cho về` · `Kê đơn` · `Kê dịch vụ` `[?]` · `Hẹn tái khám` `[?]` | `forms.md:66-76` (form ca khám) · `screen-inventory.md:54` (cột `Chẩn đoán`, `Kết luận`) · `forms.md:88-96` (kê đơn) · `gap-vs-ba.md:90,158` (thiếu chỉ định dịch vụ, chưa mở màn ca khám) |
 | `S-32` Kê đơn | `Chẩn đoán`, dòng thuốc (tên, số lượng, liều, cách dùng), `Lời dặn bác sĩ` | `forms.md:88-96` |
-| `S-33` Bệnh án | tra cứu + dòng: mã khám, ngày, `Mục khám`, `Chẩn đoán`, trạng thái | `screen-inventory.md:54` |
+| `S-33` Bệnh án | tra cứu theo mã/tên/SĐT/**chẩn đoán** · lọc theo `Chẩn đoán` · dòng: mã khám, ngày, `Mục khám`, `Chẩn đoán`, trạng thái · nút `PDF` `[?]` | `screen-inventory.md:54` · brief §6.2 (tra theo chẩn đoán + tải PDF = Một phần) · PDF: chưa có nguồn file + log lượt tải → **Q-106** |
 | `S-34` Đơn đã kê | mã đơn, ngày, khách, số thuốc, `Chẩn đoán & Lời dặn` | `screen-inventory.md:66` |
+| `S-00` Splash / kiểm tra phiên | phiên lưu trên thiết bị, lần đăng nhập gần nhất, 2 nhánh Khoá phiên / Đăng nhập | Không có màn web — đặc thù mobile (brief §6.2 tự khoá phiên); thời gian tự khoá **Q-107** |
+| `S-01` Đăng nhập | tên đăng nhập (lấy `staffByRole.<role>.username`), mật khẩu, link Quên mật khẩu, Face ID | `api /account/login` (modules.md §2) — mobile **bỏ reCAPTCHA**; số lần sai chưa có quy định → `[?]` |
+| `S-02` Chọn chi nhánh | 2 chi nhánh (`forms.md:19`), nút `Đăng xuất`/`Xác nhận`, lỗi `Vui lòng chọn chi nhánh` | `modules.md` §2 (modal chặn Khởi tạo – Chọn chi nhánh) + `forms.md` §8 lỗi confirm |
+| `S-03` Quên mật khẩu | ô tên đăng nhập/SĐT; kênh gửi ghi `[?] Q-01` | Web chỉ có `Đổi mật khẩu`; luồng quên **chưa khảo sát** (`Q-01`) |
+| `S-04` Khoá phiên | khách đang đăng nhập, chi nhánh, giờ khoá, mở bằng Face ID / mật khẩu | brief §6.2; ngưỡng tự khoá **Q-107** |
+| `S-05` Cài đặt bảo mật | công tắc Face ID, thời gian tự khoá `[?]`, thiết bị tin cậy `[?]`, thu hồi phiên | brief §6.2; danh sách thiết bị + ngưỡng chưa có nguồn → `[?]` |
 | `S-20` Khách hàng | tìm theo tên/SĐT; dòng 2 dòng chữ | `screen-inventory.md:26` (nhận xét: mobile chỉ nên hiện tên + SĐT ở dòng danh sách) |
 | `S-21a` Thông tin | `Họ tên`, `Mã khách`, `Ngày sinh`, `Giới tính`, `Điện thoại`, `Địa chỉ`, `Chi nhánh`, `Hạng`, `Nguồn KH`, `Người chăm sóc`, `Ngày tạo` | `forms.md:14-23` · `screen-inventory.md:26` (19 cột) |
 | `S-21b` Lịch hẹn | ngày, giờ, `Loại`, `Dịch vụ`, `Thời lượng`, ghi chú | `forms.md:40-54` |
@@ -56,7 +62,7 @@
 | `S-15` Doanh thu tạm tính (Kế toán, Admin) | khối "Chờ dữ liệu" + mã câu hỏi | Chưa có nguồn `/report/fin` (Q-21) → **không hiện số** |
 | `S-22` Tạo khách (Hotline, Kế toán) | `Họ tên`, `Điện thoại`, `Giới tính`, `Ngày sinh`, `Tỉnh/Thành`, `Địa chỉ`, `Chi nhánh`, `Nguồn KH`, `Người chăm sóc`, `Ghi chú` | `forms.md` §form khách hàng · `screen-inventory.md:26` |
 | `S-24` Đặt lịch (Hotline) | chọn `Dịch vụ` · `Loại` · `Thời lượng` · ngày · giờ · bác sĩ/KTV | `forms.md:40-54`; quy trình duyệt lịch **chưa có trên web** → không thêm bước duyệt |
-| `S-25` Chi tiết lịch hẹn (Hotline, Kế toán, Admin) | ngày, giờ, `Loại`, `Dịch vụ`, `Thời lượng`, bác sĩ, ghi chú, khách | `forms.md:40-54` · `screen-inventory.md:40` |
+| `S-25` Chi tiết lịch hẹn (Hotline, Kế toán, Admin) | ngày, giờ, `Loại`, `Dịch vụ`, `Thời lượng`, bác sĩ, ghi chú, khách · `Sửa lịch` nạp đúng các field này vào wizard `S-24` (bước 3) | `forms.md:40-54` · `screen-inventory.md:40`; quyền sửa giờ theo vai trò chưa chốt → **Q-104** |
 | `S-40` Worklist CSKH (Hotline, Marketing, Admin) | 5 loại việc trong 1 danh sách: `Nhắc hẹn` · `Chăm sóc sau điều trị` · `Khách hẹn không đến` · `Sinh nhật` · `Khiếu nại`; nhóm **Quá hạn / Hôm nay** suy từ `due` | `modules.md` §M-S5 (gộp 5 danh sách rời) · cột mẫu `/customer-care/reminder` (`screen-inventory.md` §9, 18 cột) |
 | `S-41` Chi tiết việc chăm sóc | khách, `Loại việc`, `Hạn xử lý`, `Người xử lý`, nội dung; ô ghi kết quả **tự do** | Danh mục "kết quả chăm sóc" chưa có trên web → không đặt enum |
 | `S-42` Khiếu nại (danh sách) | `Loại`, `Trạng thái`, khách, nội dung | `enums.md:15-16` · `screen-inventory.md` §13 |
@@ -122,8 +128,9 @@
 ```bash
 cd projects/gsv-mobile-app/ui/wireframe
 grep -o "\[demo\]" demo-data.js | wc -l     # số giá trị bịa có nhãn (62)
-python3 audit-wireframe.py                  # audit cấu trúc + a11y cho cả 6 vai trò
+python3 audit-wireframe.py                  # audit cấu trúc + a11y cho cả 6 vai trò + 6 màn auth
 python3 audit-wireframe.py --role admin     # chạy lẻ 1 vai trò
+# _selftest.html 52 bước · _navtest.html 568 bước · _authtest.html 33 bước (mở bằng Edge/Chrome)
 python3 screenshot.py                       # chụp lại ảnh review vào preview/
 ```
 

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Auth test — 6 màn trước phiên (S-00…S-05)</title>
+<style>
+  body { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 16px; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  .pass { color: #0a7a3d; }
+  .fail { color: #b3261e; font-weight: 700; }
+  .step { color: #555; margin-top: 12px; font-weight: 700; }
+  #sum { margin-top: 16px; font-weight: 700; }
+  iframe { width: 420px; height: 900px; border: 1px solid #ddd; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Auth test — 6 màn trước phiên (S-00…S-05)</h1>
+<p>Chạy trên <code>app.html</code> thật, không mock. Kiểm: 6 màn auth mở được bằng hash · <b>không có dock</b> (ngoài app shell) · mỗi màn đúng 1 phần tử gốc (foot không bị đẩy ra ngoài) · đăng nhập một chi nhánh → <code>S-10</code> sạch lịch sử (không back) · tài khoản nhiều chi nhánh → bắt buộc <code>S-02</code>, chưa chọn thì báo lỗi · <code>S-62</code> mở <code>S-05</code> · mở khoá sinh trắc học → <code>S-10</code>.</p>
+<div id="out"></div>
+<div id="sum">running…</div>
+<iframe id="frame"></iframe>
+<script>
+var out = document.getElementById('out');
+var sum = document.getElementById('sum');
+var frame = document.getElementById('frame');
+var pass = 0, fail = 0;
+
+function log(cls, msg) {
+  var d = document.createElement('div');
+  d.className = cls;
+  d.textContent = (cls === 'pass' ? 'PASS ' : 'FAIL ') + msg;
+  out.appendChild(d);
+}
+function ok(msg, cond, extra) { cond ? (pass++, log('pass', msg + (extra ? ' [' + extra + ']' : ''))) : (fail++, log('fail', msg + (extra ? ' [' + extra + ']' : ''))); }
+function step(t) {
+  var d = document.createElement('div');
+  d.className = 'step';
+  d.textContent = '— ' + t;
+  out.appendChild(d);
+}
+function doc() { return frame.contentDocument; }
+function win() { return frame.contentWindow; }
+function live() { return doc().querySelector('.screen:not([hidden])'); }
+function sc() { return live() ? live().id : null; }
+function q(sel) { return doc().querySelector(sel); }
+function qa(sel) { return doc().querySelectorAll(sel); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function go(hash, ms) { win().location.hash = hash; return wait(ms || 160); }
+function backHref() {
+  var a = live() && live().querySelector('.appbar a[aria-label="Quay lại"]');
+  return a ? a.getAttribute('href') : null;
+}
+function load(url) {
+  return new Promise(function (resolve) {
+    frame.onload = function () { setTimeout(resolve, 160); };
+    frame.src = url;
+  });
+}
+
+(async function () {
+  try {
+  /* 0. Lối vào auth ở màn chọn vai trò (index.html) */
+  step('Lối vào auth ở màn chọn vai trò');
+  await load('index.html');
+  var pickLink = doc().querySelector('.picker-auth a[href="app.html#S-00"]');
+  ok('index.html có link “6 màn S-00 → S-05” → app.html#S-00', !!pickLink);
+
+  /* 1. Splash + cấu trúc 6 màn */
+  await load('app.html?role=bac-si');
+  step('Splash & cấu trúc 6 màn');
+  ok('màn mặc định là S-10', sc() === 'S-10', 'đang ' + sc());
+  await go('#S-00');
+  ok('S-00 render đúng 1 màn auth', sc() === 'S-00', 'đang ' + sc());
+  ok('S-00 không có dock', qa('#app .dock').length === 0);
+  ok('S-00 đúng 1 gốc .screen và foot nằm trong màn',
+    !!q('#S-00') && q('#S-00').querySelectorAll(':scope > .foot').length <= 1 && qa('#app > .foot').length === 0);
+
+  var AUTH = ['S-00', 'S-01', 'S-02', 'S-03', 'S-04', 'S-05'];
+  for (var i = 0; i < AUTH.length; i++) {
+    await go('#' + AUTH[i]);
+    var s = live();
+    ok(AUTH[i] + ' mở được bằng hash · không dock · không tràn phần tử',
+      !!s && s.id === AUTH[i] && qa('#app .dock').length === 0 && qa('#app > .foot').length === 0,
+      'đang ' + sc());
+  }
+
+  /* 2. Đăng nhập một chi nhánh → S-10 sạch lịch sử */
+  step('Đăng nhập (Bác sĩ · 1 chi nhánh)');
+  await go('#S-01');
+  ok('S-01 có form tài khoản', !!q('#S-01 input[name="auth_user"]') && !!q('#S-01 input[name="auth_pass"]'));
+  ok('S-01 có nút Face ID', !!q('#S-01 [data-action="auth-biometric"]'));
+  q('#S-01 [data-action="auth-login"]').click();
+  await wait(260);
+  ok('Đăng nhập → S-10', sc() === 'S-10', 'đang ' + sc());
+  ok('S-10 không mọc nút back (sạch lịch sử)', backHref() === null, 'back=' + backHref());
+  ok('S-10 đúng 1 dock active', live().querySelectorAll('.dock .dock-active').length === 1);
+
+  /* 3. Tài khoản nhiều chi nhánh → chặn ở S-02 */
+  step('Chọn chi nhánh (Admin · nhiều chi nhánh)');
+  await go('#role:admin', 240);
+  await go('#S-01');
+  q('#S-01 [data-action="auth-login"]').click();
+  await wait(280);
+  ok('Đăng nhập admin → S-02 (bắt buộc chọn chi nhánh)', sc() === 'S-02', 'đang ' + sc());
+  ok('S-02 foot nằm trong màn (nút Xác nhận không bị đẩy ra ngoài)',
+    !!q('#S-02') && q('#S-02').querySelectorAll('.foot [data-action="auth-branch-ok"]').length === 1);
+  ok('S-02 chưa chọn chi nhánh nào', q('#S-02').querySelectorAll('.row--on').length === 0);
+  q('#S-02 [data-action="auth-branch-ok"]').click();
+  await wait(220);
+  ok('Xác nhận khi chưa chọn → báo lỗi “Vui lòng chọn chi nhánh”',
+    sc() === 'S-02' && /Vui lòng chọn chi nhánh/.test(q('#S-02').textContent));
+  q('#S-02 [data-action="auth-branch-pick"]').click();
+  await wait(180);
+  ok('Chọn 1 chi nhánh → đúng 1 dòng được tô', q('#S-02').querySelectorAll('.row--on').length === 1);
+  q('#S-02 [data-action="auth-branch-ok"]').click();
+  await wait(280);
+  ok('Chọn xong → S-10 của admin', sc() === 'S-10' && doc().body.getAttribute('data-role') === 'admin',
+    'role=' + doc().body.getAttribute('data-role'));
+
+  /* 4. Quên mật khẩu + khoá phiên + cài đặt bảo mật */
+  step('Quên mật khẩu · khoá phiên · cài đặt bảo mật');
+  await go('#role:bac-si', 240);
+  await go('#S-03');
+  ok('S-03 là màn Quên mật khẩu', !!q('#S-03 input[name="auth_forgot"]'), 'đang ' + sc());
+  ok('S-03 không tự đặt OTP/kênh gửi (ghi [?] Q-01)', /Q-01/.test(q('#S-03').textContent));
+
+  await go('#S-62', 200);
+  ok('S-62 link “Cài đặt bảo mật” trỏ #S-05', !!q('#S-62 a[href="#S-05"]'));
+  ok('S-62 không còn link cũ #S-63 cho Cài đặt bảo mật', qa('#S-62 a[href="#S-63"]').length === 0);
+  q('#S-62 a[href="#S-05"]').click();
+  await wait(240);
+  ok('Bấm từ S-62 → mở S-05', sc() === 'S-05', 'đang ' + sc());
+  ok('S-05 có công tắc Face ID', !!q('#S-05 [data-action="auth-toggle-bio"]'));
+  var bio = q('#S-05 [data-action="auth-toggle-bio"]');
+  var bioBefore = bio.checked;
+  bio.click();
+  await wait(200);
+  var bioNow = q('#S-05 [data-action="auth-toggle-bio"]').checked;
+  ok('Bật/tắt Face ID lưu được trạng thái', bioNow === !bioBefore, 'trước ' + bioBefore + ' · sau ' + bioNow);
+
+  await go('#S-04');
+  if (bioNow) {
+    ok('Bật Face ID → S-04 có nút mở bằng sinh trắc học', !!q('#S-04 [data-action="auth-unlock"]'), 'đang ' + sc());
+    q('#S-04 [data-action="auth-unlock"]').click();
+    await wait(260);
+    ok('Mở khoá → S-10', sc() === 'S-10', 'đang ' + sc());
+    ok('S-10 sau mở khoá không có back', backHref() === null, 'back=' + backHref());
+  } else {
+    ok('Tắt Face ID → S-04 không còn nút sinh trắc học, chỉ còn mật khẩu',
+      !q('#S-04 [data-action="auth-unlock"]') && !!q('#S-04 a[href="#S-01"]'));
+  }
+
+  /* Trả công tắc về trạng thái ban đầu để không ảnh hưởng lần chạy sau */
+  await go('#S-05');
+  if (q('#S-05 [data-action="auth-toggle-bio"]').checked !== bioBefore) {
+    q('#S-05 [data-action="auth-toggle-bio"]').click();
+    await wait(200);
+  }
+  ok('Trả công tắc Face ID về trạng thái ban đầu', q('#S-05 [data-action="auth-toggle-bio"]').checked === bioBefore);
+
+  /* 5. Đăng xuất từ S-02 → về S-01 */
+  step('Đăng xuất từ màn chọn chi nhánh');
+  await go('#role:admin', 240);
+  await go('#S-02');
+  ok('S-02 có nút Đăng xuất', !!q('#S-02 [data-action="auth-logout"]'));
+  q('#S-02 [data-action="auth-logout"]').click();
+  await wait(240);
+  ok('Đăng xuất → S-01', sc() === 'S-01', 'đang ' + sc());
+
+  sum.textContent = (fail ? 'FAIL' : 'ALL PASS') + ' / ' + (pass + fail) + ' bước · ' + pass + ' pass · ' + fail + ' fail';
+  sum.className = fail ? 'fail' : 'pass';
+  document.title = fail ? 'FAIL' : 'ALLPASS';
+  } catch (e) {
+    sum.textContent = 'ERROR · ' + e.message + ' (sau ' + pass + ' pass · ' + fail + ' fail)';
+    sum.className = 'fail';
+  }
+})();
+</script>
+</body>
+</html>

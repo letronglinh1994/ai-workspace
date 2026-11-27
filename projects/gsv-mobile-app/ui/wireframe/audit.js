@@ -12,6 +12,9 @@
 
   var SCREEN_IDS = window.roleScreens ? window.roleScreens(ROLE_ID) : ['S-10'];
   var CROSS_IDS = window.roleCross ? window.roleCross(ROLE_ID) : [];
+  /* 6 màn auth (S-00…S-05) không thuộc role nào — chỉ dùng để kiểm link tồn tại,
+     không tính vào số màn / màn mồ côi của role. */
+  var AUTH_IDS = window.AUTH_SCREENS || [];
   var PLACEHOLDER = /^(Label|Text|Lorem|Placeholder|Title|Heading|Nội dung|Tiêu đề|Body|Button)$/i;
 
   function rgb(str) {
@@ -163,7 +166,7 @@
       if (links.graph[s.id].indexOf(target) < 0) links.graph[s.id].push(target);
     });
   });
-  function SCREENS_EXISTS(id) { return SCREEN_IDS.indexOf(id) >= 0 || CROSS_IDS.indexOf(id) >= 0; }
+  function SCREENS_EXISTS(id) { return SCREEN_IDS.indexOf(id) >= 0 || CROSS_IDS.indexOf(id) >= 0 || AUTH_IDS.indexOf(id) >= 0; }
 
   /* Cạnh chuyển trạng thái: nút data-next (vd. Nhận khám → kê đơn) không phải href
      nhưng vẫn là đường đi thật của luồng → tính vào đồ thị để kiểm màn mồ côi. */
@@ -196,6 +199,82 @@
   /* ---------- 8. layer naming (không có tên mặc định kiểu Figma) ---------- */
   var defaultNames = document.querySelectorAll('[class*="Frame "], [class*="Group "], [class*="Rectangle "]').length;
 
+  /* ---------- 9. auth shell S-00…S-05 (đo riêng — không tính vào role) ---------- */
+  /* Auth không thuộc ORDER của role nào nên không được render cùng board. Render
+     từng màn vào vùng offscreen rồi đo cỡ chữ / contrast / target bằng computed
+     style thật, sau đó xoá — không đổi số màn, không đổi ảnh báo cáo. */
+  var auth = { expected: AUTH_IDS.slice(), missing: [], sizes: {}, targets: { checked: 0, small: [] }, contrast: { checked: 0, violations: [] }, screens: [] };
+  if (AUTH_IDS.length && typeof window.__authRender === 'function') {
+    var probe = document.createElement('div');
+    probe.setAttribute('data-audit-probe', 'auth');
+    probe.style.cssText = 'position:absolute;left:-3000px;top:0;width:375px;';
+    document.body.appendChild(probe);
+
+    AUTH_IDS.forEach(function (id) {
+      var html = window.__authRender(id);
+      if (!html) { auth.missing.push(id); return; }
+      var wrap = document.createElement('div');
+      wrap.innerHTML = html;
+      probe.appendChild(wrap);
+      var s = wrap.querySelector('.screen');
+      if (!s) { auth.missing.push(id); return; }
+      /* Render phải cho đúng 1 phần tử gốc: nếu thẻ đóng lệch, foot/nút bị đẩy ra
+         ngoài `.screen` (DOM vẫn hiện nhưng mất khung + không được đo). */
+      if (wrap.children.length !== 1) {
+        auth.structureBad = auth.structureBad || [];
+        auth.structureBad.push(id + ':' + wrap.children.length + ' gốc');
+      }
+      var info = { code: id, text: 0, targets: 0, small: 0, dockItems: s.querySelectorAll('.dock > a, .dock > button').length };
+
+      Array.prototype.forEach.call(s.querySelectorAll('*'), function (n) {
+        if (n.children.length !== 0) return;
+        var t = (n.textContent || '').trim();
+        if (!t) return;
+        info.text++;
+        var cs = getComputedStyle(n);
+        if (cs.visibility === 'hidden' || cs.display === 'none') return;
+        var px = Math.round(parseFloat(cs.fontSize) * 10) / 10;
+        auth.sizes[px] = (auth.sizes[px] || 0) + 1;
+        var fg = rgb(cs.color);
+        if (!fg) return;
+        var bg = effectiveBg(n);
+        var weight = parseInt(cs.fontWeight, 10) || 400;
+        var large = px >= 24 || (px >= 18.66 && weight >= 600);
+        var need = large ? 3 : 4.5;
+        var r = ratio(fg, bg);
+        auth.contrast.checked++;
+        if (r + 1e-6 < need) {
+          auth.contrast.violations.push({
+            screen: id, text: t.slice(0, 40), size: px, weight: weight,
+            ratio: Math.round(r * 100) / 100, need: need,
+            fg: cs.color, bg: 'rgb(' + bg.r + ',' + bg.g + ',' + bg.b + ')'
+          });
+        }
+      });
+
+      Array.prototype.forEach.call(s.querySelectorAll(SEL), function (n) {
+        var box = /(^|\s)toggle(\s|$)/.test(n.className) ? (n.closest('label') || n) : n;
+        var r = box.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        auth.targets.checked++;
+        info.targets++;
+        if (r.width < 39.5 || r.height < 39.5) {
+          info.small++;
+          auth.targets.small.push({
+            screen: id,
+            cls: (n.className || '').toString().split(' ').slice(0, 2).join('.'),
+            w: Math.round(r.width), h: Math.round(r.height),
+            label: (n.getAttribute('aria-label') || n.textContent || '').trim().slice(0, 24)
+          });
+        }
+      });
+
+      auth.screens.push(info);
+    });
+
+    probe.parentNode.removeChild(probe);
+  }
+
   var report = {
     generatedAt: new Date().toISOString(),
     role: ROLE_ID,
@@ -222,7 +301,8 @@
     targets: targets,
     links: links,
     typography: sizes,
-    defaultLayerNames: defaultNames
+    defaultLayerNames: defaultNames,
+    auth: auth
   };
 
   var pre = document.createElement('pre');

@@ -2,7 +2,7 @@
 
 Wireframe **bấm được** để duyệt luồng / thông tin / thao tác của App Nội bộ. Đây **không** phải bản bàn giao dev và **không** thay Gate 3/4 của Figma — nhưng mọi thứ nó đo được (contrast, target chạm, link chết, màn mồ côi) thì đo bằng trình duyệt thật.
 
-Lô này: **6 vai trò · 89 màn thật** theo `ux/sitemap-by-role.md` (bản 4) — Bác sĩ 13 · Hotline 21 · Kế toán 14 · Dược sỹ 7 · Marketing 14 · Admin 20.
+Lô này: **6 vai trò · 89 màn thật** theo `ux/sitemap-by-role.md` (bản 4) — Bác sĩ 13 · Hotline 21 · Kế toán 14 · Dược sỹ 7 · Marketing 14 · Admin 20 — cộng **6 màn auth trước phiên `S-00`…`S-05`** dùng chung cho cả 6 vai trò (không tính vào 89 màn, đúng như sitemap §0: 6 auth + 129 dòng role).
 
 ## Mở
 
@@ -52,11 +52,30 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 | `audit-wireframe.py` | Chạy Edge headless cho **6 vai trò** → đọc JSON → chấm ngưỡng → bảng tổng hợp PASS/FAIL. `--role <id>` để chạy lẻ. |
 | `screenshot.py` | Chụp picker + board 6 vai trò + 3 màn lẻ, tự cắt phần nền trắng đệm ở cuối ảnh board. |
 | `_selftest.html` | 52 bước test thao tác thật: cấu hình 6 vai trò · luồng Bác sĩ (khám → kết thúc khám mở 4 việc → cho về → hồ sơ) · đổi vai trò bằng hash · luồng Hotline (CSKH → thu tiền) · **nút back về màn vừa xem (kể cả dock)** · router chặn màn ngoài quyền. |
+| `_navtest.html` | 568 bước test **điều hướng + nút back** cho cả 6 vai trò, chạy trên `app.html` thật: dock → không back · link nội dung → back về đúng màn vừa xem · back xong **không mọc lại nút back** · đổi tab con không đẩy lịch sử · dock cuối sạch lịch sử. |
+| `_authtest.html` | 33 bước test **6 màn auth** trên `app.html` thật: mở bằng hash · không dock (ngoài app shell) · mỗi màn đúng 1 gốc `.screen` (foot không bị đẩy ra ngoài) · đăng nhập 1 chi nhánh → `S-10` sạch lịch sử · nhiều chi nhánh → bắt buộc `S-02`, chưa chọn thì báo lỗi · `S-62` → `S-05` · bật/tắt Face ID đổi đúng màn `S-04` · mở khoá → `S-10` · đăng xuất → `S-01`. |
 | `_v1/` | Kit v1 viết tay 18 component (giữ để đối chứng, không dùng nữa). |
 
 ### Màn chọn vai trò nằm ngoài app shell
 
 `index.html` không có status bar, không dock, không khung 375×812 — nó là trang chọn, không phải màn của app. Chọn xong mới vào `app.html?role=<id>` (mặc định `S-10`). Nhờ vậy "1 màn đúng 1 dock active" vẫn đúng 100%, không phải thêm màn giả vào sitemap.
+
+### 6 màn auth `S-00`…`S-05` — trước phiên, dùng chung 6 vai trò
+
+Sitemap §0 khai báo 6 màn auth **tầng trước phiên**, không thuộc cây tab của vai trò nào. Vì vậy chúng nằm trong nhóm riêng `window.AUTH_SCREENS` (`roles.js`) và **không** vào `roleScreens` / `roleAllScreens` — số màn nghiệp vụ vẫn là 89, audit vẫn chấm đúng 13/21/14/7/14/20.
+
+| Mã | Màn | Vào từ | Nguồn |
+|---|---|---|---|
+| `S-00` | Splash / kiểm tra phiên | mở app, hoặc link “6 màn S-00 → S-05” ở `index.html` và màn picker bản 1 file | đặc thù mobile (brief §6.2 tự khoá phiên) |
+| `S-01` | Đăng nhập | `S-00`, `S-03`, `S-04` (fallback mật khẩu) | `POST /account/login` (mobile bỏ reCAPTCHA) |
+| `S-02` | Chọn chi nhánh | sau `S-01` khi tài khoản >1 chi nhánh | modal chặn `Khởi tạo – Chọn chi nhánh` + lỗi `Vui lòng chọn chi nhánh` |
+| `S-03` | Quên mật khẩu | link `Quên mật khẩu?` ở `S-01` | web chỉ có `Đổi mật khẩu` → luồng quên **chưa khảo sát** (`Q-01`, ghi `[?]`) |
+| `S-04` | Khoá phiên | mở app khi phiên còn nhưng đã khoá | brief §6.2 (sinh trắc học + fallback mật khẩu) |
+| `S-05` | Cài đặt bảo mật | `S-04` và `S-62` (Cài đặt) | brief §6.2; ngưỡng tự khoá chưa có → `[?] Q-107` |
+
+Quy ước: auth là **ngoài app shell** → render đúng 1 màn, không dock, không app bar, không dùng `navStack`; vào app (`S-10`) thì lịch sử bắt đầu lại nên **không mọc nút back**. Back trong auth là link khai báo của từng màn (`S-03`/`S-02`/`S-01` về `S-01`; `S-05` về `S-62`), vì đây là luồng tuyến tính trước phiên, không phải lịch sử duyệt màn.
+
+Lối vào **không chặn review**: `index.html` có link ở đầu trang, bản 1 file có link ở màn picker; deep link `app.html#S-00` cũng mở được trực tiếp.
 
 ### Tab ≠ Chip — hai vai trò khác nhau
 
@@ -82,11 +101,14 @@ App giữ một **lịch sử màn trong phiên** (`navStack` trong `app.js`): n
 
 Quy ước:
 
-- **Vào tab bằng dock = đổi tab**, không phải "màn trước" → xoá lịch sử, màn gốc không có nút back (thoát bằng dock, đúng 1 dock active).
+- **Back = lùi 1 bước trong lịch sử**, không phải "màn cha" khai báo cứng: bấm back thì **pop** phần tử cuối, nên về đúng màn vừa xem và **không mọc lại nút back** trỏ ngược về màn vừa rời (lỗi của bản trước: back xong màn danh sách vẫn còn nút back, app bar bị nhảy).
+- **Vào tab bằng dock = đổi tab**, không phải "màn trước" → xoá lịch sử, màn gốc **không có** nút back (thoát bằng dock, đúng 1 dock active). Bấm lại đúng tab đang mở cũng xoá lịch sử và vẽ lại.
 - Màn gốc tab vẫn **có** back nếu được mở bằng **link trong nội dung** (vd. `S-21f` → `S-50`), vì lúc đó nó là màn phía trước thật.
-- Đổi **tab trong cùng một màn** (`S-21a → S-21b`) không đẩy lịch sử vì tab không phải màn.
+- Đổi **tab trong cùng một màn** (`S-21a → S-21b`) không đẩy lịch sử vì tab không phải màn; back từ màn con vẫn về đúng tab đang mở.
 - Đổi vai trò (hash `#role:` hoặc nút **Đổi vai trò**) **xoá** lịch sử — màn cũ có thể ngoài quyền vai trò mới.
+- Hành động nghiệp vụ "về danh sách" (vd. **Cho về** ở `S-31`) là **lùi**, không phải mở màn mới → danh sách sạch lịch sử.
 - Board mode hiện toàn bộ màn nên không dùng lịch sử; nút back trong board giữ link khai báo của màn.
+- Kiểm tự động: `_navtest.html` — **ALL PASS / 568 bước** (6 vai trò).
 
 ### Luồng kết thúc khám — 4 việc sau khám (`S-31`)
 
@@ -108,22 +130,36 @@ python3 projects/gsv-mobile-app/ui/wireframe/audit-wireframe.py            # c�
 python3 projects/gsv-mobile-app/ui/wireframe/audit-wireframe.py --role admin
 ```
 
+Selftest thao tác + điều hướng (mở bằng Edge/Chrome):
+
+```bash
+# _selftest.html  → 52 bước thao tác (khám, thu tiền, CSKH, quyền)
+# _navtest.html   → 568 bước điều hướng + back cho 6 vai trò (chạy trên app.html thật)
+# _authtest.html  → 33 bước auth S-00…S-05 (đăng nhập, chọn chi nhánh, khoá phiên)
+```
+
 Đo bằng computed style thật trong Edge headless (`app.html?role=<id>&board=1&audit=1`), không đoán từ source:
 
 | Vai trò | Màn | Dock | Contrast (cặp/vi phạm) | Target (đo/dưới 40) | Link | Chết | Mồ côi |
 |---|---|---|---|---|---|---|---|
-| Bác sĩ | 13/13 | 4 | 414/0 | 132/0 | 130 | 0 | 0 |
-| Hotline / Lễ tân | 21/21 | 5 | 737/0 | 249/0 | 253 | 0 | 0 |
-| Kế toán | 14/14 | 4 | 434/0 | 129/0 | 130 | 0 | 0 |
-| Dược sỹ | 7/7 | 3 | 187/0 | 57/0 | 54 | 0 | 0 |
-| Marketing | 14/14 | 4 | 454/0 | 152/0 | 161 | 0 | 0 |
-| Admin chi nhánh | 20/20 | 4 | 651/0 | 197/0 | 214 | 0 | 0 |
+| Bác sĩ | 13/13 | 4 | 425/0 | 139/0 | 130 | 0 | 0 |
+| Hotline / Lễ tân | 21/21 | 5 | 742/0 | 251/0 | 253 | 0 | 0 |
+| Kế toán | 14/14 | 4 | 438/0 | 130/0 | 130 | 0 | 0 |
+| Dược sỹ | 7/7 | 3 | 187/0 | 58/0 | 54 | 0 | 0 |
+| Marketing | 14/14 | 4 | 454/0 | 153/0 | 161 | 0 | 0 |
+| Admin chi nhánh | 20/20 | 4 | 651/0 | 198/0 | 214 | 0 | 0 |
 
-Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp số render · mỗi màn đúng số dock item và **đúng 1 dock active** (0 nếu màn ngoài tab) · mỗi dải tab con đúng 1 tab đang chọn · 0 inline style, 0 mã màu thô trong DOM · 0 chữ placeholder · màn frame link chéo phải render (Dược sỹ `S-21`) · cỡ chữ trong DOM ∈ {12,14,16,18,24}.
+6 màn auth `S-00`…`S-05` (dùng chung, **không** thuộc role nào) được đo **riêng** trong cùng lượt chạy — render từng màn vào vùng offscreen rồi đo computed style thật:
 
-Lần chạy gần nhất: **PASS — 6 vai trò · 89 màn · 0 lỗi, 0 cảnh báo**.
+| Nhóm | Màn | Nút chữ | Target (đo/dưới 40) | Contrast (cặp/vi phạm) | Cỡ chữ | Đúng 1 gốc `.screen` |
+|---|---|---|---|---|---|---|
+| Auth shell | 6/6 | 95 | 24/0 | 95/0 | 12 · 14 · 16 · 24 | 6/6 |
 
-Selftest: mở `_selftest.html` bằng Edge/Chrome → **ALL PASS / 52 bước**.
+Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp số render · mỗi màn đúng số dock item và **đúng 1 dock active** (0 nếu màn ngoài tab) · mỗi dải tab con đúng 1 tab đang chọn · 0 inline style, 0 mã màu thô trong DOM · 0 chữ placeholder · màn frame link chéo phải render (Dược sỹ `S-21`) · cỡ chữ trong DOM ∈ {12,14,16,18,24} · màn auth phải render đúng **1 phần tử gốc** (bắt lỗi thẻ đóng lệch làm foot bị đẩy ra ngoài khung).
+
+Lần chạy gần nhất: **PASS — 6 vai trò · 89 màn · auth 6/6 · 0 lỗi, 0 cảnh báo**.
+
+Selftest: `_selftest.html` **ALL PASS / 52 bước** · `_navtest.html` **ALL PASS / 568 bước** · `_authtest.html` **ALL PASS / 33 bước**.
 
 Vì sao không dùng PrebuiltUI: xem `decisions.md` 2026-11-27 — MIT nhưng 0 primitive app mobile, nút 38–40px < 40, màu indigo + shadow lệch master Figma. Bằng chứng đo: `_v1/_test-prebuiltui.html`.
 

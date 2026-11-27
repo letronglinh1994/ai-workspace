@@ -34,7 +34,7 @@
     activeCustomerTab = (ROLE.cross && ROLE.cross['S-21'] && ROLE.cross['S-21'].tab) || 'S-21a';
     /* đổi vai trò → bỏ lịch sử màn của vai trò cũ (màn có thể không thuộc quyền mới) */
     navStack = [];
-    paintEntry = null;
+    navBack = false;
   }
 
   /* ---------------- helpers ---------------- */
@@ -80,6 +80,7 @@
     grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
     alert: 'M12 8.5v5M12 16.5v.6M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
     cake: 'M4 20.5h16M5.5 20.5v-6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6M12 12.5V9.5M12 7V4.5M8 9.5V7.5M16 9.5V7.5',
+    lock: 'M7 10.5h10a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19v-7A1.5 1.5 0 0 1 7 10.5ZM8.5 10.5V8a3.5 3.5 0 1 1 7 0v2.5',
     send: 'M4 12 20 4l-6 16-2.5-6.5L4 12Z',
     shield: 'M12 3.5 19 6v5.5c0 4-3 6.7-7 9-4-2.3-7-5-7-9V6z',
     refresh: 'M20 12a8 8 0 1 1-2.5-5.8M20 4.5V10h-5.5'
@@ -184,8 +185,10 @@
     var subnav = o.subnav !== undefined ? o.subnav : subnavHtml(loc);
     var dockAttr = dockTab || 'none';
     var back = o.back !== undefined ? o.back : (loc.outside ? loc.outside.back : null);
-    /* Nút back = màn vừa xem (nếu có). Vào bằng dock thì lịch sử đã bị xoá → không back. */
-    if (o.code === paintCode && backTarget) back = backTarget;
+    /* Nút back CHỈ hiện khi lịch sử có màn trước (navStack > 1). Vào bằng dock,
+       vào thẳng bằng link/refresh → không có back, không mượn `back` khai báo cứng.
+       Board mode: giữ back khai báo của màn. */
+    if (o.code === paintCode) back = navStack.length > 1 ? backTarget : null;
     return '<div class="screen" id="' + o.code + '" data-code="' + o.code + '" data-dock="' + dockAttr + '"' + (o.hidden ? ' hidden' : '') + '>' +
       '<div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="statusbar__net">5G</span><span class="statusbar__batt"></span></span></div>' +
       appbar({ title: o.title, sub: o.sub, actions: o.actions, back: back }) +
@@ -205,6 +208,9 @@
   var currentDate = '27/11';
   var lines = D.drugLines.slice();
   var searchTerm = '';
+  /* S-33 Bệnh án — tra cứu theo từ khoá + chẩn đoán (brief §6.2 FR-30) */
+  var baSearch = '';
+  var baDiagnosis = 'Tất cả';
   var activeCustomerTab = 'S-21a';
   var currentCustomer = 0;
   var editCustomerId = null;
@@ -220,18 +226,28 @@
   var afterCareRange = '7 ngày';
   var lastReceipt = null;
 
-  /* Lịch sử màn trong phiên: nút back quay về màn VỪA XEM, không phải màn cha
-     cố định. Ví dụ: S-20 → hồ sơ khách (S-21b) → Đặt lịch (S-24) → back về
-     đúng hồ sơ khách ở tab Lịch hẹn. `paintEntry` = màn của lần paint trước. */
+  /* Lịch sử màn trong phiên: phần tử CUỐI của `navStack` = màn đang mở.
+     Nút back = phần tử ngay trước đó (đúng đường người dùng đã đi), không phải
+     màn cha khai báo cứng. Bấm back thì POP (không push lại) — trước đây push
+     lại nên back xong màn danh sách lại mọc nút back trỏ ngược về màn vừa rời. */
   var navStack = [];
-  var paintEntry = null;
-  var paintCode = null;
+  var navBack = false;      /* lần đổi hash này là do bấm nút back / "về danh sách" */
   var backTarget = null;
+  /* Hook đọc trạng thái điều hướng cho `_navtest.html` (không ảnh hưởng UI) */
+  window.__nav = function () {
+    return { stack: navStack.map(function (e) { return e.tab || e.code; }), back: backTarget, code: paintCode };
+  };
+  /* Hook render 1 màn auth cho `audit.js` (audit.js chạy trong IIFE riêng, không
+     thấy `SCREENS`). Chỉ dùng khi ?audit=1 nên không ảnh hưởng bản gửi khách. */
+  window.__authRender = function (id) {
+    if (!SCREENS[id] || (window.AUTH_SCREENS || []).indexOf(id) < 0) return null;
+    return SCREENS[id].render();
+  };
 
   var book = {
     step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải',
     tele: 'Đỗ Thị Huệ', services: ['Chăm sóc da'], date: '2026-11-28', time: '',
-    duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC'
+    duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC', editing: null
   };
 
   /* ================= nguồn số đếm cho Trang chủ ================= */
@@ -365,6 +381,200 @@
   /* ================= SCREENS ================= */
   var SCREENS = {};
 
+  /* ================= AUTH — 6 màn trước phiên (S-00…S-05) =================
+     Nguồn: sitemap §0 (dòng 68–73) · modules.md §2 (modal chặn "Chọn chi nhánh")
+     · forms.md §8 (confirm `Khởi tạo – Chọn chi nhánh`) · brief §6.1 (Đăng nhập
+     = Có) + §6.2 (Face ID/vân tay, tự khoá phiên).
+     KHÔNG tính vào 89 màn nghiệp vụ: `roles.js` khai báo riêng `AUTH_SCREENS`,
+     `roleAllScreens()` không trả về các mã này. Màn auth KHÔNG có dock (ngoài
+     app shell) nên dùng `authShell()` riêng, không dùng `shell()`. */
+  var AUTH_IDS = window.AUTH_SCREENS || [];
+  var AUTH_BRANCHES = ['Phòng khám da liễu ABC', 'Nhà Thuốc ABC'];
+  var authBranch = '';
+  var authBranchErr = false;
+  var authBiometric = true;
+
+  function authShell(o) {
+    return '<div class="screen screen--auth" id="' + o.code + '" data-code="' + o.code + '" data-dock="none">' +
+      '<div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="statusbar__net">5G</span><span class="statusbar__batt"></span></span></div>' +
+      '<main class="viewport viewport--pad auth">' +
+      '<div class="auth__top">' +
+      (o.back
+        ? '<a class="btn btn-ghost btn-circle" href="' + o.back + '" aria-label="Quay lại">' + ic('back') + '</a>'
+        : '<span class="auth__top-ph"></span>') +
+      '<span class="auth__code">' + o.code + '</span>' +
+      '</div>' +
+      '<div class="auth__brand"><span class="auth__mark">GSV</span><span class="auth__app">Staff App</span></div>' +
+      '<h1 class="auth__title">' + o.title + '</h1>' +
+      (o.sub ? '<p class="auth__sub">' + o.sub + '</p>' : '') +
+      o.body +
+      '</main>' +
+      (o.foot || '') +
+      '</div>';
+  }
+
+  /* ---- S-00 Splash / kiểm tra phiên ---- */
+  SCREENS['S-00'] = {
+    title: 'Kiểm tra phiên',
+    note: 'Màn đầu tiên khi mở app: kiểm tra phiên còn hạn → `S-01` (chưa có phiên) hoặc `S-04` (phiên còn nhưng đã khoá). Bản wireframe không tự chuyển màn — hai nút dưới đây đóng vai hai nhánh.',
+    render: function () {
+      return authShell({
+        code: 'S-00',
+        title: 'Chào mừng trở lại',
+        sub: 'Đang kiểm tra phiên đăng nhập trên thiết bị này…',
+        body: '<div class="auth__hero">' + ic('lock') + '</div>' +
+          '<div class="card-box card-box--pad">' +
+          '<div class="flex items-center justify-between gap-2"><span class="text-sm font-semibold">Phiên lưu trên thiết bị</span>' + badge('Còn hạn', 'ok') + '</div>' +
+          '<p class="muted">Lần đăng nhập gần nhất: 26/11/2026 · 18:02 · thiết bị này. Nhật ký đăng nhập theo thiết bị (brief §6.2) — chưa có màn web tương ứng.</p>' +
+          '</div>' +
+          '<p class="hint">Thời gian tự khoá phiên chưa có giá trị trong tài liệu BA → <b>[?] Q-107</b>. Wireframe hiển thị 2 nhánh thay vì tự đếm giờ.</p>',
+        foot: '<div class="foot">' +
+          '<a class="btn btn-ghost" href="#S-04">Khoá phiên</a>' +
+          '<a class="btn btn-primary" href="#S-01">Đăng nhập</a></div>'
+      });
+    }
+  };
+
+  /* ---- S-01 Đăng nhập ---- */
+  SCREENS['S-01'] = {
+    title: 'Đăng nhập',
+    note: 'Nguồn web: `POST /account/login` (username + mật khẩu + reCAPTCHA — mobile bỏ reCAPTCHA). Mobile thêm Face ID/vân tay sau lần đầu (brief §6.2). Tài khoản >1 chi nhánh → `S-02`.',
+    render: function () {
+      return authShell({
+        code: 'S-01',
+        title: 'Đăng nhập',
+        sub: 'Dùng tài khoản nhân viên của hệ thống trung tâm (không tạo tài khoản riêng cho app).',
+        back: '#S-00',
+        body: '<div class="card-box card-box--pad">' +
+          '<label class="field"><span class="field__label">Tên đăng nhập</span>' +
+          '<input class="input" name="auth_user" value="' + txt(D.staff.username) + '" autocomplete="username"></label>' +
+          '<label class="field"><span class="field__label">Mật khẩu</span>' +
+          '<input class="input" type="password" name="auth_pass" value="demo1234" autocomplete="current-password"></label>' +
+          '<div class="flex justify-end"><a class="btn btn-ghost btn-sm" href="#S-03">Quên mật khẩu?</a></div>' +
+          '</div>' +
+          '<button class="btn btn-primary" data-action="auth-login">Đăng nhập</button>' +
+          '<button class="btn btn-ghost" data-action="auth-biometric">' + ic('user') + ' Đăng nhập bằng Face ID</button>' +
+          '<p class="hint">Face ID/vân tay chỉ bật sau lần đăng nhập đầu — bật/tắt ở <a href="#S-05">Cài đặt bảo mật</a>. Sai mật khẩu quá số lần: chưa có quy định trong tài liệu BA → <b>[?]</b>.</p>' +
+          '<div class="alert alert-soft"><span class="text-sm">Tài khoản demo của vai trò đang mở: <b>' + txt(D.staff.full_name) + '</b> (' + ROLE.label + '). Đổi vai trò ở màn chọn vai trò.</span></div>'
+      });
+    }
+  };
+
+  /* ---- S-02 Chọn chi nhánh (bắt buộc trước khi dùng) ---- */
+  SCREENS['S-02'] = {
+    title: 'Chọn chi nhánh',
+    note: 'Mô phỏng modal chặn `Khởi tạo – Chọn chi nhánh` của web (modules.md §2): bắt buộc chọn trước khi dùng, có `Đăng xuất`, lỗi `Vui lòng chọn chi nhánh`. Chỉ hiện khi tài khoản >1 chi nhánh; nhớ lựa chọn cho lần sau.',
+    render: function () {
+      var options = AUTH_BRANCHES.map(function (b) {
+        var on = authBranch === b;
+        return '<button type="button" class="row' + (on ? ' row--on' : '') + '" data-action="auth-branch-pick" data-value="' + b + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="auth__radio' + (on ? ' auth__radio--on' : '') + '" aria-hidden="true"></span>' +
+          '<div class="row__main"><span class="row__title">' + b + '</span>' +
+          '<span class="row__sub">' + (b === D.staff.branch ? 'Chi nhánh của tài khoản' : 'Chi nhánh liên kết') + '</span></div></button>';
+      }).join('');
+
+      return authShell({
+        code: 'S-02',
+        title: 'Chọn chi nhánh',
+        sub: txt(D.staff.full_name) + ' · ' + ROLE.label + ' · tài khoản có 2 chi nhánh',
+        back: '#S-01',
+        body: (authBranchErr
+          ? '<div class="alert alert-error alert-soft"><span class="text-sm">Vui lòng chọn chi nhánh</span></div>'
+          : '') +
+          '<p class="text-sm">Toàn bộ dữ liệu (lịch hẹn, khách, công nợ, tồn kho) tính theo chi nhánh đang chọn. Đổi chi nhánh được ở <a href="#S-60">Tài khoản</a> khi đang dùng app.</p>' +
+          rows([options]) +
+          '<p class="hint">Lựa chọn được ghi nhớ cho lần mở sau (web “nhớ lựa chọn”). Nếu tài khoản chỉ có 1 chi nhánh, màn này bị bỏ qua.</p>',
+        foot: '<div class="foot">' +
+          '<button class="btn btn-ghost" data-action="auth-logout">Đăng xuất</button>' +
+          '<button class="btn btn-primary" data-action="auth-branch-ok">Xác nhận</button></div>'
+      });
+    }
+  };
+
+  /* ---- S-03 Quên mật khẩu ---- */
+  SCREENS['S-03'] = {
+    title: 'Quên mật khẩu',
+    note: 'Web chỉ có `Đổi mật khẩu` trong menu tài khoản; **luồng quên mật khẩu chưa khảo sát** (Q-01) → dựng khung, không đặt enum/kênh gửi.',
+    render: function () {
+      return authShell({
+        code: 'S-03',
+        title: 'Quên mật khẩu',
+        sub: 'Nhập tên đăng nhập hoặc số điện thoại để nhận hướng dẫn đặt lại mật khẩu.',
+        back: '#S-01',
+        body: '<div class="card-box card-box--pad">' +
+          '<label class="field"><span class="field__label">Tên đăng nhập hoặc số điện thoại</span>' +
+          '<input class="input" name="auth_forgot" placeholder="travan.anh hoặc 0901 234 567"></label>' +
+          '<p class="hint">Kênh gửi (SMS / email / do quản trị đặt lại) <b>chưa có trong tài liệu BA</b> → <b>[?] Q-01</b>. Không tự đặt OTP khi chưa chốt.</p>' +
+          '</div>' +
+          '<button class="btn btn-primary" data-action="auth-forgot">Gửi yêu cầu</button>' +
+          '<a class="btn btn-ghost" href="#S-01">Về Đăng nhập</a>'
+      });
+    }
+  };
+
+  /* ---- S-04 Khoá phiên ---- */
+  SCREENS['S-04'] = {
+    title: 'Khoá phiên',
+    note: 'Brief §6.2: tự khoá sau X phút không hoạt động, mở bằng sinh trắc học, fallback mật khẩu. Web không có màn tương ứng — đặc thù mobile.',
+    render: function () {
+      return authShell({
+        code: 'S-04',
+        title: 'Phiên đã khoá',
+        sub: 'Vì bảo mật dữ liệu bệnh nhân, app tự khoá khi không hoạt động.',
+        back: '#S-00',
+        body: '<div class="card-box card-box--pad">' +
+          '<div class="flex items-center gap-3">' +
+          '<div class="avatar avatar-placeholder"><div class="bg-base-300 w-12 rounded-full"><span class="text-base font-semibold">' + initials(D.staff.full_name) + '</span></div></div>' +
+          '<div class="row__main"><span class="row__title">' + txt(D.staff.full_name) + '</span>' +
+          '<span class="row__sub">' + txt(D.staff.username) + ' · ' + ROLE.label + '</span></div></div>' +
+          '<div class="divide-line"></div>' +
+          '<div class="kv"><dt>Chi nhánh</dt><dd>' + (authBranch || txt(D.staff.branch)) + '</dd></div>' +
+          '<div class="kv"><dt>Khoá lúc</dt><dd>09:41</dd></div>' +
+          '</div>' +
+          (authBiometric
+            ? '<button class="btn btn-primary" data-action="auth-unlock">' + ic('user') + ' Mở bằng Face ID</button>'
+            : '') +
+          '<a class="btn btn-ghost" href="#S-01">Dùng mật khẩu</a>' +
+          '<p class="hint">Thời gian tự khoá (X phút) chưa chốt trong BA → <b>[?] Q-107</b>; cấu hình ở <a href="#S-05">Cài đặt bảo mật</a>.</p>'
+      });
+    }
+  };
+
+  /* ---- S-05 Cài đặt bảo mật ---- */
+  SCREENS['S-05'] = {
+    title: 'Cài đặt bảo mật',
+    note: 'Vào từ `S-04` và `S-62`. Nguồn: brief §6.2 (sinh trắc học, tự khoá phiên, nhật ký thiết bị, thu hồi phiên). Web không có màn tương ứng; ngưỡng thời gian chưa có → `[?]`.',
+    render: function () {
+      return authShell({
+        code: 'S-05',
+        title: 'Cài đặt bảo mật',
+        sub: 'Bảo vệ dữ liệu bệnh nhân trên thiết bị di động.',
+        back: '#S-62',
+        body: secHead('Mở khoá') +
+          '<div class="card-box">' +
+          '<label class="row row--static"><div class="row__main"><span class="row__title">Face ID / vân tay</span>' +
+          '<span class="row__sub">Mở khoá nhanh sau lần đăng nhập đầu</span></div>' +
+          '<input type="checkbox" class="toggle toggle-sm" data-action="auth-toggle-bio" ' + (authBiometric ? 'checked' : '') + ' aria-label="Bật Face ID"></label>' +
+          '</div>' +
+          secHead('Tự khoá phiên') +
+          '<div class="card-box">' +
+          row({ title: 'Thời gian tự khoá', sub: 'Chưa có giá trị trong tài liệu BA', side: badge('[?] Q-107', 'wait') }) +
+          '</div>' +
+          '<p class="hint">Không đặt mốc 1/5/15 phút khi chưa chốt — ngưỡng này ảnh hưởng trải nghiệm và chính sách bảo mật.</p>' +
+          secHead('Thiết bị & phiên') +
+          '<div class="card-box">' +
+          row({ title: 'Thiết bị tin cậy', sub: 'Nhật ký đăng nhập theo thiết bị (brief §6.2)', side: badge('Chờ dữ liệu', 'none') }) +
+          '<div class="divide-line"></div>' +
+          '<div class="row row--static"><div class="row__main"><span class="row__title">Thu hồi các phiên khác</span>' +
+          '<span class="row__sub">Đăng xuất khỏi mọi thiết bị khác</span></div>' +
+          '<button class="btn btn-ghost btn-sm" data-action="auth-revoke">Thu hồi</button></div>' +
+          '</div>' +
+          '<p class="hint">Danh sách thiết bị và thời điểm đăng nhập chưa có nguồn dữ liệu → không dựng bảng. <b>[?]</b></p>',
+        foot: '<div class="foot"><a class="btn btn-primary" href="#S-62">Xong</a></div>'
+      });
+    }
+  };
+
   /* ---- S-10 Trang chủ (1 frame · 3 khối theo vai trò) ---- */
   SCREENS['S-10'] = {
     title: 'Trang chủ',
@@ -464,6 +674,7 @@
         '<div class="row__main"><span class="row__title">' + c.full_name + '</span>' +
         '<span class="row__sub">' + c.ma_kh + ' · ' + c.phone + '</span></div>' +
         '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="Gọi ' + c.phone + '" aria-label="Gọi khách">' + ic('phone') + '</button>' +
+        '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="Mở tin nhắn cho ' + c.full_name + '" aria-label="Nhắn khách">' + ic('chat') + '</button>' +
         '</div>' +
         '<div class="pill-row">' + badge(c.branch, 'none') + (c.allergy ? badge('Dị ứng ' + c.allergy, 'bad') : '') + '</div>' +
         '</div>';
@@ -747,13 +958,13 @@
         (step > 1 ? '<button class="btn btn-ghost" data-action="book-back">Quay lại</button>' : '<a class="btn btn-ghost" href="#S-23">Huỷ</a>') +
         (step < 3
           ? '<button class="btn btn-primary" data-action="book-next">Tiếp tục</button>'
-          : '<button class="btn btn-primary" data-action="book-submit">Đặt lịch</button>') +
+          : '<button class="btn btn-primary" data-action="book-submit">' + (book.editing ? 'Lưu thay đổi' : 'Đặt lịch') + '</button>') +
         '</div>';
 
       return shell({
-        code: 'S-24', title: 'Đặt lịch hẹn',
-        sub: target ? txt(target.full_name) + ' · bước ' + step + '/3' : 'Bước ' + step + '/3',
-        back: '#S-23', body: body, foot: foot
+        code: 'S-24', title: book.editing ? 'Sửa lịch hẹn' : 'Đặt lịch hẹn',
+        sub: (target ? txt(target.full_name) + ' · ' : '') + (book.editing ? 'đang sửa lịch · ' : '') + 'bước ' + step + '/3',
+        back: book.editing ? '#S-25' : '#S-23', body: body, foot: foot
       });
     }
   };
@@ -795,7 +1006,8 @@
       if (writable) {
         actions = '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="Gọi ' + c.phone + '" aria-label="Gọi khách">' + ic('phone') + '</button>' +
           '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="Mở tin nhắn nhắc hẹn" aria-label="Nhắn khách">' + ic('chat') + '</button>';
-        foot = '<div class="foot"><button class="btn btn-ghost" data-action="toast" data-msg="Chờ chốt bộ trạng thái lịch hẹn (Q-04) trước khi huỷ">Huỷ lịch</button>' +
+        foot = '<div class="foot"><button class="btn btn-ghost" data-action="appt-edit">Sửa lịch</button>' +
+          '<button class="btn btn-ghost" data-action="toast" data-msg="Chờ chốt bộ trạng thái lịch hẹn (Q-04) trước khi huỷ">Huỷ lịch</button>' +
           '<button class="btn btn-primary" data-action="toast" data-msg="Đã gửi xác nhận lịch hẹn cho khách">Gửi xác nhận</button></div>';
       } else {
         body += '<p class="muted">Vai trò này chỉ đọc lịch hẹn — không sửa, không huỷ, không gửi xác nhận.</p>';
@@ -983,23 +1195,46 @@
   /* ---- S-33 Bệnh án ---- */
   SCREENS['S-33'] = {
     title: 'Bệnh án',
-    note: 'Tra cứu & xem. Web chưa khảo sát đủ (M-S8 ~10%) → chỉ dựng phần có trường: mã khám, ngày, loại, chẩn đoán.',
+    note: 'Tra cứu theo <b>mã khám · họ tên · SĐT · chẩn đoán</b> (brief §6.2 FR-30) + tải PDF đã ký. Web chưa khảo sát đủ (M-S8 ~10%) → chỉ dựng phần có trường: mã khám, ngày, loại, chẩn đoán; PDF + 5 nhóm nội dung khám chờ dữ liệu (Q-51).',
     render: function () {
+      var q = baSearch.trim().toLowerCase();
+      var diags = ['Tất cả'];
+      D.examHistory.forEach(function (h) {
+        if (diags.indexOf(h.chan_doan) < 0) diags.push(h.chan_doan);
+      });
+      var list = D.examHistory.filter(function (h) {
+        if (baDiagnosis !== 'Tất cả' && h.chan_doan !== baDiagnosis) return false;
+        var c = cust(h.customer);
+        if (!q) return true;
+        return (h.ma_kham + ' ' + h.chan_doan + ' ' + (c ? c.full_name + ' ' + c.phone : '')).toLowerCase().indexOf(q) >= 0;
+      });
+
       var body =
-        '<label class="field"><span class="field__label">Tra cứu bệnh án</span>' +
-        '<input class="input" placeholder="Mã khám, tên bệnh nhân hoặc số điện thoại"></label>' +
+        '<label class="input flex items-center gap-2"><span class="opacity-60">' + ic('search') + '</span>' +
+        '<input class="grow" placeholder="Mã khám, họ tên, SĐT hoặc chẩn đoán" value="' + baSearch + '" data-action="ba-search"></label>' +
+        '<label class="field"><span class="field__label">Lọc theo chẩn đoán</span>' +
+        '<select class="select" data-action="ba-diagnosis">' + diags.map(function (d) {
+          return '<option' + (d === baDiagnosis ? ' selected' : '') + '>' + d + '</option>';
+        }).join('') + '</select></label>' +
         '<div class="flex gap-2"><button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Lọc 7 ngày gần nhất">7 ngày</button>' +
         '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Lọc 30 ngày gần nhất">30 ngày</button>' +
         '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Chọn khoảng ngày">Khoảng ngày</button></div>' +
-        rows(D.examHistory.map(function (h) {
+        (list.length ? rows(list.map(function (h) {
           return '<div class="row row--static"><div class="row__main">' +
             '<span class="row__title">' + h.ma_kham + '</span>' +
             '<span class="row__sub">' + h.date + ' · ' + h.muc_kham + '</span>' +
-            '<span class="row__meta">' + h.chan_doan + '</span></div>' + statusBadge(h.status) + '</div>';
+            '<span class="row__meta">' + h.chan_doan + '</span></div>' +
+            '<div class="row__side">' + statusBadge(h.status) +
+            '<button class="btn btn-ghost btn-sm" data-action="pdf" aria-label="Tải PDF bệnh án ' + h.ma_kham + '">PDF</button></div></div>';
+        })) : empty({
+          center: true,
+          title: 'Không tìm thấy bệnh án',
+          desc: 'Không có bệnh án khớp từ khoá hoặc chẩn đoán đang lọc.',
+          cta: { action: 'clear-ba', label: 'Xoá bộ lọc' }
         })) +
-        '<div class="alert alert-soft"><span class="text-sm">Chưa có trường cho 5 nhóm nội dung khám, ICD-10, chỉ định và ảnh đính kèm (Q-51) — bệnh án trên mobile hiện chỉ xem tóm tắt.</span></div>';
+        '<div class="alert alert-soft"><span class="text-sm">Chưa có trường cho 5 nhóm nội dung khám, ICD-10, chỉ định và ảnh đính kèm (Q-51) — bệnh án trên mobile hiện chỉ xem tóm tắt. <b>Tải PDF</b> cần nguồn file + log lượt tải (Q-106).</span></div>';
 
-      return shell({ code: 'S-33', title: 'Bệnh án', sub: 'Tra cứu & xem', back: '#S-30', body: body });
+      return shell({ code: 'S-33', title: 'Bệnh án', sub: 'Tra cứu & xem · ' + list.length + ' hồ sơ', back: '#S-30', body: body, pad: false });
     }
   };
 
@@ -1530,7 +1765,7 @@
           secHead('Ngôn ngữ') +
           '<div class="card-box card-box--pad"><select class="select"><option>Tiếng Việt</option><option>English</option></select></div>' +
           secHead('Bảo mật') +
-          '<div class="card-box">' + row({ title: 'Cài đặt bảo mật', sub: 'Khoá phiên, thiết bị tin cậy, thu hồi phiên', href: '#S-63' }) + '</div>'
+          '<div class="card-box">' + row({ title: 'Cài đặt bảo mật', sub: 'Khoá phiên, Face ID, thiết bị tin cậy, thu hồi phiên', href: '#S-05' }) + '</div>'
       });
     }
   };
@@ -1587,6 +1822,8 @@
     if (roleHash) { applyRole(roleHash[1]); return { screen: 'S-10' }; }
     var boardHash = /^board:([a-z-]+)$/.exec(id);
     if (boardHash) { applyRole(boardHash[1]); return { screen: 'S-10' }; }
+    /* Auth shell: 6 màn trước phiên, không thuộc ORDER của role nào. */
+    if (AUTH_IDS.indexOf(id) >= 0 && SCREENS[id]) return { screen: id, auth: true };
     if (!id) return { screen: 'S-10' };
     var m = /^(S-21)([a-h])$/.exec(id);
     if (m) { activeCustomerTab = id; return { screen: 'S-21' }; }
@@ -1607,19 +1844,50 @@
     /* resolve() có thể đổi role qua hash #role:<id> → tính lại danh sách màn. */
     ORDER = window.roleAllScreens(ROLE_ID);
 
-    /* Lịch sử màn: chỉ đẩy khi ĐỔI MÀN (đổi tab trong cùng màn không đẩy —
-       tab không phải màn). Dock xoá lịch sử ngay ở listener bên dưới.
-       Board mode không có back nên bỏ qua. */
+    /* Auth shell: render đúng 1 màn, KHÔNG dock, KHÔNG lịch sử role.
+       Vào app (S-10) thì stack bắt đầu lại từ đầu → không mọc nút back. */
+    if (target.auth) {
+      navStack = [];
+      navBack = false;
+      paintCode = null;
+      root.innerHTML = SCREENS[target.screen].render();
+      document.body.className = 'single-mode auth-mode';
+      document.body.setAttribute('data-role', ROLE_ID);
+      paintPagebar();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    /* Nút back = phần tử ngay trước màn đang mở trong lịch sử phiên.
+       - Đổi sang màn khác → PUSH.
+       - Bấm back (navBack) → POP rồi về đúng màn trước đó.
+       - Đổi tab trong cùng màn (`S-21a → S-21b`) → thay tab của phần tử cuối, không push.
+       - Vào tab bằng dock → listener xoá sạch lịch sử (màn gốc không có back).
+       - Board mode: không dùng lịch sử. */
     var entry = { code: target.screen, tab: target.screen === 'S-21' ? activeCustomerTab : null };
-    if (!boardMode && paintEntry && paintEntry.code !== entry.code) {
-      navStack.push(paintEntry);
+    if (boardMode) {
+      navStack = [];
+      navBack = false;
+    } else {
+      var top = navStack.length ? navStack[navStack.length - 1] : null;
+      if (!top) {
+        navStack.push(entry);
+      } else if (navBack) {
+        navBack = false;
+        if (navStack.length > 1) navStack.pop();
+        var t2 = navStack[navStack.length - 1];
+        if (!t2 || t2.code !== entry.code) navStack.push(entry);
+        else if ((t2.tab || null) !== (entry.tab || null)) navStack[navStack.length - 1] = entry;
+      } else if (top.code === entry.code) {
+        if ((top.tab || null) !== (entry.tab || null)) navStack[navStack.length - 1] = entry;
+      } else {
+        navStack.push(entry);
+      }
       if (navStack.length > 30) navStack.shift();
     }
-    paintEntry = entry;
     paintCode = boardMode ? null : entry.code;
-    var prev = navStack.length ? navStack[navStack.length - 1] : null;
-    backTarget = (!boardMode && prev && ORDER.indexOf(prev.code) >= 0)
-      ? '#' + (prev.tab || prev.code) : null;
+    var prev = navStack.length > 1 ? navStack[navStack.length - 2] : null;
+    backTarget = (prev && ORDER.indexOf(prev.code) >= 0) ? '#' + (prev.tab || prev.code) : null;
 
     root.innerHTML = ORDER.map(function (id) {
       var s = SCREENS[id];
@@ -1734,12 +2002,20 @@
   }, { passive: false });
 
   /* Dock = đổi tab, không phải "màn trước" → xoá lịch sử màn (màn gốc không có back).
+     Nút back trên app bar = lùi 1 bước trong lịch sử (pop, không push lại).
      Dùng capture để chạy trước khi hashchange kịp paint. */
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest ? ev.target.closest('.dock a') : null;
-    if (!a) return;
-    navStack = [];
-    paintEntry = null;
+    if (!ev.target.closest) return;
+    var a = ev.target.closest('.dock a');
+    if (a) {
+      navStack = [];
+      navBack = false;
+      /* Bấm đúng tab đang mở → hash không đổi nên không có hashchange:
+         phải paint lại để nút back vừa bị xoá biến mất khỏi app bar. */
+      if (a.getAttribute('href') === location.hash) setTimeout(paint, 0);
+      return;
+    }
+    if (ev.target.closest('.appbar a[aria-label="Quay lại"]')) navBack = true;
   }, true);
 
   document.addEventListener('click', function (ev) {
@@ -1748,6 +2024,69 @@
     var a = el.getAttribute('data-action');
 
     if (a === 'toast') { ev.preventDefault(); toast(el.getAttribute('data-msg')); return; }
+
+    /* ---------- auth shell (S-00…S-05) ---------- */
+    if (a === 'auth-login') {
+      ev.preventDefault();
+      /* Tài khoản >1 chi nhánh → bắt buộc chọn chi nhánh (S-02). */
+      location.hash = (ROLE_ID === 'admin') ? '#S-02' : '#S-10';
+      return;
+    }
+    if (a === 'auth-biometric') {
+      ev.preventDefault();
+      toast('Đăng nhập bằng Face ID thành công');
+      location.hash = '#S-10';
+      return;
+    }
+    if (a === 'auth-branch-pick') {
+      ev.preventDefault();
+      authBranch = el.getAttribute('data-value');
+      authBranchErr = false;
+      paint();
+      return;
+    }
+    if (a === 'auth-branch-ok') {
+      ev.preventDefault();
+      if (!authBranch) {
+        authBranchErr = true;
+        paint();
+        toast('Vui lòng chọn chi nhánh');
+        return;
+      }
+      toast('Đang dùng ' + authBranch);
+      location.hash = '#S-10';
+      return;
+    }
+    if (a === 'auth-logout') {
+      ev.preventDefault();
+      authBranch = '';
+      authBranchErr = false;
+      toast('Đã đăng xuất');
+      location.hash = '#S-01';
+      return;
+    }
+    if (a === 'auth-forgot') {
+      ev.preventDefault();
+      toast('Đã ghi nhận yêu cầu — kênh gửi chờ chốt (Q-01)');
+      location.hash = '#S-01';
+      return;
+    }
+    if (a === 'auth-unlock') {
+      ev.preventDefault();
+      toast('Đã mở khoá bằng Face ID');
+      location.hash = '#S-10';
+      return;
+    }
+    if (a === 'auth-toggle-bio') {
+      authBiometric = !!el.checked;
+      paint();
+      return;
+    }
+    if (a === 'auth-revoke') {
+      ev.preventDefault();
+      toast('Đã thu hồi các phiên trên thiết bị khác');
+      return;
+    }
 
     if (a === 'date') {
       ev.preventDefault();
@@ -1797,6 +2136,7 @@
       examFinishOpen = false;
       examServiceOpen = false;
       toast('Đã kết thúc ca khám — chuyển sang Đã thực hiện');
+      navBack = true;   /* "Cho về" = lùi về danh sách chờ, không phải mở màn mới */
       location.hash = '#S-30';
       paint();
       return;
@@ -1840,6 +2180,18 @@
     }
 
     if (a === 'clear-search') { ev.preventDefault(); searchTerm = ''; paint(); return; }
+    if (a === 'clear-ba') {
+      ev.preventDefault();
+      baSearch = '';
+      baDiagnosis = 'Tất cả';
+      paint();
+      return;
+    }
+    if (a === 'pdf') {
+      ev.preventDefault();
+      toast('Chờ dữ liệu: nguồn file PDF đã ký + log lượt tải (Q-106)');
+      return;
+    }
 
     /* ---- khách hàng ---- */
     if (a === 'edit-customer') {
@@ -1922,6 +2274,21 @@
       return;
     }
     if (a === 'book-back') { ev.preventDefault(); book.step = Math.max(1, book.step - 1); paint(); return; }
+    /* Sửa lịch hẹn: nạp lịch đang xem vào wizard ở bước 3 (ngày · giờ) */
+    if (a === 'appt-edit') {
+      ev.preventDefault();
+      var ae = D.appointments[currentAppt] || D.appointments[0];
+      var parts = String(ae.date || '').split('/');
+      book = {
+        step: 3, customer: ae.customer, type: ae.type, doctor: ae.doctor, ktv: ae.ktv,
+        tele: ae.tele, services: [ae.service], date: parts.length === 2 ? '2026-' + parts[1] + '-' + parts[0] : '2026-11-28',
+        time: ae.time, duration: ae.duration, note: ae.note || '', branch: D.staff.branch, editing: ae.id
+      };
+      var wasHash = location.hash;
+      location.hash = '#S-24';
+      if (wasHash === '#S-24') paint();
+      return;
+    }
     if (a === 'book-submit') {
       ev.preventDefault();
       var dv = field('S-24', 'book_date');
@@ -1934,14 +2301,19 @@
       if (!book.date) { toast('Chọn ngày hẹn'); return; }
       var dd = book.date.slice(8, 10) + '/' + book.date.slice(5, 7);
       var rec = {
-        id: 'a' + (D.appointments.length + 1), date: dd, time: book.time, duration: book.duration,
+        id: book.editing || ('a' + (D.appointments.length + 1)), date: dd, time: book.time, duration: book.duration,
         customer: book.customer, type: book.type, service: book.services[0] || '',
         doctor: book.doctor, ktv: book.ktv, tele: book.tele, note: book.note || 'Lịch hẹn tạo tại quầy'
       };
-      D.appointments.push(rec);
-      currentAppt = D.appointments.length - 1;
-      toast('Đã đặt lịch ' + dd + ' · ' + book.time);
-      book = { step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', services: ['Chăm sóc da'], date: '2026-11-28', time: '', duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC' };
+      if (book.editing) {
+        D.appointments.forEach(function (x, i) { if (x.id === book.editing) { D.appointments[i] = rec; currentAppt = i; } });
+        toast('Đã lưu thay đổi lịch hẹn ' + dd + ' · ' + book.time);
+      } else {
+        D.appointments.push(rec);
+        currentAppt = D.appointments.length - 1;
+        toast('Đã đặt lịch ' + dd + ' · ' + book.time);
+      }
+      book = { step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', services: ['Chăm sóc da'], date: '2026-11-28', time: '', duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC', editing: null };
       location.hash = '#S-25';
       paint();
       return;
@@ -2048,6 +2420,23 @@
     paint();
     var again = document.querySelector('[data-action="search"]');
     if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+  });
+
+  document.addEventListener('input', function (ev) {
+    var el = ev.target.closest('[data-action="ba-search"]');
+    if (!el) return;
+    baSearch = el.value;
+    var pos = el.selectionStart;
+    paint();
+    var again = document.querySelector('[data-action="ba-search"]');
+    if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var el = ev.target.closest('[data-action="ba-diagnosis"]');
+    if (!el) return;
+    baDiagnosis = el.value;
+    paint();
   });
 
   /* chọn đối tượng khi bấm từ danh sách (giữ index theo id, không dò theo tên) */

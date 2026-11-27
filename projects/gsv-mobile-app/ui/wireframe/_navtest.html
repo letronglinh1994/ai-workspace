@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nav test — điều hướng + nút back (6 vai trò)</title>
+<style>
+  body { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 16px; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  .pass { color: #0a7a3d; }
+  .fail { color: #b3261e; font-weight: 700; }
+  .step { color: #555; margin-top: 12px; font-weight: 700; }
+  #sum { margin-top: 16px; font-weight: 700; }
+  iframe { width: 420px; height: 900px; border: 1px solid #ddd; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Nav test — điều hướng + nút back (6 vai trò)</h1>
+<p>Quy tắc kiểm: (1) vào tab bằng <b>dock</b> → màn gốc <b>không có</b> nút back, đúng 1 dock active; (2) mở màn con bằng link nội dung → back trỏ về <b>màn vừa xem</b>; (3) bấm back → về đúng màn đó và <b>không</b> mọc nút back trỏ ngược; (4) đổi tab con không đẩy lịch sử.</p>
+<div id="out"></div>
+<div id="sum">running…</div>
+<iframe id="frame"></iframe>
+<script src="roles.js"></script>
+<script>
+/* Chạy trên app.html thật (không mock): mỗi bước bấm 1 link rồi đọc trạng thái
+   điều hướng qua DOM + hook `window.__nav()` của app.js. */
+var out = document.getElementById('out');
+var sum = document.getElementById('sum');
+var frame = document.getElementById('frame');
+var pass = 0, fail = 0;
+var ROLE_IDS = Object.keys(window.ROLES);
+
+function log(cls, msg) {
+  var d = document.createElement('div');
+  d.className = cls;
+  d.textContent = (cls === 'pass' ? 'PASS ' : 'FAIL ') + msg;
+  out.appendChild(d);
+}
+function ok(msg, cond) { cond ? (pass++, log('pass', msg)) : (fail++, log('fail', msg)); }
+function step(t) {
+  var d = document.createElement('div');
+  d.className = 'step';
+  d.textContent = '— ' + t;
+  out.appendChild(d);
+}
+function doc() { return frame.contentDocument; }
+function live() { return doc().querySelector('.screen:not([hidden])'); }
+function backHref(sc) {
+  var a = (sc || live()).querySelector('.appbar a[aria-label="Quay lại"]');
+  return a ? a.getAttribute('href') : null;
+}
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function loadRole(id) {
+  return new Promise(function (resolve) {
+    frame.onload = function () { setTimeout(resolve, 150); };
+    frame.src = 'app.html?role=' + id;
+  });
+}
+/* Link nội dung: bỏ link trong dock và nút back (cùng href có thể trùng) */
+function contentLink(href) {
+  var nodes = live().querySelectorAll('a[href="' + href + '"]');
+  for (var i = 0; i < nodes.length; i++) {
+    if (nodes[i].closest('.dock')) continue;
+    if (nodes[i].getAttribute('aria-label') === 'Quay lại') continue;
+    return nodes[i];
+  }
+  return null;
+}
+
+async function goDock(label, root) {
+  var before = live() ? live().id : '?';
+  var a = doc().querySelector('.dock a[href="#' + root + '"]');
+  if (a) a.click();
+  await wait(90);
+  var sc = live();
+  ok('dock ' + label + ' → mở ' + root + ' (từ ' + before + ')', !!a && !!sc && sc.id === root);
+  ok('dock ' + label + ' → không có back (đang: ' + (backHref(sc) || 'không có') + ')', backHref(sc) === null);
+  ok('dock ' + label + ' → đúng 1 dock active', live().querySelectorAll('.dock a.dock-active').length === 1);
+  return sc;
+}
+
+async function goLink(label, href, expectScreen, expectBack) {
+  var before = live().id;
+  var el = contentLink(href);
+  if (el) el.click();
+  await wait(90);
+  var sc = live();
+  ok(label + ' → mở ' + expectScreen + ' (từ ' + before + ')', !!el && sc.id === expectScreen);
+  var got = backHref(sc);
+  ok(label + ' → back = ' + (expectBack || 'không có') + ' (đang: ' + (got || 'không có') + ')', got === expectBack);
+  return sc;
+}
+
+async function back(label, expectScreen) {
+  var a = live().querySelector('.appbar a[aria-label="Quay lại"]');
+  if (a) a.click();
+  await wait(100);
+  var sc = live();
+  ok('back ' + label + ' → về ' + expectScreen, !!a && sc.id === expectScreen);
+  return sc;
+}
+
+async function runRole(id) {
+  await loadRole(id);
+  var role = window.ROLES[id];
+  step('Vai trò ' + role.label + ' (' + id + ')');
+
+  /* 1. Dock: mọi tab gốc đều không có back + đúng 1 dock active */
+  for (var i = 0; i < role.tabs.length; i++) await goDock(role.tabs[i].label, role.tabs[i].root);
+
+  /* 2. Luồng sâu: Trang chủ → khách → hồ sơ → tab Lịch hẹn → Đặt lịch → back x2 */
+  await goDock(role.tabs[0].label, role.tabs[0].root);
+  if (contentLink('#S-20')) {
+    await goLink('Trang chủ → danh sách khách', '#S-20', 'S-20', '#S-10');
+    var custHref = live().querySelector('a[href^="#S-21"]').getAttribute('href');
+    await goLink('danh sách → hồ sơ khách', custHref, 'S-21', '#S-20');
+    await goLink('hồ sơ → tab Lịch hẹn (tab con)', '#S-21b', 'S-21', '#S-20');
+    if (contentLink('#S-24')) {
+      await goLink('tab Lịch hẹn → Đặt lịch', '#S-24', 'S-24', '#S-21b');
+      await back('Đặt lịch → hồ sơ khách', 'S-21');
+      var activeTab = live().querySelector('.subnav .tab-active');
+      ok('back xong hồ sơ khách vẫn ở tab Lịch hẹn (đang: ' + (activeTab ? activeTab.textContent.trim() : '?') + ')',
+        !!activeTab && activeTab.textContent.trim() === 'Lịch hẹn');
+      await back('hồ sơ khách → danh sách khách', 'S-20');
+      ok('về danh sách khách: không còn nút back', backHref(live()) === null);
+    }
+  }
+
+  /* 3. Quét mọi link nội dung ở từng màn gốc: đi vào rồi back phải về đúng màn gốc */
+  for (var j = 0; j < role.tabs.length; j++) {
+    var tab = role.tabs[j];
+    await goDock(tab.label, tab.root);
+    var links = [];
+    var nodes = live().querySelectorAll('a[href^="#S-"]');
+    for (var k = 0; k < nodes.length; k++) {
+      var href = nodes[k].getAttribute('href');
+      if (nodes[k].closest('.dock')) continue;
+      if (nodes[k].getAttribute('aria-label') === 'Quay lại') continue;
+      if (href === '#' + tab.root) continue;
+      if (links.indexOf(href) < 0) links.push(href);
+    }
+    for (var m = 0; m < links.length; m++) {
+      var h = links[m];
+      var target = /^#S-21[a-h]$/.test(h) ? 'S-21' : h.slice(1);
+      var beforeId = live().id;
+      if (h === '#' + beforeId) continue;          /* link về chính màn đang mở */
+      var el = contentLink(h);
+      if (el) el.click();
+      await wait(85);
+      var sc = live();
+      ok(beforeId + ' → ' + h + ' mở ' + target + ' (đang: ' + sc.id + ')', !!el && sc.id === target);
+      if (sc.id === 'S-21') {                        /* tab con: back giữ như bước 2 */
+        await goDock(tab.label, tab.root);           /* về màn gốc để thử link tiếp theo */
+        continue;
+      }
+      var gotBack = backHref(sc);
+      ok(beforeId + ' → ' + h + ': back = #' + beforeId + ' (đang: ' + (gotBack || 'không có') + ')', gotBack === '#' + beforeId);
+      await back(beforeId + ' → ' + h, beforeId);
+      ok('về ' + beforeId + ': không còn nút back (đang: ' + (backHref(live()) || 'không có') + ')', backHref(live()) === null);
+    }
+  }
+  /* 4. Trở về Trang chủ bằng dock sau khi đã đi sâu → phải sạch lịch sử */
+  await goDock(role.tabs[0].label, role.tabs[0].root);
+  var nav = frame.contentWindow.__nav();
+  ok('dock cuối → lịch sử chỉ còn 1 màn (đang: ' + nav.stack.join(' → ') + ')', nav.stack.length === 1);
+}
+
+(async function () {
+  for (var i = 0; i < ROLE_IDS.length; i++) await runRole(ROLE_IDS[i]);
+  sum.textContent = (fail ? 'FAIL' : 'ALL PASS') + ' / ' + (pass + fail) + ' bước · ' + pass + ' pass · ' + fail + ' fail';
+  sum.className = fail ? 'fail' : 'pass';
+})();
+</script>
+</body>
+</html>

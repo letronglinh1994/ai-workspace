@@ -140,3 +140,14 @@ body {
   .role-grid { gap: 16px; grid-template-columns: 1fr; }
   .role-card { padding: 20px; }
 }
+
+/* Lối vào auth shell — 6 màn trước phiên dùng chung cho cả 6 vai trò.
+   Dùng inline-block (không phải inline-flex): flex biến `<b>S-00 → S-05</b>` thành
+   flex item và nuốt dấu cách hai bên → chữ dính thành “phiênS-00”. */
+.picker-auth { margin-top: 16px !important; font-size: 14px !important; }
+.picker-auth a {
+  display: inline-block; padding: 10px 14px; line-height: 20px;
+  border: 1px solid var(--line-strong); border-radius: 8px;
+  color: var(--color-base-content); text-decoration: none; font-weight: 600;
+}
+.picker-auth a:hover { background: var(--color-base-200); }

@@ -71,6 +71,9 @@ __APPCSS__
   font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
 }
 .xbar__btn:hover { background: var(--color-base-200); }
+.xbar__btn[hidden] { display: none !important; }
+.xpick__auth { margin: 16px 0 0 !important; }
+.xpick__auth a { text-decoration: none; }
 
 /* Màn chọn vai trò: phủ toàn trang, không phụ thuộc body padding của app shell */
 .xpick {
@@ -153,6 +156,7 @@ __APPCSS__
       <h1>Chọn vai trò để xem wireframe</h1>
       <p>Mỗi vai trò có bộ tab và màn riêng theo sitemap. Chạm <b>Mở wireframe</b> để đi luồng thật trên khung điện thoại; <b>Xem board</b> để xem toàn bộ màn của vai trò đó trên một trang.</p>
       <p>Toàn bộ tên, số điện thoại và số liệu là <b>dữ liệu demo giả</b> — không phải khách thật, không phải số liệu vận hành.</p>
+      <p class="xpick__auth"><a class="xbar__btn" href="#S-00">Luồng đăng nhập &amp; bảo mật — 6 màn S-00 → S-05</a></p>
     </div>
     <div class="xpick__grid" id="xpickGrid"></div>
     <div class="xpick__note">
@@ -212,8 +216,12 @@ __APP__
     if (!app) { window.scrollTo(0, 0); return; }
     var r = ROLES[currentRole()];
     if (!r) return;
-    document.getElementById('xbarRole').textContent = r.label;
-    document.getElementById('xbarMeta').textContent = r.count.tabs + ' tab · ' + r.count.screens + ' màn';
+    var authMode = /^#S-0[0-5]$/.test(location.hash);
+    document.getElementById('xbarRole').textContent = authMode ? 'Trước phiên · auth' : r.label;
+    document.getElementById('xbarMeta').textContent = authMode
+      ? '6 màn dùng chung cho cả 6 vai trò'
+      : r.count.tabs + ' tab · ' + r.count.screens + ' màn';
+    document.getElementById('xbarBoard').hidden = authMode;
     document.getElementById('xbarBoard').textContent = isBoard() ? 'Xem 1 màn' : 'Xem board';
   }
 

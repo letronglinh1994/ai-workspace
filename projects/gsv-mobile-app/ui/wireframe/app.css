@@ -527,3 +527,38 @@ button[data-action]:active { transform: scale(.95); }
 .opacity-60 { opacity: 0.6; }
 .text-center { text-align: center; }
 .mt-8 { margin-top: 8px; }
+
+/* ================= Auth shell (S-00…S-05) =================
+   Ngoài app shell: không dock, không tab. Mỗi màn là một frame 375×812 như các
+   màn khác để review cùng khung điện thoại. */
+.auth { gap: 16px; }
+.auth > .btn { width: 100%; }
+.auth__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--hit); }
+.auth__top .btn { width: var(--hit); height: var(--hit); min-height: var(--hit); padding: 0; }
+.auth__top .btn svg { width: 20px; height: 20px; }
+.auth__top-ph { display: block; width: var(--hit); height: var(--hit); }
+.auth__code { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.auth__brand { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.auth__mark {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 12px; background: var(--color-primary); color: var(--color-primary-content);
+  font-size: 14px; font-weight: 700;
+}
+.auth__app { font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
+.auth__title { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.auth__sub { margin: -8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.auth__hero { display: grid; place-items: center; height: 88px; }
+.auth__hero svg { width: 48px; height: 48px; color: var(--color-primary); }
+.auth__radio {
+  flex: 0 0 auto; position: relative; width: 20px; height: 20px;
+  border: 1.5px solid var(--line-strong); border-radius: 999px;
+}
+.auth__radio--on { border-color: var(--color-primary); }
+.auth__radio--on::after { content: ''; position: absolute; inset: 4px; border-radius: 999px; background: var(--color-primary); }
+
+/* `<button class="row">` (chọn chi nhánh) cần reset style mặc định của button */
+button.row {
+  width: 100%; background: none; font: inherit; text-align: left; color: inherit; cursor: pointer;
+}
+/* Trạng thái đang chọn của dòng (S-24 chọn khách, S-02 chọn chi nhánh) */
+.row--on { background: var(--color-primary-soft); }
