@@ -219,7 +219,7 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
   display: flex;
   gap: 8px;
 }
-.foot .btn { flex: 1 1 0; min-height: var(--hit); }
+.foot .btn { flex: 1 1 0; min-height: var(--hit); padding-left: 8px; padding-right: 8px; white-space: nowrap; }
 
 /* ---------- Tab (màn trong màn) — dạng GẠCH CHÂN ----------
    Tab = điều hướng màn (3 tab con của Khám bệnh, 8 tab hồ sơ khách).
@@ -418,11 +418,13 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 .dock > a svg, .dock > button svg { width: 22px; height: 22px; }
 /* DaisyUI vẽ gạch chỉ báo 1.5rem ở đáy item; dock này dùng pill đen nên bỏ hẳn */
 .dock > a::after, .dock > button::after { display: none; }
-/* Active của dock = CÙNG pill đen với subnav + chip (1 ngôn ngữ active duy nhất) */
+/* Active của dock = khối đen bo góc, KHÔNG dùng 999px: item dock cao 52px nên
+   999px biến nền thành hình tròn, chữ nhãn nằm ngoài hình tròn → trắng trên
+   nền trắng (mất chữ). Bo 16px phủ trọn cả icon + nhãn. */
 .dock > a.dock-active, .dock > button.dock-active {
   color: var(--color-primary-content);
   background: var(--color-primary);
-  border-radius: 999px;
+  border-radius: 16px;
   font-weight: 600;
 }
 

@@ -56,10 +56,11 @@ function loadRole(id) {
   });
 }
 /* Link nội dung: bỏ link trong dock và nút back (cùng href có thể trùng) */
-function contentLink(href) {
+function contentLink(href, allowTab) {
   var nodes = live().querySelectorAll('a[href="' + href + '"]');
   for (var i = 0; i < nodes.length; i++) {
     if (nodes[i].closest('.dock')) continue;
+    if (!allowTab && nodes[i].closest('.subnav')) continue;   /* tab con = điều hướng, không phải link nội dung */
     if (nodes[i].getAttribute('aria-label') === 'Quay lại') continue;
     return nodes[i];
   }
@@ -78,9 +79,9 @@ async function goDock(label, root) {
   return sc;
 }
 
-async function goLink(label, href, expectScreen, expectBack) {
+async function goLink(label, href, expectScreen, expectBack, allowTab) {
   var before = live().id;
-  var el = contentLink(href);
+  var el = contentLink(href, allowTab);
   if (el) el.click();
   await wait(90);
   var sc = live();
@@ -113,7 +114,7 @@ async function runRole(id) {
     await goLink('Trang chủ → danh sách khách', '#S-20', 'S-20', '#S-10');
     var custHref = live().querySelector('a[href^="#S-21"]').getAttribute('href');
     await goLink('danh sách → hồ sơ khách', custHref, 'S-21', '#S-20');
-    await goLink('hồ sơ → tab Lịch hẹn (tab con)', '#S-21b', 'S-21', '#S-20');
+    await goLink('hồ sơ → tab Lịch hẹn (tab con)', '#S-21b', 'S-21', '#S-20', true);
     if (contentLink('#S-24')) {
       await goLink('tab Lịch hẹn → Đặt lịch', '#S-24', 'S-24', '#S-21b');
       await back('Đặt lịch → hồ sơ khách', 'S-21');
@@ -125,6 +126,39 @@ async function runRole(id) {
     }
   }
 
+  /* 2b. Đổi TAB CON qua lại: di chuyển ngang → lịch sử không được dài thêm,
+     không mọc nút back trên màn gốc, bấm back không ping-pong giữa 2 tab */
+  var tabSub = role.tabs.filter(function (t) { return t.subs && t.subs.length > 1; })[0];
+  if (tabSub) {
+    await goDock(tabSub.label, tabSub.root);
+    for (var s2 = 0; s2 < tabSub.subs.length; s2++) {
+      var sb = tabSub.subs[s2];
+      var el2 = doc().querySelector('.subnav .tab[href="' + sb.href + '"]');
+      if (!el2) continue;
+      el2.click();
+      await wait(110);
+      var nav2 = frame.contentWindow.__nav();
+      ok('tab con ' + tabSub.label + ' › ' + sb.label + ' → mở đúng màn',
+        live().id === (/^#S-21[a-h]$/.test(sb.href) ? 'S-21' : sb.href.slice(1)));
+      ok('tab con ' + tabSub.label + ' › ' + sb.label + ' → lịch sử ≤ 1 (đang ' + nav2.stack.join(' → ') + ')',
+        nav2.stack.length <= 1);
+      ok('tab con ' + tabSub.label + ' › ' + sb.label + ' → màn gốc không mọc nút back',
+        backHref(live()) === null);
+    }
+    /* Qua lại 3 lượt: số bước lịch sử phải đứng yên */
+    var h1 = tabSub.subs[0].href, h2 = tabSub.subs[tabSub.subs.length - 1].href;
+    var lenBefore = null, grew = false;
+    for (var r2 = 0; r2 < 3; r2++) {
+      doc().querySelector('.subnav .tab[href="' + h2 + '"]').click(); await wait(110);
+      doc().querySelector('.subnav .tab[href="' + h1 + '"]').click(); await wait(110);
+      var ln = frame.contentWindow.__nav().stack.length;
+      if (lenBefore !== null && ln > lenBefore) grew = true;
+      lenBefore = ln;
+    }
+    ok('đổi tab con qua lại 3 lượt → lịch sử không tăng (đang ' + lenBefore + ')', !grew && lenBefore <= 1);
+    ok('màn gốc của tab sau khi đổi tab con: không còn nút back', backHref(live()) === null);
+  }
+
   /* 3. Quét mọi link nội dung ở từng màn gốc: đi vào rồi back phải về đúng màn gốc */
   for (var j = 0; j < role.tabs.length; j++) {
     var tab = role.tabs[j];
@@ -134,6 +168,7 @@ async function runRole(id) {
     for (var k = 0; k < nodes.length; k++) {
       var href = nodes[k].getAttribute('href');
       if (nodes[k].closest('.dock')) continue;
+      if (nodes[k].closest('.subnav')) continue;   /* tab con: kiểm ở mục 2b, không phải link nội dung */
       if (nodes[k].getAttribute('aria-label') === 'Quay lại') continue;
       if (href === '#' + tab.root) continue;
       if (links.indexOf(href) < 0) links.push(href);

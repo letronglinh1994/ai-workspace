@@ -237,6 +237,11 @@
   var navStack = [];
   var navBack = false;      /* lần đổi hash này là do bấm nút back / "về danh sách" */
   var backTarget = null;
+  /* Đổi TAB CON (Danh sách ↔ Lịch hẹn…) là di chuyển ngang, không phải đi sâu:
+     trước đây mỗi lần đổi bị push vào lịch sử nên màn gốc mọc nút back và bấm
+     back quay lại đúng tab vừa rời → back S-20 ↔ S-23 lặp vô hạn. Cờ này cho
+     paint() biết lần đổi hash này là do tab con. */
+  var subnavSwitch = false;
   /* Hook đọc trạng thái điều hướng cho `_navtest.html` (không ảnh hưởng UI) */
   window.__nav = function () {
     return { stack: navStack.map(function (e) { return e.tab || e.code; }), back: backTarget, code: paintCode };
@@ -253,6 +258,9 @@
     tele: 'Đỗ Thị Huệ', services: ['Chăm sóc da'], date: '2026-11-28', time: '',
     duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC', editing: null
   };
+  /* Admin chi nhánh chỉ được đổi giờ/thời lượng lịch hẹn (Q-104) — sửa ngay trên
+     S-25 bằng khối nhỏ, không mở wizard S-24 (wizard là quyền đặt lịch của Lễ tân). */
+  var adminShift = null;
 
   /* ================= nguồn số đếm cho Trang chủ ================= */
   function todayAppts() {
@@ -976,7 +984,7 @@
   /* ---- S-25 Chi tiết lịch hẹn ---- */
   SCREENS['S-25'] = {
     title: 'Chi tiết lịch hẹn',
-    note: 'Hotline: sửa / huỷ / gửi xác nhận. Kế toán · Admin: chỉ đọc. Trạng thái lịch hẹn chưa có bộ giá trị trên web (Q-04) → không hiện badge.',
+    note: 'Hotline: sửa / huỷ / gửi xác nhận (wizard `S-24`). Admin chi nhánh: **chỉ đổi giờ + thời lượng** ngay trên màn (Q-104) — không mở wizard, không huỷ, không xác nhận (QĐ #5). Kế toán: chỉ đọc. Trạng thái lịch hẹn chưa có bộ giá trị trên web (Q-04) → không hiện badge.',
     render: function () {
       var a = D.appointments[currentAppt] || D.appointments[0];
       var c = cust(a.customer);
@@ -1013,6 +1021,23 @@
         foot = '<div class="foot"><button class="btn btn-ghost" data-action="appt-edit">Sửa lịch</button>' +
           '<button class="btn btn-ghost" data-action="toast" data-msg="Chờ chốt bộ trạng thái lịch hẹn (Q-04) trước khi huỷ">Huỷ lịch</button>' +
           '<button class="btn btn-primary" data-action="toast" data-msg="Đã gửi xác nhận lịch hẹn cho khách">Gửi xác nhận</button></div>';
+      } else if (ROLE_ID === 'admin') {
+        /* Q-104: Admin chỉ đổi giờ + thời lượng — không mở wizard S-24 (không có quyền đặt lịch). */
+        body += '<div class="card-box card-box--pad">' +
+          '<div class="flex items-center justify-between gap-2"><span class="text-base font-semibold">Admin chi nhánh: đổi giờ</span>' + badge('Giới hạn quyền', 'wait') + '</div>' +
+          '<span class="text-sm">Chỉ được đổi <b>giờ hẹn</b> và <b>thời lượng</b> (Q-104). Tạo lịch, huỷ lịch, gửi xác nhận vẫn là việc của Lễ tân ở quầy hoặc trên Desktop.</span>' +
+          (adminShift
+            ? '<label class="field"><span class="field__label">Giờ hẹn</span><select class="select" name="admin_time">' +
+              TIME_SLOTS.map(function (t) { return '<option' + (adminShift.time === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>' +
+              '<label class="field"><span class="field__label">Thời lượng</span><select class="select" name="admin_duration">' +
+              DURATIONS.map(function (d) { return '<option' + (adminShift.duration === d ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
+              '<div class="flex gap-2"><button class="btn btn-ghost flex-1" data-action="admin-shift-cancel">Huỷ</button>' +
+              '<button class="btn btn-primary flex-1" data-action="admin-shift-save">Lưu giờ</button></div>'
+            : '') +
+          '</div>';
+        if (!adminShift) {
+          foot = '<div class="foot"><button class="btn btn-primary" data-action="admin-shift">Sửa giờ hẹn</button></div>';
+        }
       } else {
         body += '<p class="muted">Vai trò này chỉ đọc lịch hẹn — không sửa, không huỷ, không gửi xác nhận.</p>';
       }
@@ -1872,7 +1897,11 @@
     if (boardMode) {
       navStack = [];
       navBack = false;
+      subnavSwitch = false;
     } else {
+      var viaSubnav = subnavSwitch;
+      subnavSwitch = false;
+      entry.t = (locate(target.screen).tab || {}).id || null;
       var top = navStack.length ? navStack[navStack.length - 1] : null;
       if (!top) {
         navStack.push(entry);
@@ -1884,6 +1913,13 @@
         else if ((t2.tab || null) !== (entry.tab || null)) navStack[navStack.length - 1] = entry;
       } else if (top.code === entry.code) {
         if ((top.tab || null) !== (entry.tab || null)) navStack[navStack.length - 1] = entry;
+      } else if (viaSubnav && entry.t) {
+        /* Đổi tab con = đi ngang trong cùng một tab, không phải đi sâu:
+           bỏ toàn bộ màn của tab này khỏi lịch sử rồi mở tab mới. Nhờ vậy
+           màn gốc của tab KHÔNG mọc nút back (giống vào tab bằng dock) và
+           bấm qua lại 2 tab không làm lịch sử dài thêm (hết ping-pong). */
+        navStack = navStack.filter(function (e) { return e.t !== entry.t; });
+        navStack.push(entry);
       } else {
         navStack.push(entry);
       }
@@ -2018,12 +2054,18 @@
     if (a) {
       navStack = [];
       navBack = false;
+      subnavSwitch = false;
       /* Bấm đúng tab đang mở → hash không đổi nên không có hashchange:
          phải paint lại để nút back vừa bị xoá biến mất khỏi app bar. */
       if (a.getAttribute('href') === location.hash) setTimeout(paint, 0);
       return;
     }
-    if (ev.target.closest('.appbar a[aria-label="Quay lại"]')) navBack = true;
+    if (ev.target.closest('.appbar a[aria-label="Quay lại"]')) { navBack = true; return; }
+    /* Tab con (Danh sách ↔ Lịch hẹn…) = di chuyển ngang, không đẩy lịch sử.
+       Tab trong màn (S-21a…h) cũng khớp selector này nhưng trùng mã màn nên
+       paint() xử lý theo nhánh đổi tab của cùng màn, không đụng tới. */
+    var sub = ev.target.closest('.subnav .tab');
+    if (sub && sub.getAttribute('href') !== location.hash) subnavSwitch = true;
   }, true);
 
   document.addEventListener('click', function (ev) {
@@ -2295,6 +2337,26 @@
       var wasHash = location.hash;
       location.hash = '#S-24';
       if (wasHash === '#S-24') paint();
+      return;
+    }
+    /* Q-104: Admin đổi giờ ngay trên S-25 (không mở wizard S-24) */
+    if (a === 'admin-shift') {
+      ev.preventDefault();
+      var as = D.appointments[currentAppt] || D.appointments[0];
+      adminShift = { time: as.time, duration: as.duration };
+      paint();
+      return;
+    }
+    if (a === 'admin-shift-cancel') { ev.preventDefault(); adminShift = null; paint(); return; }
+    if (a === 'admin-shift-save') {
+      ev.preventDefault();
+      var at = field('S-25', 'admin_time'), ad = field('S-25', 'admin_duration');
+      var ap = D.appointments[currentAppt] || D.appointments[0];
+      if (at && at.value) ap.time = at.value;
+      if (ad && ad.value) ap.duration = ad.value;
+      adminShift = null;
+      toast('Đã đổi giờ lịch hẹn: ' + ap.time + ' · ' + ap.duration);
+      paint();
       return;
     }
     if (a === 'book-submit') {
