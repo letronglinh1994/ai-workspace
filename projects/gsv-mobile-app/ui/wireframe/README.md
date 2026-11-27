@@ -30,6 +30,7 @@ Không build, không CDN, không mạng. Deep link: `#S-10` `#S-23` `#S-30` `#S-
 | `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. |
 | `audit-wireframe.py` | Chạy Edge headless → đọc JSON → chấm ngưỡng → PASS/FAIL. |
 | `bac-si.html` | Shell: 2 thẻ CSS + 3 thẻ JS + `#app`. |
+| `_selftest.html` | Test thao tác thật trong trình duyệt (Bắt đầu khám → Hoàn tất khám → filter S-30 → chọn khách → empty state). Mở bằng Edge/Chrome, đọc 15 dòng PASS/FAIL. |
 | `_v1/` | Kit v1 viết tay 18 component (giữ để đối chứng, không dùng nữa). |
 
 ### DaisyUI lo gì, tự viết gì

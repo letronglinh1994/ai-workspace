@@ -1,0 +1,65 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>selftest</title>
+<link rel="stylesheet" href="vendor/daisyui.css"><link rel="stylesheet" href="app.css">
+<style>#out{position:fixed;inset:0;z-index:99999;background:#fff;padding:16px;font:14px/1.5 monospace;white-space:pre-wrap}</style>
+</head><body>
+<div id="app"></div><div id="out">running…</div>
+<script src="demo-data.js"></script><script src="app.js"></script>
+<script>
+var log=[]; function ok(n,c){log.push((c?'PASS ':'FAIL ')+n);}
+function q(s){return document.querySelector(s);}
+function click(s){var e=q(s); if(!e){log.push('MISS '+s);return false;} e.click(); return true;}
+function live(){return document.querySelector('.screen:not([hidden])');}
+function wait(fn){setTimeout(fn,140);}
+wait(function(){
+  location.hash='#S-30';
+  wait(function(){
+    var s=live();
+    ok('S-30 active = DS chờ khám', s && s.id==='S-30');
+    ok('Tab Chưa thực hiện (5)', s.textContent.indexOf('Chưa thực hiện (5)')>=0);
+    var rows=s.querySelectorAll('.row[href="#S-31"]');
+    ok('S-30 có 5 dòng ca', rows.length===5);
+    rows[0].click();
+    wait(function(){
+      var x=live();
+      ok('Mở S-31', x && x.id==='S-31');
+      ok('S-31 có Bắt đầu khám', !!x.querySelector('[data-action="start-exam"]'));
+      ok('S-31 chưa có textarea Chẩn đoán', x.querySelectorAll('.textarea').length===0);
+      x.querySelector('[data-action="start-exam"]').click();
+      wait(function(){
+        var y=live();
+        ok('Sau Bắt đầu khám có 2 textarea', y.querySelectorAll('.textarea').length===2);
+        ok('Có nút Hoàn tất khám', !!y.querySelector('[data-action="finish-exam"]'));
+        y.querySelector('[data-action="finish-exam"]').click();
+        wait(function(){
+          var z=live();
+          ok('Hoàn tất -> S-30', z.id==='S-30' && location.hash==='#S-30');
+          ok('Filter tự sang Đã thực hiện (3)', z.textContent.indexOf('Đã thực hiện (3)')>=0);
+          ok('Chưa thực hiện còn (4)', z.textContent.indexOf('Chưa thực hiện (4)')>=0);
+          location.hash='#S-20';
+          wait(function(){
+            var w=live();
+            var list=w.querySelectorAll('.row[href="#S-21a"]');
+            ok('S-20 có 7 khách', list.length===7);
+            list[3].click();
+            wait(function(){
+              var v=live();
+              ok('Mở hồ sơ Vũ Đình Nam', v.id==='S-21' && v.querySelector('.appbar__title').textContent==='Vũ Đình Nam');
+              location.hash='#S-21c';
+              wait(function(){
+                var u=live();
+                ok('Khách chưa có gói -> empty state', u.textContent.indexOf('Chưa mua gói dịch vụ')>=0);
+                location.hash='#S-21f';
+                wait(function(){
+                  var t=live();
+                  ok('Tab Thanh toán của khách đó cũng empty', t.textContent.indexOf('Chưa có phiếu thu')>=0);
+                  document.getElementById('out').textContent=log.join('\n');
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+});
+</script></body></html>
