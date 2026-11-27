@@ -1,8 +1,7 @@
-/* Dữ liệu demo — GSV Staff App (Bác sĩ) · phòng khám DA LIỄU / LÀM ĐẶP
+/* Dữ liệu demo — GSV Staff App (6 vai trò) · phòng khám DA LIỄU / LÀM ĐẸP
    -----------------------------------------------------------------------------
-   NGUỒN GIÁ TRỊ (xem chi tiết ở ui/wireframe/DATA-SOURCES.md):
+   NGUỒN GIÁ TRỊ (truy vết đầy đủ ở ui/wireframe/DATA-SOURCES.md):
    · Trạng thái khám  → `research/web-system/enums.md` §Trạng thái khám
-                        `Chưa thực hiện` · `Đã thực hiện` · `Hủy bỏ`
    · Mục khám         → 6 giá trị thật (Khám da liễu · Khám thẩm mỹ · Tái khám
                         (Không thu tiền) · Khám online · Khám làm tiếp liệu trình ·
                         Khám lại sau 7 ngày)
@@ -11,32 +10,66 @@
    · Loại khiếu nại   → Dịch vụ · Nhân viên · Thuốc · Khác
    · Trạng thái KN    → Chưa xử lý · Đang xử lý · Đã xử lý
    · Trạng thái phiếu thu → Tạo mới · Hoàn thành · Nộp thiếu
+   · Trạng thái tồn kho   → Hết hàng · Sắp hết hàng ; đơn vị thật: Gói · Hộp ;
+                            nhóm thật: Thuốc · Mỹ phẩm
+   · Chăm sóc        → loại `Chăm sóc` · `Điều trị` ; khoảng `1 ngày` · `7 ngày` · `1 tháng`
    · Chi nhánh        → `Phòng khám da liễu ABC` · `Nhà Thuốc ABC`
    · Dịch vụ          → chỉ 2 giá trị thật: `Chăm sóc da` · `Làm đẹp`
    · Bác sĩ / KTV / Tele → Trần Văn Anh · Vũ Thanh Bình · Vũ Văn Hải · Đỗ Thị Huệ
    · Giới tính        → Nam · Nữ
 
    GIÁ TRỊ BỊA (web không có danh mục — đã ghi `[demo]`):
-   `hang` (cột Hạng trống trên web) · `nguon_kh` (cột có, dữ liệu trống) ·
-   tên liệu trình/gói · tên thuốc bôi · phác đồ · tình trạng lâm sàng.
+   `hang` · `nguon_kh` · tên liệu trình/gói · tên thuốc · tên hàng tồn kho ·
+   đơn vị ngoài 2 giá trị thật (Tuýp/Lọ) · tên nhân viên của Kế toán / Dược sỹ /
+   Marketing / Admin (Hotline · Bác sĩ · KTV · Tele là tên thật có trên web) ·
+   phác đồ / chẩn đoán chi tiết.
 
    KHÔNG có khoá `status` cho lịch hẹn: web có cột `Trạng thái` nhưng 0 dòng,
    bộ trạng thái chưa xác định (Q-04) → giao diện không hiện badge lịch hẹn.
+   S-15 (doanh thu) và S-64 (hoa hồng) chưa có thực thể → KHÔNG có số trong file này.
    Toàn bộ tên/SĐT là dữ liệu giả, không phải khách thật.
    -------------------------------------------------------------------------- */
 
 window.GSV = {
   today: { label: 'Thứ Năm, 27/11/2026', short: '27/11', branch: 'Phòng khám da liễu ABC' },
 
-  staff: {
-    code: 'NV-0142',
-    full_name: 'BS CK1 Trần Văn Anh',
-    display_name: 'BS Trần Văn Anh',
-    username: 'travan.anh',
-    role: 'Bác sĩ',
-    branch: 'Phòng khám da liễu ABC',
-    phone: '0901 234 567'
+  /* Nhân viên đăng nhập theo vai trò — `?role=` quyết định dùng object nào.
+     `match_name` = tên không kèm chức danh, dùng để so với cột `Bác sĩ` của lịch hẹn. */
+  staffByRole: {
+    'bac-si': {
+      code: 'NV-0142', full_name: 'BS CK1 Trần Văn Anh', display_name: 'BS Trần Văn Anh',
+      match_name: 'Trần Văn Anh', username: 'travan.anh', role: 'Bác sĩ',
+      branch: 'Phòng khám da liễu ABC', phone: '0901 234 567'
+    },
+    'hotline': {
+      code: 'NV-0087', full_name: 'Đỗ Thị Huệ', display_name: 'Đỗ Thị Huệ',
+      match_name: 'Đỗ Thị Huệ', username: 'dothi.hue', role: 'Hotline / Lễ tân',
+      branch: 'Phòng khám da liễu ABC', phone: '0908 112 334'
+    },
+    'ke-toan': {
+      code: '[demo] NV-0204', full_name: '[demo] Nguyễn Thu Trang', display_name: '[demo] Nguyễn Thu Trang',
+      match_name: '[demo] Nguyễn Thu Trang', username: 'nguyenthu.trang', role: 'Kế toán',
+      branch: 'Phòng khám da liễu ABC', phone: '0913 556 778'
+    },
+    'duoc-sy': {
+      code: '[demo] NV-0119', full_name: '[demo] Lê Hoàng Yến', display_name: '[demo] Lê Hoàng Yến',
+      match_name: '[demo] Lê Hoàng Yến', username: 'lehoang.yen', role: 'Dược sỹ',
+      branch: 'Nhà Thuốc ABC', phone: '0932 447 190'
+    },
+    'marketing': {
+      code: '[demo] NV-0166', full_name: '[demo] Phan Minh Khoa', display_name: '[demo] Phan Minh Khoa',
+      match_name: '[demo] Phan Minh Khoa', username: 'phanminh.khoa', role: 'Marketing',
+      branch: 'Phòng khám da liễu ABC', phone: '0977 310 542'
+    },
+    'admin': {
+      code: '[demo] NV-0003', full_name: '[demo] Trần Quốc Việt', display_name: '[demo] Trần Quốc Việt',
+      match_name: '[demo] Trần Quốc Việt', username: 'tranquoc.viet', role: 'Admin chi nhánh',
+      branch: 'Phòng khám da liễu ABC', phone: '0901 002 003'
+    }
   },
+
+  /* Alias cũ (Bác sĩ) — app.js ghi đè theo role đang mở. */
+  staff: null,
 
   /* Nguồn: form khách hàng (forms.md §1) — Họ tên* · Điện thoại · Ngày sinh ·
      Giới tính · Chi nhánh · Tỉnh/Thành phố · Xã/Phường · Địa chỉ */
@@ -79,7 +112,7 @@ window.GSV = {
     },
     {
       id: 'c5', ma_kh: 'KH-10270', full_name: 'Đỗ Minh Châu', phone: '0977 889 900',
-      dob: '03/02/1994', age: 32, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      dob: '27/11/1994', age: 32, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
       tinh: 'Thành phố Đà Nẵng', address: '27 Pasteur, Q.1',
       hang: '[demo] Bạc', nguon_kh: '[demo] Hotline',
       care_staff: 'Đỗ Thị Huệ', created_at: '11/03/2025',
@@ -103,19 +136,38 @@ window.GSV = {
       care_staff: 'Đỗ Thị Huệ', created_at: '20/11/2026',
       allergy: '', background: 'Chưa ghi nhận',
       concern: 'Khách mới — tư vấn liệu trình trẻ hoá'
+    },
+    {
+      id: 'c8', ma_kh: 'KH-10285', full_name: 'Trần Mỹ Duyên', phone: '0918 224 466',
+      dob: '29/11/1990', age: 35, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      tinh: 'Thành phố Hồ Chí Minh', address: '19 Trần Hưng Đạo, Q.5',
+      hang: '[demo] Mới', nguon_kh: '[demo] Hotline',
+      care_staff: 'Đỗ Thị Huệ', created_at: '22/11/2026',
+      allergy: '', background: 'Chưa ghi nhận',
+      concern: 'Tư vấn chăm sóc da mụn'
+    },
+    {
+      id: 'c9', ma_kh: 'KH-10286', full_name: 'Nguyễn Hải Đăng', phone: '0909 771 235',
+      dob: '26/11/1982', age: 44, gender: 'Nam', branch: 'Phòng khám da liễu ABC',
+      tinh: 'Thành phố Hồ Chí Minh', address: '64 Nguyễn Văn Cừ, Q.5',
+      hang: '[demo] Bạc', nguon_kh: '[demo] Giới thiệu',
+      care_staff: 'Đỗ Thị Huệ', created_at: '18/11/2026',
+      allergy: 'Cefalexin', background: 'Viêm da cơ địa',
+      concern: 'Viêm da cơ địa tái phát vùng tay'
     }
   ],
 
   /* S-23 — lịch hẹn khách đã đặt (nguồn: khách tự đặt / Hotline), lọc bác sĩ + ngày.
      `type` ∈ {Tư vấn, Điều trị} · `service` ∈ {Chăm sóc da, Làm đẹp} — enum thật.
+     `doctor`/`ktv`/`tele` — danh mục thật của form lịch hẹn (forms.md §2).
      KHÔNG có trạng thái: web 0 dòng nên chưa biết bộ giá trị (Q-04). */
   appointments: [
-    { id: 'a1', date: '27/11', time: '08:30', duration: '60 phút', customer: 'c1', type: 'Điều trị', service: 'Chăm sóc da', note: 'Liệu trình trị nám — buổi 3/6' },
-    { id: 'a2', date: '27/11', time: '09:30', duration: '30 phút', customer: 'c2', type: 'Tư vấn', service: 'Làm đẹp', note: 'Tư vấn liệu trình mụn' },
-    { id: 'a3', date: '27/11', time: '10:30', duration: '90 phút', customer: 'c4', type: 'Điều trị', service: 'Chăm sóc da', note: 'Điều trị rụng tóc — buổi 2/8' },
-    { id: 'a4', date: '27/11', time: '14:00', duration: '60 phút', customer: 'c5', type: 'Tư vấn', service: 'Chăm sóc da', note: 'Khách đang mang thai — tư vấn an toàn' },
-    { id: 'a5', date: '27/11', time: '15:30', duration: '120 phút', customer: 'c6', type: 'Điều trị', service: 'Làm đẹp', note: 'Laser sẹo rỗ — buổi 1/5' },
-    { id: 'a6', date: '28/11', time: '09:00', duration: '30 phút', customer: 'c7', type: 'Tư vấn', service: 'Làm đẹp', note: 'Khách mới' }
+    { id: 'a1', date: '27/11', time: '08:30', duration: '60 phút', customer: 'c1', type: 'Điều trị', service: 'Chăm sóc da', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', note: 'Liệu trình trị nám — buổi 3/6' },
+    { id: 'a2', date: '27/11', time: '09:30', duration: '30 phút', customer: 'c2', type: 'Tư vấn', service: 'Làm đẹp', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', note: 'Tư vấn liệu trình mụn' },
+    { id: 'a3', date: '27/11', time: '10:30', duration: '90 phút', customer: 'c4', type: 'Điều trị', service: 'Chăm sóc da', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', note: 'Điều trị rụng tóc — buổi 2/8' },
+    { id: 'a4', date: '27/11', time: '14:00', duration: '60 phút', customer: 'c5', type: 'Tư vấn', service: 'Chăm sóc da', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', note: 'Khách đang mang thai — tư vấn an toàn' },
+    { id: 'a5', date: '27/11', time: '15:30', duration: '120 phút', customer: 'c6', type: 'Điều trị', service: 'Làm đẹp', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', note: 'Laser sẹo rỗ — buổi 1/5' },
+    { id: 'a6', date: '28/11', time: '09:00', duration: '30 phút', customer: 'c7', type: 'Tư vấn', service: 'Làm đẹp', doctor: 'Vũ Thanh Bình', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', note: 'Khách mới' }
   ],
 
   /* S-30 — ca khám theo ngày của bác sĩ đăng nhập.
@@ -195,6 +247,7 @@ window.GSV = {
     { customer: 'c1', ma_don: 'DT-3108-006', date: '31/08/2026', item_count: 2, chan_doan: 'Da khô mất nước' },
     { customer: 'c2', ma_don: 'DT-2709-009', date: '05/09/2026', item_count: 3, chan_doan: 'Mụn viêm vùng hàm' },
     { customer: 'c3', ma_don: 'DT-2711-004', date: '27/11/2026', item_count: 3, chan_doan: 'Nếp nhăn động vùng trán — sau botulinum' },
+    { customer: 'c6', ma_don: 'DT-2711-008', date: '27/11/2026', item_count: 3, chan_doan: 'Sẹo rỗ sau laser — phục hồi da' },
     { customer: 'c7', ma_don: 'DT-2711-003', date: '27/11/2026', item_count: 2, chan_doan: 'Da khô mất nước — phục hồi hàng rào da' }
   ],
 
@@ -206,17 +259,116 @@ window.GSV = {
     { customer: 'c6', ma_phieu: 'PT-2711-016', created_at: '27/11/2026', total: 2500000, paid: 0, remaining: 2500000, status: 'Tạo mới' }
   ],
 
-  /* S-21h — CSKH & khiếu nại.
-     Loại chăm sóc ∈ {Chăm sóc, Điều trị}; trạng thái chăm sóc: web có cột nhưng
-     0 dòng → không hiện badge (gap-vs-ba.md §CSKH).
-     Khiếu nại: loại + trạng thái là enum thật. */
+  /* S-50 — dòng chờ thu. Nguồn cột: `/fin-pending` (screen-inventory §6).
+     `Loại` của phiếu thu: web 0 dòng → chưa xác định, không hiển thị.
+     Mỗi dòng = 1 dòng hàng (Tên hàng · ĐVT · SL · Đơn giá · Thành tiền · CK ·
+     Phải thu · Đã thu · Còn lại). */
+  dues: [
+    { id: 'd1', customer: 'c6', ma: 'PT-2711-016', ten_hang: '[demo] Laser sẹo rỗ — buổi 1/5', dvt: 'Gói', sl: 1, don_gia: 2500000, ck: 0, phai_thu: 2500000, da_thu: 0, con_lai: 2500000, nv_tu_van: 'Đỗ Thị Huệ', nv_ho_tro: 'Vũ Văn Hải' },
+    { id: 'd2', customer: 'c2', ma: 'PK-2711-013', ten_hang: 'Khám da liễu', dvt: 'Gói', sl: 1, don_gia: 350000, ck: 0, phai_thu: 350000, da_thu: 0, con_lai: 350000, nv_tu_van: 'Đỗ Thị Huệ', nv_ho_tro: 'Trần Văn Anh' },
+    { id: 'd3', customer: 'c1', ma: 'PT-3108-104', ten_hang: '[demo] Liệu trình trị nám 6 buổi', dvt: 'Gói', sl: 1, don_gia: 2500000, ck: 0, phai_thu: 2500000, da_thu: 1500000, con_lai: 1000000, nv_tu_van: 'Đỗ Thị Huệ', nv_ho_tro: 'Trần Văn Anh' },
+    { id: 'd4', customer: 'c5', ma: 'PK-2711-015', ten_hang: 'Khám thẩm mỹ', dvt: 'Gói', sl: 1, don_gia: 500000, ck: 0, phai_thu: 500000, da_thu: 200000, con_lai: 300000, nv_tu_van: 'Đỗ Thị Huệ', nv_ho_tro: 'Vũ Văn Hải' },
+    { id: 'd5', customer: 'c7', ma: 'PT-2711-024', ten_hang: '[demo] Kem phục hồi hàng rào da', dvt: 'Hộp', sl: 1, don_gia: 450000, ck: 0, phai_thu: 450000, da_thu: 0, con_lai: 450000, nv_tu_van: 'Đỗ Thị Huệ', nv_ho_tro: 'Vũ Văn Hải' }
+  ],
+
+  /* S-13 — cảnh báo tồn kho. Nguồn: dashboard `/home` + `/inv-out-of-stock` (chưa khảo sát).
+     Chỉ có: tên hàng · mã · đơn vị · nhóm · trạng thái (Hết hàng / Sắp hết hàng).
+     Số tồn thực tế chưa khảo sát (XĐ-25) → không hiển thị.
+     `dvt` ngoài 2 giá trị thật (Gói · Hộp) và tên hàng là [demo]. */
+  inventory: [
+    { ten: '[demo] Kem chống nắng Skinpro SPF50+', ma: 'MP-0021', dvt: 'Hộp', nhom: 'Mỹ phẩm', status: 'Hết hàng' },
+    { ten: '[demo] Sữa rửa mặt Cetaphil Gentle', ma: 'MP-0014', dvt: 'Hộp', nhom: 'Mỹ phẩm', status: 'Hết hàng' },
+    { ten: '[demo] Tretinoin 0.025% 15g', ma: 'TH-0102', dvt: '[demo] Tuýp', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Hydroquinone 4% 15g', ma: 'TH-0103', dvt: '[demo] Tuýp', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Azelaic acid 20% 30g', ma: 'TH-0111', dvt: '[demo] Tuýp', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Clindamycin 1% 30ml', ma: 'TH-0117', dvt: '[demo] Lọ', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Minoxidil 5% 60ml', ma: 'TH-0124', dvt: '[demo] Lọ', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Serum Vitamin C 15%', ma: 'MP-0033', dvt: '[demo] Lọ', nhom: 'Mỹ phẩm', status: 'Hết hàng' },
+    { ten: '[demo] Kem dưỡng phục hồi B5', ma: 'MP-0041', dvt: 'Hộp', nhom: 'Mỹ phẩm', status: 'Hết hàng' },
+    { ten: '[demo] Mặt nạ HA cấp ẩm', ma: 'MP-0047', dvt: 'Gói', nhom: 'Mỹ phẩm', status: 'Hết hàng' },
+    { ten: '[demo] Botulinum 100U', ma: 'TH-0150', dvt: '[demo] Lọ', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Filler HA 1ml', ma: 'TH-0156', dvt: 'Hộp', nhom: 'Thuốc', status: 'Hết hàng' },
+    { ten: '[demo] Kem chống nắng Skinpro SPF30', ma: 'MP-0019', dvt: 'Hộp', nhom: 'Mỹ phẩm', status: 'Sắp hết hàng' },
+    { ten: '[demo] Dung dịch sát khuẩn da', ma: 'MP-0052', dvt: '[demo] Lọ', nhom: 'Mỹ phẩm', status: 'Sắp hết hàng' }
+  ],
+
+  /* S-40 — worklist 5 loại việc (gộp 5 danh sách rời của web: modules.md §M-S5).
+     Nguồn cột mẫu: `/customer-care/reminder` (screen-inventory §9, 18 cột).
+     `due` là ngày cần xử lý; nhóm Quá hạn / Hôm nay suy ra từ `due` so với hôm nay.
+     Trạng thái việc chăm sóc: web có cột nhưng 0 dòng → không đặt enum, không badge. */
+  careTypes: ['Nhắc hẹn', 'Chăm sóc sau điều trị', 'Khách hẹn không đến', 'Sinh nhật', 'Khiếu nại'],
+  careWorklist: [
+    { id: 'w1', loai: 'Nhắc hẹn', customer: 'c1', due: '27/11/2026', time: '08:30', handler: 'Đỗ Thị Huệ', note: 'Nhắc buổi trị nám 3/6 lúc 08:30' },
+    { id: 'w2', loai: 'Nhắc hẹn', customer: 'c4', due: '26/11/2026', time: '10:30', handler: 'Đỗ Thị Huệ', note: 'Nhắc tái khám rụng tóc' },
+    { id: 'w3', loai: 'Chăm sóc sau điều trị', customer: 'c6', due: '27/11/2026', time: '', handler: 'Đỗ Thị Huệ', note: 'Gọi hỏi tình trạng sau laser 1 ngày' },
+    { id: 'w4', loai: 'Chăm sóc sau điều trị', customer: 'c3', due: '26/11/2026', time: '', handler: 'Đỗ Thị Huệ', note: 'Hỏi phản ứng sau tiêm botulinum' },
+    { id: 'w5', loai: 'Khách hẹn không đến', customer: 'c2', due: '25/11/2026', time: '09:30', handler: 'Đỗ Thị Huệ', note: 'Khách báo bận, hẹn lại qua Hotline' },
+    { id: 'w6', loai: 'Sinh nhật', customer: 'c5', due: '27/11/2026', time: '', handler: 'Đỗ Thị Huệ', note: 'Chúc mừng sinh nhật, tặng voucher chăm sóc' },
+    { id: 'w7', loai: 'Khiếu nại', customer: 'c1', due: '27/11/2026', time: '', handler: 'Đỗ Thị Huệ', note: 'Phản hồi khiếu nại chờ lấy thuốc' },
+    { id: 'w8', loai: 'Khiếu nại', customer: 'c6', due: '24/11/2026', time: '', handler: 'Đỗ Thị Huệ', note: 'Xác nhận khách đã hài lòng sau xử lý' }
+  ],
+
+  /* S-44 — chăm sóc sau điều trị. Nguồn `/care` (screen-inventory §10).
+     `loai` ∈ {Chăm sóc, Điều trị} — enum thật; `treatment_date` = ngày điều trị. */
+  afterCare: [
+    { customer: 'c6', loai: 'Chăm sóc', treatment_date: '27/11/2026', service: 'Làm đẹp', note: 'Sau laser sẹo rỗ — buổi 1/5' },
+    { customer: 'c3', loai: 'Chăm sóc', treatment_date: '27/11/2026', service: 'Chăm sóc da', note: 'Sau tiêm botulinum vùng trán' },
+    { customer: 'c1', loai: 'Điều trị', treatment_date: '27/11/2026', service: 'Chăm sóc da', note: 'Buổi trị nám 3/6' },
+    { customer: 'c6', loai: 'Chăm sóc', treatment_date: '22/11/2026', service: 'Làm đẹp', note: 'Sau laser buổi trước — kiểm tra phục hồi' },
+    { customer: 'c2', loai: 'Điều trị', treatment_date: '05/09/2026', service: 'Chăm sóc da', note: 'Theo dõi mụn viêm sau liệu trình' }
+  ],
+
+  /* S-46 — khách hẹn không đến. Nguồn `/customer-care/missed-appointment`
+     (screen-inventory §11, 18 cột giống Nhắc hẹn). Nguồn dữ liệu "không đến"
+     còn `[?]` Q-49 → chỉ dựng các cột đọc được từ danh sách mẫu. */
+  noShows: [
+    { customer: 'c2', date: '25/11/2026', time: '09:30', type: 'Tư vấn', service: 'Làm đẹp', handler: 'Đỗ Thị Huệ', note: 'Khách báo bận, hẹn lại qua Hotline' },
+    { customer: 'c6', date: '24/11/2026', time: '15:30', type: 'Điều trị', service: 'Làm đẹp', handler: 'Đỗ Thị Huệ', note: 'Không đến, gọi 2 lần không nghe máy' }
+  ],
+
+  /* S-21h / S-42 / S-43 — khiếu nại. Nguồn `/complain` (screen-inventory §13):
+     `#`, Trạng thái, Khách hàng, Mã KH, Điện thoại, Giới tính, Loại,
+     Nội dung khiếu nại, Nội dung xử lý, Ngày xử lý, Người xử lý. */
+  complaints: [
+    {
+      id: 'k1', customer: 'c1', loai: 'Dịch vụ', status: 'Đang xử lý',
+      content: 'Chờ lấy thuốc quá lâu vào giờ cao điểm',
+      process_content: 'Đã xin lỗi khách, bố trí thêm 1 quầy cấp thuốc giờ cao điểm. Hẹn phản hồi trước 28/11.',
+      process_date: '20/11/2026', handler: 'Đỗ Thị Huệ'
+    },
+    {
+      id: 'k2', customer: 'c6', loai: 'Nhân viên', status: 'Đã xử lý',
+      content: 'KTV chưa dặn kỹ chăm sóc sau laser',
+      process_content: 'Đã nhắc KTV, bổ sung checklist dặn dò sau điều trị. Khách xác nhận hài lòng.',
+      process_date: '24/11/2026', handler: 'Đỗ Thị Huệ'
+    },
+    {
+      id: 'k3', customer: 'c3', loai: 'Thuốc', status: 'Chưa xử lý',
+      content: 'Kem bôi bị kích ứng, đỏ vùng má',
+      process_content: '', process_date: '', handler: ''
+    },
+    {
+      id: 'k4', customer: 'c5', loai: 'Khác', status: 'Chưa xử lý',
+      content: 'Muốn đổi giờ hẹn nhưng tổng đài không nghe máy',
+      process_content: '', process_date: '', handler: ''
+    }
+  ],
+  complaintTypes: ['Dịch vụ', 'Nhân viên', 'Thuốc', 'Khác'],
+  complaintStatuses: ['Chưa xử lý', 'Đang xử lý', 'Đã xử lý'],
+
+  /* S-22 — danh mục Tỉnh/Thành phố lấy từ enums.md (34 đơn vị sau sáp nhập). */
+  provinces: [
+    'Thành phố Hà Nội', 'Tỉnh Cao Bằng', 'Tuyên Quang', 'Điện Biên', 'Lai Châu', 'Sơn La',
+    'Lào Cai', 'Thái Nguyên', 'Lạng Sơn', 'Quảng Ninh', 'Bắc Ninh', 'Phú Thọ', 'Hải Phòng',
+    'Hưng Yên', 'Ninh Bình', 'Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế',
+    'Đà Nẵng', 'Quảng Ngãi', 'Gia Lai', 'Khánh Hòa', 'Đắk Lắk', 'Lâm Đồng', 'Đồng Nai',
+    'TP Hồ Chí Minh', 'Tây Ninh', 'Đồng Tháp', 'Vĩnh Long', 'An Giang', 'Cần Thơ', 'Cà Mau'
+  ],
+
+  /* S-21h — việc chăm sóc đã giao cho từng khách (dùng cho tab CSKH của hồ sơ) */
   careTasks: [
     { customer: 'c6', loai: 'Chăm sóc', care_date: '29/11/2026', handler: 'Đỗ Thị Huệ', note: 'Gọi hỏi tình trạng sau laser 2 ngày' },
     { customer: 'c1', loai: 'Chăm sóc', care_date: '02/12/2026', handler: 'Đỗ Thị Huệ', note: 'Nhắc buổi trị nám 4/6' }
-  ],
-  complaints: [
-    { customer: 'c1', loai: 'Dịch vụ', status: 'Đang xử lý', content: 'Chờ lấy thuốc quá lâu vào giờ cao điểm', process_date: '20/11/2026', handler: 'Đỗ Thị Huệ' },
-    { customer: 'c6', loai: 'Nhân viên', status: 'Đã xử lý', content: 'KTV chưa dặn kỹ chăm sóc sau laser', process_date: '24/11/2026', handler: 'Đỗ Thị Huệ' }
   ],
 
   /* S-62 — cài đặt thông báo push Staff */
@@ -227,3 +379,6 @@ window.GSV = {
     { key: 'stock', label: 'Cảnh báo tồn kho (Thuốc · Mỹ phẩm)', on: false }
   ]
 };
+
+/* Bác sĩ là mặc định khi chưa chọn role (app.js ghi đè theo `?role=`). */
+window.GSV.staff = window.GSV.staffByRole['bac-si'];

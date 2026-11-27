@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSV Staff App · Wireframe · Chọn vai trò</title>
+<link rel="stylesheet" href="picker.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="picker-head">
+    <span class="picker-eyebrow">GSV Staff App · Wireframe v2</span>
+    <h1>Chọn vai trò để mở wireframe</h1>
+    <p>Mỗi vai trò có bộ tab và màn riêng theo sitemap bản 4. Chạm <b>Mở wireframe</b> để thao tác luồng thật trên khung 375×812; <b>Xem board</b> để xem toàn bộ màn của vai trò đó trên một trang.</p>
+    <p>Toàn bộ tên, số điện thoại và số liệu là <b>dữ liệu demo giả</b> — không phải khách thật, không phải số liệu vận hành.</p>
+  </header>
+
+  <main class="role-grid" id="roles" aria-label="Danh sách vai trò"></main>
+
+  <footer class="picker-foot">
+    <h2>Quy ước khi review</h2>
+    <ul>
+      <li><b>Tab</b> = điều hướng màn (chữ + gạch chân 2px). <b>Chip</b> = lọc trạng thái trong màn (pill nhỏ). Hai thứ khác nhau, không thay thế nhau.</li>
+      <li>Mỗi màn có đúng 1 tab đang chọn; màn ngoài tab (link chéo) không tô tab nào.</li>
+      <li>Ô chưa có dữ liệu thật ghi <code>[?]</code> hoặc <code>Chờ dữ liệu</code> kèm mã câu hỏi — không hiện số 0 giả.</li>
+      <li>Deep link: <code>app.html?role=&lt;id&gt;#S-31</code> · board: <code>app.html?role=&lt;id&gt;&amp;board=1</code></li>
+    </ul>
+  </footer>
+
+</div>
+
+<script src="roles.js"></script>
+<script>
+(function () {
+  var ROLES = window.ROLES, ORDER = window.ROLE_ORDER;
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  var grid = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>';
+
+  document.getElementById('roles').innerHTML = ORDER.map(function (id, i) {
+    var r = ROLES[id];
+    var tabs = r.tabs.map(function (t) { return '<span>' + t.label + '</span>'; }).join('');
+    return '<article class="role-card">' +
+      '<div class="role-card__top">' +
+        '<span class="role-card__num">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<div class="role-card__id">' +
+          '<h2 class="role-card__name">' + r.label + '</h2>' +
+          '<div class="role-card__meta">' + r.count.tabs + ' tab · ' + r.count.screens + ' màn · ' + r.count.roles + ' mã</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="role-card__tagline">' + r.tagline + '</p>' +
+      '<div class="role-card__task"><b>Việc chính</b>' + r.mainTask + '</div>' +
+      '<div class="role-card__tabs">' + tabs + '</div>' +
+      '<div class="role-card__actions">' +
+        '<a class="btn-enter" href="app.html?role=' + id + '">Mở wireframe ' + arrow + '</a>' +
+        '<a class="btn-board" href="app.html?role=' + id + '&amp;board=1">' + grid + ' Xem board</a>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

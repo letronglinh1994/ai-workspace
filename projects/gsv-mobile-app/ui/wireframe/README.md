@@ -2,61 +2,57 @@
 
 Wireframe **bấm được** để duyệt luồng / thông tin / thao tác của App Nội bộ. Đây **không** phải bản bàn giao dev và **không** thay Gate 3/4 của Figma — nhưng mọi thứ nó đo được (contrast, target chạm, link chết, màn mồ côi) thì đo bằng trình duyệt thật.
 
-Lô này: **Bác sĩ · 4 tab · 13 màn thật**.
+Lô này: **6 vai trò · 89 màn thật** theo `ux/sitemap-by-role.md` (bản 4) — Bác sĩ 13 · Hotline 21 · Kế toán 14 · Dược sỹ 7 · Marketing 14 · Admin 20.
 
 ## Mở
 
 ```bash
-# 1 màn tương tác — chạm để đi đúng luồng
-open projects/gsv-mobile-app/ui/wireframe/bac-si.html
+# 0) chọn vai trò (màn này nằm NGOÀI app shell — không status bar, không dock)
+open projects/gsv-mobile-app/ui/wireframe/index.html
 
-# board — cả 13 màn trên 1 trang để review
-open "projects/gsv-mobile-app/ui/wireframe/bac-si.html?board=1"
+# 1) 1 màn tương tác của 1 vai trò — chạm để đi đúng luồng
+open "projects/gsv-mobile-app/ui/wireframe/app.html?role=hotline"
+
+# board — cả bộ màn của vai trò trên 1 trang để review
+open "projects/gsv-mobile-app/ui/wireframe/app.html?role=admin&board=1"
 ```
 
-Không build, không CDN, không mạng. Deep link: `#S-10` `#S-23` `#S-30` `#S-31` `#S-32` `#S-33` `#S-34` `#S-20` `#S-21a`…`#S-21h` `#S-60` `#S-61` `#S-62` `#S-63`.
+Không build, không CDN, không mạng. `bac-si.html` cũ chỉ còn **redirect** sang `app.html?role=bac-si` (giữ hash) để deep link cũ không chết.
 
-`preview.png` = ảnh chụp board 1260px (Edge headless).
+Deep link theo màn: `app.html?role=<id>#S-40` · đổi vai trò ngay trong trang: `#role:<id>`.
+Mã vai trò: `bac-si` · `hotline` · `ke-toan` · `duoc-sy` · `marketing` · `admin`.
+
+`preview/` = ảnh chụp review (Edge headless): `picker.png`, `board-<role>.png` ×6, `screen-S-40/50/31.png`. Chụp lại bằng `python3 …/screenshot.py`.
 
 ## Kiến trúc
 
 | File | Vai trò |
 |---|---|
-| `vendor/daisyui.css` | **DaisyUI 5.8.3** (MIT, 1.13 MB, CSS thuần — không cần Tailwind). Vendored, không CDN. |
-| `app.css` | Theme map về token DS (nền trắng + elevation nhẹ, **primary = ink đen**, radius 8/12) + 6 khung tự viết + micro-utility. |
-| `app.js` | Router hash + render 13 màn + action (bắt đầu/hoàn tất khám, thêm–xoá thuốc, lưu đơn, filter theo trạng thái khám, chọn ngày, đăng xuất, validate mật khẩu). |
-| `demo-data.js` | Dữ liệu demo (tên/SĐT giả) — enum lấy từ web thật, giá trị bịa gắn `[demo]`. Xem `DATA-SOURCES.md`. |
-| `DATA-SOURCES.md` | Bảng truy vết **màn/trường → nguồn** (file:dòng trong `research/web-system/`), danh sách giá trị `[demo]`, và chỗ **không** hiển thị vì web chưa xác định (Q-04, Q-51). |
-| `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. |
-| `audit-wireframe.py` | Chạy Edge headless → đọc JSON → chấm ngưỡng → PASS/FAIL. |
-| `bac-si.html` | Shell: 2 thẻ CSS + 3 thẻ JS + `#app`. |
-| `_selftest.html` | Test thao tác thật trong trình duyệt (Bắt đầu khám → Hoàn tất khám → filter S-30 → chọn khách → empty state). Mở bằng Edge/Chrome, đọc 15 dòng PASS/FAIL. |
+| `vendor/daisyui.css` | **DaisyUI 5.8.3** (MIT, CSS thuần — không cần Tailwind). Vendored, không CDN. |
+| `app.css` | Theme map về token DS (nền trắng + elevation nhẹ, **primary = ink đen**, radius 8/12) + 6 khung tự viết + micro-utility + `.pagebar`. |
+| `roles.js` | **Nguồn cấu hình vai trò**: tab bottom nav → tab con → màn, 3 khối Trang chủ §0b, quyền ghi (`can`), `count`, `outside`, `cross`; helper `roleScreens` / `roleCross` / `roleAllScreens` / `roleLocate`. Đổi tab/màn ở đây là dock, subnav, board, màn chọn vai trò và audit đổi theo. |
+| `app.js` | Router hash + render 30 mã màn (role-aware: dock/subnav/home theo `roles.js`, chặn màn ngoài quyền) + action (bắt đầu/hoàn tất khám, kê đơn, lọc trạng thái, thu tiền, ghi kết quả CSKH…). |
+| `demo-data.js` | Dữ liệu demo 6 vai trò (`staffByRole`, `dues`, `inventory`, `careWorklist`, `afterCare`, `noShows`, `complaints`…). Tên/SĐT giả; enum lấy từ web thật; giá trị bịa gắn `[demo]`. |
+| `DATA-SOURCES.md` | Bảng truy vết **màn/trường → nguồn** (file:dòng trong `research/web-system/`), danh sách `[demo]`, chỗ **không** hiển thị vì web chưa xác định. |
+| `index.html` + `picker.css` | Màn chọn vai trò (ngoài shell): card có tagline, việc chính ≤ 3 chạm, số tab/màn/mã, chip tab, nút Mở wireframe / Xem board. |
+| `app.html` | Shell: `#pagebar` (đổi vai trò, xem board) + `#app`; nạp `roles.js` → `demo-data.js` → `app.js` → `audit.js`. |
+| `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. Ngưỡng lấy từ `roles.js` (số tab, số màn, frame link chéo). |
+| `audit-wireframe.py` | Chạy Edge headless cho **6 vai trò** → đọc JSON → chấm ngưỡng → bảng tổng hợp PASS/FAIL. `--role <id>` để chạy lẻ. |
+| `screenshot.py` | Chụp picker + board 6 vai trò + 3 màn lẻ, tự cắt phần nền trắng đệm ở cuối ảnh board. |
+| `_selftest.html` | 37 bước test thao tác thật: cấu hình 6 vai trò, luồng Bác sĩ (khám → hoàn tất → hồ sơ), đổi vai trò bằng hash, luồng Hotline (CSKH → thu tiền), router chặn màn ngoài quyền. |
 | `_v1/` | Kit v1 viết tay 18 component (giữ để đối chứng, không dùng nữa). |
 
-### DaisyUI lo gì, tự viết gì
+### Màn chọn vai trò nằm ngoài app shell
 
-DaisyUI 5 **không có** `btm-nav` (bản 5 đổi thành `dock`), và bản CSS thuần **không kèm utility của Tailwind** (`.flex`, `.w-10`… không tồn tại) — nên `app.css` khai báo đúng 17 micro-utility mà shell dùng.
-
-| DaisyUI (14) | Tự viết trong `app.css` (6 khung + phụ) |
-|---|---|
-| `btn` · `btn-primary` · `btn-ghost` · `btn-circle` | `.screen` 375×812 |
-| `badge` + `badge-soft-*` (5 màu trạng thái) | `.statusbar` |
-| `tabs` / `tab` / `tab-active` (override thành tab gạch chân) | `.appbar` |
-| `dock` / `dock-active` (bottom nav) | `.row` (list row 2 dòng + avatar + meta + badge) |
-| `avatar` / `avatar-placeholder` | `.empty` (3 dòng: title · desc · CTA) |
-| `input` · `select` · `textarea` · `toggle` | `.datestrip` (7 ngày) |
-| `alert` / `alert-soft` · `alert-warning` | `.quick` (4 shortcut) |
-| `progress` · `modal` / `modal-bottom` · `toast` | `.kpi` · `.kv`/`.dl` |
-
-Tỉ lệ: **~60% phần tử là class DaisyUI**, 6 khung còn lại không thư viện nào có sẵn cho app nội bộ mobile.
+`index.html` không có status bar, không dock, không khung 375×812 — nó là trang chọn, không phải màn của app. Chọn xong mới vào `app.html?role=<id>` (mặc định `S-10`). Nhờ vậy "1 màn đúng 1 dock active" vẫn đúng 100%, không phải thêm màn giả vào sitemap.
 
 ### Tab ≠ Chip — hai vai trò khác nhau
 
 | | Tab (`.tabs--line`) | Chip (`.chip`) |
 |---|---|---|
-| Việc | **Điều hướng màn** trong 1 màn cha (3 tab con của `Khám bệnh`, 8 tab hồ sơ ở `S-21`) | **Lọc dữ liệu** trong 1 màn (trạng thái khám ở `S-30`) |
-| Hình | Chỉ chữ + **gạch chân 2px** dưới tab đang chọn | Pill nhỏ, viền 1px; chip đang chọn = nền ink-soft + viền ink |
-| Số lượng | Nhiều (8) → cuộn ngang, lăn chuột dọc cũng cuộn, không lộ scrollbar | Ít (3) → **xuống dòng**, không phải cuộn |
+| Việc | **Điều hướng màn** trong 1 màn cha (tab con của `Khám bệnh`, 8 tab hồ sơ ở `S-21`) | **Lọc dữ liệu** trong 1 màn (trạng thái khám ở `S-30`, loại việc ở `S-40`) |
+| Hình | Chỉ chữ + **gạch chân 2px** dưới tab đang chọn | Pill nhỏ 12px, viền 1px; chip đang chọn = nền ink-soft + viền ink |
+| Số lượng | Nhiều (8) → cuộn ngang 1 hàng, lăn chuột dọc cũng cuộn, không lộ scrollbar | Ít → **xuống dòng**, không bắt người dùng cuộn |
 | Bàn phím/screen reader | `role="tab"` + `aria-selected` | `aria-pressed` |
 
 Không dùng chip cho điều hướng màn và không dùng tab cho filter — dễ đọc nhầm luồng.
@@ -64,60 +60,64 @@ Không dùng chip cho điều hướng màn và không dùng tab cho filter — 
 ## Kiểm nhất quán
 
 ```bash
-python3 projects/gsv-mobile-app/ui/wireframe/audit-wireframe.py
+python3 projects/gsv-mobile-app/ui/wireframe/audit-wireframe.py            # cả 6 vai trò
+python3 projects/gsv-mobile-app/ui/wireframe/audit-wireframe.py --role admin
 ```
 
-Đo bằng computed style thật trong Edge headless (`?board=1&audit=1`), không đoán từ source:
+Đo bằng computed style thật trong Edge headless (`app.html?role=<id>&board=1&audit=1`), không đoán từ source:
 
-| Kiểm | Ngưỡng | Kết quả hiện tại |
-|---|---|---|
-| Đủ màn, không màn thừa | 13 | 13/13 |
-| Dock: 4 item + đúng 1 active mỗi màn | tuyệt đối | 13/13 |
-| Inline `style=` / mã màu thô trong DOM | 0 | 0 · 0 |
-| Chữ placeholder (`Label`, `Text`, `Lorem`…) | 0 | 0 |
-| Contrast chữ/nền (mọi cặp, không chỉ 7 màu) | ≥ 4.5:1 (chữ lớn ≥ 3:1) | **397 cặp · 0 vi phạm** |
-| Target chạm (nút, tab, dock, chip, input, select, toggle) | ≥ 40×40 | **114 target · 0 dưới 40** |
-| `href="#S-xx"` trỏ màn tồn tại | 0 chết | **115 link · 0 chết** |
-| Màn mồ côi (BFS từ `S-10`, tính cả `data-next`) | 0 | 0 |
-| Cỡ chữ dùng thật trong DOM | ∈ {12,14,16,18,24} | {12,14,16,18} |
-| Bán kính trong `app.css` | ∈ {0,8,12,16,24,999} | đạt |
+| Vai trò | Màn | Dock | Contrast (cặp/vi phạm) | Target (đo/dưới 40) | Link | Chết | Mồ côi |
+|---|---|---|---|---|---|---|---|
+| Bác sĩ | 13/13 | 4 | 414/0 | 132/0 | 130 | 0 | 0 |
+| Hotline / Lễ tân | 21/21 | 5 | 737/0 | 249/0 | 253 | 0 | 0 |
+| Kế toán | 14/14 | 4 | 434/0 | 129/0 | 130 | 0 | 0 |
+| Dược sỹ | 7/7 | 3 | 187/0 | 57/0 | 54 | 0 | 0 |
+| Marketing | 14/14 | 4 | 454/0 | 152/0 | 161 | 0 | 0 |
+| Admin chi nhánh | 20/20 | 4 | 651/0 | 197/0 | 214 | 0 | 0 |
 
-Lần chạy gần nhất: **PASS — 0 lỗi, 0 cảnh báo**.
+Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp số render · mỗi màn đúng số dock item và **đúng 1 dock active** (0 nếu màn ngoài tab) · mỗi dải tab con đúng 1 tab đang chọn · 0 inline style, 0 mã màu thô trong DOM · 0 chữ placeholder · màn frame link chéo phải render (Dược sỹ `S-21`) · cỡ chữ trong DOM ∈ {12,14,16,18,24}.
+
+Lần chạy gần nhất: **PASS — 6 vai trò · 89 màn · 0 lỗi, 0 cảnh báo**.
+
+Selftest: mở `_selftest.html` bằng Edge/Chrome → **ALL PASS / 37 bước**.
 
 Vì sao không dùng PrebuiltUI: xem `decisions.md` 2026-11-27 — MIT nhưng 0 primitive app mobile, nút 38–40px < 40, màu indigo + shadow lệch master Figma. Bằng chứng đo: `_v1/_test-prebuiltui.html`.
 
-## Đã dựng (Bác sĩ)
+## Đã dựng theo vai trò
 
-| Mã | Màn | Điểm chính |
+| Vai trò | Tab | Màn |
 |---|---|---|
-| `S-10` | Trang chủ | 3 khối ① KPI ② shortcut ③ section; thẻ `Đơn chờ kê` **không hiện** (XĐ-22 chưa có màn nguồn) |
-| `S-23` | Lịch khám (tab con mặc định) | dải 7 ngày + empty state; chạm 1 lịch hẹn → `S-31` thẳng (QĐ-5); không có nút Đặt lịch |
-| `S-30` | DS chờ khám | 1 màn + 3 filter theo `Trạng thái khám` thật (`Chưa thực hiện`/`Đã thực hiện`/`Hủy bỏ`, kèm số ca); entry `S-33` Bệnh án ở app bar |
-| `S-31` | Ca khám | `Bắt đầu khám` → nhập `Chẩn đoán`/`Kết luận` → `Hoàn tất khám` (đặt `Đã thực hiện`); cảnh báo dị ứng/bệnh nền; khối "Chờ dữ liệu" cho 5 nhóm nội dung khám + ICD-10 (Q-51). Hệ thống **không có** trạng thái "Đang khám" |
-| `S-32` | Kê đơn | sửa số lượng/cách dùng, thêm–xoá thuốc, lưu nháp, `Lưu đơn` → `S-34` |
-| `S-33` | Bệnh án | tra cứu + lọc 7/30 ngày; chỉ phần có trường |
-| `S-34` | Đơn đã kê | tab con `Đơn thuốc`; chạm 1 đơn → `S-21e` (link chéo, không có màn chi tiết riêng) |
-| `S-20` | Khách hàng | search theo tên/SĐT/mã + empty; dòng chỉ `full_name` + `phone`; không có nút `+` (bác sĩ không có `S-22`) |
-| `S-21` | Hồ sơ khách hàng | 8 tab trong màn `S-21a…h` (cuộn ngang, tự kéo tab active vào giữa); mỗi tab lọc đúng dữ liệu của khách đang mở, có empty state riêng; `Kê đơn` chỉ ở tab Đơn thuốc |
-| `S-60` | Tài khoản | hồ sơ nhân viên + 3 màn con + đăng xuất (modal xác nhận) |
-| `S-61` | Đổi mật khẩu | validate 8 ký tự + khớp nhập lại |
-| `S-62` | Cài đặt | toggle thông báo (cả hàng là nhãn → vùng chạm 44), ngôn ngữ, bảo mật |
-| `S-63` | Trợ giúp & phiên bản | hotline, phiên bản, gửi phản hồi |
+| **Bác sĩ** | Trang chủ · Khám bệnh · Khách hàng · Tài khoản | `S-10` `S-23` `S-30` `S-31` `S-32` `S-33` `S-34` `S-20` `S-21(a–h)` `S-60`–`S-63` |
+| **Hotline / Lễ tân** | Trang chủ · Khách hàng · CSKH · Thu phí · Tài khoản | `S-10` `S-20` `S-21` `S-22` `S-23` `S-24` `S-25` `S-40`–`S-46` `S-50` `S-51` `S-52` `S-60`–`S-63` |
+| **Kế toán** | Trang chủ · Thu phí · Khách hàng · Tài khoản | `S-10` `S-50` `S-51` `S-52` `S-15` `S-20` `S-21` `S-22` `S-23` `S-25` `S-60`–`S-63` |
+| **Dược sỹ** | Trang chủ · Kho · Tài khoản | `S-10` `S-13` `S-34` `S-60`–`S-63` + frame link chéo `S-21` (không đếm vào 7 màn) |
+| **Marketing** | Trang chủ · CSKH · Khách hàng · Tài khoản | `S-10` `S-40`–`S-46` `S-20` `S-21` `S-60`–`S-63` |
+| **Admin chi nhánh** | Trang chủ · Vận hành · CSKH · Tài khoản | `S-10` `S-20` `S-21` `S-23` `S-25` `S-50` `S-15` `S-40`–`S-46` `S-60`–`S-63` + `S-13` (ngoài tab, vào từ Trang chủ) |
 
-Dữ liệu trong màn là **dữ liệu mẫu**, không phải khách thật. Nguồn từng giá trị: `DATA-SOURCES.md`.
+Phân loại đếm (theo sitemap §Quy ước):
 
-### Dữ liệu theo nghiệp vụ làm đẹp (v2.1)
+- **Màn của vai trò** = tab + tab con + **màn ngoài tab** (Admin `S-13`: vào từ section trên `S-10`, không tô tab nào) → **đếm**.
+- **Frame link chéo** (Dược sỹ `S-21`) = dùng chung, **không đếm** vào số màn của vai trò nhưng vẫn phải render và vẫn audit.
+- Tab thứ 3 là `Khách hàng` ở mọi vai trò **có** tab đó; Hotline đặt `Khách hàng` ở tab 2 và Dược sỹ không có tab `Khách hàng` — theo đúng sitemap, không thêm tab để đủ số.
 
-- Khách: nám má, mụn viêm + sẹo mụn, nếp nhăn động vùng trán, rụng tóc vùng đỉnh, sẹo rỗ, da xỉn màu (khách mang thai), khách mới.
-- Dịch vụ chỉ dùng 2 giá trị web thật: `Chăm sóc da` · `Làm đẹp`.
-- Thuốc trong đơn là thuốc bôi/điều trị da liễu `[demo]` (Tretinoin, Hydroquinone, Azelaic acid, Clindamycin, Minoxidil, Vitamin C).
-- `Mục khám` dùng đúng 6 giá trị enum; trạng thái khám dùng đúng 3 giá trị enum.
+### Trang chủ `S-10` — đúng 3 khối ①②③
+
+① KPI của chính vai trò (ẩn thẻ khi nguồn trả `null` — không hiện số 0 giả) · ② shortcut (tối đa 4) · ③ section nghiệp vụ. Marketing `S-10` chỉ có ③ vì §0b không định nghĩa KPI cho vai trò này.
+
+### Dữ liệu demo
+
+- Dữ liệu mẫu theo nghiệp vụ làm đẹp: nám, mụn viêm + sẹo, nếp nhăn động, rụng tóc, sẹo rỗ, da xỉn màu (khách mang thai), khách mới.
+- Dịch vụ dùng đúng 2 giá trị web thật: `Chăm sóc da` · `Làm đẹp`; `Mục khám` 6 giá trị; trạng thái khám 3 giá trị enum.
+- 5 loại việc CSKH = 5 màn web: Nhắc hẹn · Chăm sóc sau điều trị · Khách hẹn không đến · Sinh nhật · Khiếu nại.
 - **Không hiện** badge trạng thái lịch hẹn (Q-04) và badge trạng thái việc chăm sóc — web có cột nhưng 0 dòng.
+- Không có PII thật; mọi số liệu là demo, không phải số vận hành.
 
-## Chưa làm
+## Chưa làm / đang chờ dữ liệu
 
-- **5 role còn lại**: Hotline 29 · Kế toán 22 · Dược sỹ 7 · Marketing 22 · Admin 28 (mã).
-- State `loading` / `error` mới có ở một số màn (S-23 empty, S-20 empty); chưa rải đủ 4 state.
+- `S-64` (Admin) chưa có thực thể dữ liệu (XĐ-32 · Q-97) → màn chỉ dựng phần "chờ chốt".
+- `S-15` Doanh thu tạm tính thiếu nguồn `/report/fin` (Q-21) → không hiện số.
+- `S-51` thiếu form phiếu thu + danh mục `Hình thức thu` (Q-14) → ghi "Chưa khảo sát (Q-14)".
+- Trạng thái `loading` / `error` mới có ở một số màn; chưa rải đủ 4 state.
 - Patient App chưa dựng.
 
 ## Quan hệ với Figma

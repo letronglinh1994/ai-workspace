@@ -1,0 +1,142 @@
+/* ============================================================================
+   Màn chọn vai trò — NGOÀI app shell (không có status bar / dock / khung 375px)
+   Cùng design language với app.css: nền trắng + elevation, primary = ink.
+   Chỉ dùng cho index.html. Token khai lại để trang này mở độc lập được.
+   ========================================================================== */
+
+:root {
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f5fb;
+  --color-base-300: #e5e7f0;
+  --color-base-content: #0f172a;
+  --color-primary: #0f1115;
+  --color-primary-content: #ffffff;
+  --color-primary-soft: #eceef1;
+  --color-neutral: #1e293b;
+  --color-warning: #8a5a00;
+  --ink-2: #475569;
+  --ink-3: #5a6474;
+  --line: #e5e7eb;
+  --line-strong: #c7cee0;
+  --shadow-1: 0 1px 3px rgb(15 23 42 / .10), 0 1px 2px -1px rgb(15 23 42 / .10);
+  --shadow-2: 0 10px 15px -3px rgb(15 23 42 / .10), 0 4px 6px -4px rgb(15 23 42 / .10);
+  --ease-tap: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+html, body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  padding: 48px 32px 64px;
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* ---------- đầu trang ---------- */
+.picker-head { max-width: 760px; margin-bottom: 32px; }
+.picker-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 16px; padding: 6px 12px;
+  background: var(--color-primary-soft); color: var(--color-primary);
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.picker-head h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; font-weight: 600; }
+.picker-head p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.picker-head p + p { margin-top: 8px; font-size: 14px; }
+
+/* ---------- lưới thẻ vai trò ---------- */
+.role-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+}
+
+.role-card {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 24px;
+  background: var(--color-base-100);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-1);
+  transition: var(--ease-tap);
+}
+.role-card:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+
+.role-card__top { display: flex; align-items: flex-start; gap: 12px; }
+.role-card__num {
+  flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  background: var(--color-primary-soft);
+  border-radius: 12px;
+  font-size: 14px; font-weight: 600; color: var(--color-primary);
+}
+.role-card__id { flex: 1 1 auto; min-width: 0; }
+.role-card__name { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; }
+.role-card__meta { margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+
+.role-card__tagline { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+.role-card__task {
+  padding: 12px 16px;
+  background: var(--color-base-200);
+  border-left: 2px solid var(--color-primary);
+  border-radius: 0 8px 8px 0;
+  font-size: 12px; line-height: 1.5; color: var(--ink-2);
+}
+.role-card__task b { display: block; margin-bottom: 2px; color: var(--color-base-content); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+
+.role-card__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.role-card__tabs span {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px; line-height: 1.4; color: var(--ink-2);
+}
+
+.role-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+.btn-enter, .btn-board {
+  flex: 1 1 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 8px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: var(--ease-tap);
+}
+.btn-enter { background: var(--color-primary); color: var(--color-primary-content); }
+.btn-enter:hover { background: #24262d; }
+.btn-board { background: var(--color-base-100); color: var(--color-base-content); border-color: var(--line-strong); }
+.btn-board:hover { background: var(--color-base-200); }
+.btn-enter svg, .btn-board svg { width: 16px; height: 16px; }
+
+/* ---------- ghi chú cuối trang ---------- */
+.picker-foot {
+  margin-top: 40px; padding: 20px 24px;
+  background: var(--color-base-100);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+}
+.picker-foot h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.picker-foot ul { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.picker-foot code {
+  padding: 1px 5px; background: var(--color-base-200);
+  border-radius: 4px; font-size: 12px;
+}
+
+@media (max-width: 719px) {
+  body { padding: 24px 16px 40px; }
+  .picker-head h1 { font-size: 18px; }
+  .picker-head p { font-size: 14px; }
+  .role-grid { gap: 16px; grid-template-columns: 1fr; }
+  .role-card { padding: 20px; }
+}
