@@ -1,29 +1,36 @@
 /* ============================================================================
    GSV Wireframe — lớp app shell trên DaisyUI 5
+   Design language: PrebuiltUI (QĐ #7 · 2026-11-27) — nền trắng + elevation,
+   primary = ink (đen) để giữ chất wireframe (QĐ #8)
    - DaisyUI: vendor/daisyui.css (MIT 5.8.3) → lo phần primitive
      (btn · badge · tab · dock · stat · input · toggle · modal · table ·
       progress · alert · avatar · collapse · skeleton · steps · toast)
-   - File này: theme map về token DS + 6 phần khung mà không thư viện nào có
+   - File này: theme map về token + 6 phần khung mà không thư viện nào có
      (screen · app bar · list row · empty · date strip · quick action)
+   - Màu / bóng khai 1 lần ở :root. Đổi về brand GSV #018F4D chỉ cần sửa
+     3 biến: --color-primary · --color-accent · --shadow-accent
    ========================================================================== */
 
-/* ---------- Theme: grayscale 2 lớp, không bóng, radius theo DS ---------- */
+/* ---------- Theme: 1 bảng màu, 2 cấp elevation, radius 8/12 ---------- */
 :root {
+  /* nền */
   --color-base-100: #ffffff;
-  --color-base-200: #f5f6f8;
-  --color-base-300: #e6e9ee;
-  --color-base-content: #0f1115;
+  --color-base-200: #f4f5fb;
+  --color-base-300: #e5e7f0;
+  --color-base-content: #0f172a;
 
+  /* màu thương hiệu + ngữ nghĩa — primary = ink (wireframe), accent = ink nhạt */
   --color-primary: #0f1115;
   --color-primary-content: #ffffff;
-  --color-secondary: #5f6772;
+  --color-primary-soft: #eceef1;
+  --color-secondary: #475569;
   --color-secondary-content: #ffffff;
-  --color-accent: #23508f;
+  --color-accent: #0f1115;
   --color-accent-content: #ffffff;
-  --color-neutral: #333940;
+  --color-neutral: #1e293b;
   --color-neutral-content: #ffffff;
 
-  --color-info: #23508f;
+  --color-info: #2563eb;
   --color-info-content: #ffffff;
   --color-success: #1e6b3a;
   --color-success-content: #ffffff;
@@ -32,22 +39,29 @@
   --color-error: #9b2c2c;
   --color-error-content: #ffffff;
 
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 0.75rem;
+  --radius-selector: 0.5rem;   /* tab con / segmented — 8px */
+  --radius-field: 0.5rem;      /* btn · input · select · textarea — 8px */
+  --radius-box: 0.75rem;       /* card · kpi · modal — 12px */
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
-  --depth: 0;
+  --depth: 1;                  /* có elevation (PrebuiltUI) — bóng do 3 biến dưới */
   --noise: 0;
 
   /* token riêng của khung */
-  --ink-2: #5f6772;
-  --ink-3: #667085;
-  --line: #e6e9ee;
+  --ink-2: #475569;
+  --ink-3: #5a6474;
+  --line: #e5e7eb;
+  --line-strong: #c7cee0;
   --hit: 44px;
   --screen-w: 375px;
   --screen-h: 812px;
+
+  /* elevation — nguồn duy nhất */
+  --shadow-1: 0 1px 3px rgb(15 23 42 / .10), 0 1px 2px -1px rgb(15 23 42 / .10);
+  --shadow-2: 0 10px 15px -3px rgb(15 23 42 / .10), 0 4px 6px -4px rgb(15 23 42 / .10);
+  --shadow-accent: 0 8px 16px -6px rgb(15 17 21 / .28);
+  --ease-tap: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
 
 * { -webkit-font-smoothing: antialiased; }
@@ -55,26 +69,29 @@
 body {
   margin: 0;
   padding: 32px;
-  background: #f5f6f8;
-  color: #0f1115;
+  background: var(--color-base-200);
+  color: var(--color-base-content);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.45;
 }
+/* Không hiện thanh cuộn ở bất kỳ đâu (vẫn cuộn được bằng wheel/touch) */
+html, body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
 /* ---------- Trang bọc (board / single) ---------- */
 .head { max-width: 1180px; margin: 0 auto 24px; }
 .head h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 600; }
 .head p { margin: 0; color: var(--ink-2); font-size: 14px; }
-.head__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; color: var(--ink-2); }
+.head__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; padding: 12px 16px; background: var(--color-base-100); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-1); font-size: 12px; color: var(--ink-2); }
 .head__links code { font-size: 12px; }
 
 .board { display: flex; flex-wrap: wrap; gap: 32px 24px; justify-content: flex-start; max-width: 1180px; margin: 0 auto; }
-.group { width: 100%; max-width: 1180px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; color: #333940; }
+.group { width: 100%; max-width: 1180px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--color-neutral); }
 .cell { display: flex; flex-direction: column; }
 .cap { display: flex; gap: 8px; align-items: baseline; width: var(--screen-w); margin-bottom: 8px; font-size: 12px; color: var(--ink-2); }
-.cap b { color: #0f1115; font-weight: 600; }
-.note { width: var(--screen-w); margin-top: 8px; padding-left: 12px; border-left: 2px solid #cdd2d9; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+.cap b { color: var(--color-base-content); font-weight: 600; }
+.note { width: var(--screen-w); margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line-strong); font-size: 12px; line-height: 1.45; color: var(--ink-2); }
 
 /* Chế độ 1 màn: thu khung lại giữa trang */
 body.single-mode { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100vh; }
@@ -89,8 +106,9 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
   display: flex;
   flex-direction: column;
   background: var(--color-base-100);
-  border: 1px solid #cdd2d9;
+  border: 1px solid var(--line);
   border-radius: 24px;
+  box-shadow: var(--shadow-2);
   overflow: hidden;
   position: relative;
 }
@@ -112,8 +130,8 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 
 .statusbar__right { display: flex; align-items: center; gap: 6px; }
 .statusbar__net { font-size: 12px; font-weight: 600; letter-spacing: 0; }
-.statusbar__batt { width: 20px; height: 10px; border: 1px solid #333940; border-radius: 3px; position: relative; }
-.statusbar__batt::after { content: ""; position: absolute; inset: 1px 3px 1px 1px; background: #333940; border-radius: 1px; }
+.statusbar__batt { width: 20px; height: 10px; border: 1px solid var(--color-neutral); border-radius: 3px; position: relative; }
+.statusbar__batt::after { content: ""; position: absolute; inset: 1px 3px 1px 1px; background: var(--color-neutral); border-radius: 1px; }
 
 /* ---------- App bar ---------- */
 .appbar {
@@ -135,10 +153,15 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
   font-size: 18px;
   line-height: 1.25;
   font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Không uppercase tên người / dữ liệu: S-10 = “Xin chào, <tên>”, S-21 = tên khách */
+.screen[data-code="S-10"] .appbar__title,
+.screen[data-code="S-21"] .appbar__title { letter-spacing: 0; text-transform: none; }
 .appbar__sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .appbar .btn { width: var(--hit); height: var(--hit); min-height: var(--hit); padding: 0; }
@@ -154,6 +177,7 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
   flex-direction: column;
 }
 .viewport::-webkit-scrollbar { display: none; }
+.viewport { scrollbar-width: none; }
 /* viewport là flex column + overflow:auto → con phải giữ chiều cao gốc, không co lại */
 .viewport > * { flex-shrink: 0; }
 .viewport > .empty--center { flex-shrink: 1; }
@@ -175,38 +199,126 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 }
 .foot .btn { flex: 1 1 0; min-height: var(--hit); }
 
-/* ---------- Tab con (segmented) ---------- */
+/* ---------- Tab (màn trong màn) — dạng GẠCH CHÂN ----------
+   Tab = điều hướng màn (3 tab con của Khám bệnh, 8 tab hồ sơ khách).
+   Chỉ chữ + gạch chân 2px, không nền, không viền, không pill. */
 .subnav {
   flex: 0 0 auto;
-  padding: 8px 16px;
+  padding: 0 8px;
   border-bottom: 1px solid var(--line);
-  overflow-x: auto;
+  background: var(--color-base-100);
+  scrollbar-width: none;
 }
 .subnav::-webkit-scrollbar { display: none; }
-.subnav .tabs { width: 100%; flex-wrap: nowrap; }
-.subnav .tab { min-height: 40px; font-size: 12px; padding: 0 10px; flex: 0 0 auto; white-space: nowrap; }
-.tabs--inset { margin: 16px 16px 8px; }
-/* filter dài hơn bề ngang → cuộn ngang, không xuống dòng */
-.tabs--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.tabs--line {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.tabs--line .tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0 8px;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tabs--line .tab.tab-active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-base-content);
+  font-weight: 600;
+}
+.tabs--line .tab.tab-active::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; bottom: 0;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+/* Nhiều tab hơn bề ngang (S-21: 8 tab) → cuộn ngang, gạch chân chạy theo tab */
+.tabs--scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
 .tabs--scroll::-webkit-scrollbar { display: none; }
-.tabs--scroll .tab { flex: 0 0 auto; white-space: nowrap; }
+.tabs--scroll .tab { flex: 0 0 auto; padding: 0 12px; overflow: visible; }
+
+/* ---------- Chip (lọc trạng thái) ----------
+   Chip = bộ lọc dữ liệu trong 1 màn, KHÔNG phải điều hướng màn.
+   Pill nhỏ, nhạt; chip đang chọn = nền ink-soft + viền ink (không phải tab). */
+/* Chip (bộ lọc) ít mục → xuống dòng, KHÔNG cần cuộn ngang */
+.chipbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 16px;
+  flex: 0 0 auto;
+}
+/* Dải chip nằm trong nội dung, sát mép trên (filter S-30) */
+.chipbar--inset { padding: 12px 16px 4px; }
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--color-base-100);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.chip--on {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-base-content);
+  font-weight: 600;
+}
+.chip__count { font-variant-numeric: tabular-nums; opacity: .7; }
+.chip--on .chip__count { opacity: .85; }
 
 /* ---------- Section + card ---------- */
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.sec-head h2 { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600; }
-.sec-head a { font-size: 12px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid #cdd2d9; }
+.sec-head h2 { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+.sec-head a { font-size: 12px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 
 .card-box {
   background: var(--color-base-100);
   border: 1px solid var(--line);
   border-radius: 12px;
+  box-shadow: var(--shadow-1);
   overflow: hidden;
 }
 .card-box--pad { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 
 /* ---------- KPI ---------- */
 .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-2); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
 .kpi__label { font-size: 12px; color: var(--ink-2); }
 .kpi__value { font-size: 24px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
 .kpi__unit { font-size: 12px; font-weight: 400; color: var(--ink-2); }
@@ -216,14 +328,14 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 .quick a {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 8px 4px; border-radius: 12px; background: var(--color-base-200);
-  text-align: center; text-decoration: none; color: #333940; font-size: 12px; line-height: 1.25;
+  box-shadow: var(--shadow-2);
+  text-align: center; text-decoration: none; color: var(--color-neutral); font-size: 12px; line-height: 1.25;
   min-height: 64px;
 }
-.quick a:active { background: var(--color-base-300); }
 .quick svg { width: 20px; height: 20px; }
 
 /* ---------- List row (mobile) ---------- */
-.rows { display: flex; flex-direction: column; background: var(--color-base-100); }
+.rows { display: flex; flex-direction: column; background: var(--color-base-100); border-radius: 12px; box-shadow: var(--shadow-1); }
 .row {
   display: flex; align-items: center; gap: 12px;
   padding: 12px 16px;
@@ -232,7 +344,6 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
   text-decoration: none; color: inherit;
 }
 .row:last-child { border-bottom: 0; }
-.row:active { background: var(--color-base-200); }
 .row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .row__title { font-size: 16px; line-height: 1.25; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row__sub { font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -275,24 +386,39 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 }
 .dock > a, .dock > button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  flex: 0 0 auto; white-space: nowrap;
+  height: auto; margin-bottom: 0;
+  padding: 0 10px;
   font-size: 12px; color: var(--ink-3); text-decoration: none; background: transparent; border: 0;
-  min-height: 56px; cursor: pointer; font-family: inherit;
+  border-radius: 12px;
+  min-height: 52px; cursor: pointer; font-family: inherit;
 }
 .dock > a svg, .dock > button svg { width: 22px; height: 22px; }
+/* DaisyUI vẽ gạch chỉ báo 1.5rem ở đáy item; dock này dùng pill đen nên bỏ hẳn */
+.dock > a::after, .dock > button::after { display: none; }
+/* Active của dock = CÙNG pill đen với subnav + chip (1 ngôn ngữ active duy nhất) */
 .dock > a.dock-active, .dock > button.dock-active {
-  color: var(--color-primary); font-weight: 600;
+  color: var(--color-primary-content);
+  background: var(--color-primary);
+  border-radius: 999px;
+  font-weight: 600;
 }
 
 /* ---------- Form ---------- */
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field__label { font-size: 12px; color: var(--ink-2); }
 .field__hint { font-size: 12px; color: var(--ink-3); }
-.input, .select, .textarea { width: 100%; min-height: var(--hit); font-size: 14px; }
+.input, .select, .textarea { width: 100%; min-height: var(--hit); font-size: 14px; border-radius: 8px; box-shadow: none; }
 .textarea { min-height: 88px; padding: 8px 12px; }
 
 .select { appearance: none; }
-.btn { min-height: var(--hit); font-size: 14px; font-weight: 600; }
+.btn { min-height: var(--hit); font-size: 14px; font-weight: 600; border-radius: 8px; box-shadow: none; }
 .btn-sm { min-height: var(--hit); font-size: 12px; }
+/* Nút phụ kiểu PrebuiltUI “bordered”: nền trong suốt, viền 1px accent, chữ accent.
+   Nút icon (.btn-circle) giữ ghost không viền để app bar không bị nặng. */
+.btn.btn-ghost:not(.btn-circle) { background: transparent; border: 1px solid var(--color-accent); color: var(--color-accent); }
+/* Nút chính: bóng màu indigo (--shadow-accent = biến thứ 3 khi đổi brand) */
+.btn.btn-primary { box-shadow: var(--shadow-accent); }
 /* Toggle: giữ kích thước switch nhỏ nhưng cả hàng là nhãn → vùng chạm = hàng 44px */
 .toggle { flex: 0 0 auto; }
 
@@ -308,11 +434,48 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 .alert { font-size: 14px; }
 .steps .step { font-size: 12px; }
 .tabs .tab { min-height: var(--hit); }
+.modal-box { border-radius: 12px; box-shadow: var(--shadow-2); }
 
 /* Trong chế độ board, màn không active vẫn hiển thị; board để chiều cao tự do
    để thấy hết nội dung (trong app thật viewport sẽ cuộn) */
 body.board-mode .screen { display: flex !important; height: auto; min-height: var(--screen-h); }
 body.board-mode .viewport { overflow: visible; }
+
+/* ---------- Micro-interaction (chữ ký PrebuiltUI) ----------
+   Chạm → scale .95 + đổi nền trong .15s. Hover chỉ mở cho thiết bị có chuột.
+   Tôn trọng prefers-reduced-motion: tắt transform + transition. */
+.btn, .tab, .chip,
+.dock > a, .dock > button,
+.row, .quick a, .datestrip__item,
+button[data-action] { transition: var(--ease-tap); }
+
+.btn:active, .tab:active, .chip:active,
+.dock > a:active, .dock > button:active,
+.row:active, .quick a:active, .datestrip__item:active,
+button[data-action]:active { transform: scale(.95); }
+
+@media (hover: hover) {
+  .row:hover { background: var(--color-base-200); }
+  .quick a:hover { background: var(--color-base-300); }
+  .dock > a:hover, .dock > button:hover { background: var(--color-base-200); }
+  .dock > a.dock-active:hover, .dock > button.dock-active:hover { background: var(--color-primary); }
+  .chip:hover { background: var(--color-base-200); }
+  .chip--on:hover { background: var(--color-primary); }
+  .datestrip__item:hover { background: var(--color-base-200); }
+  .datestrip__item--on:hover { background: var(--color-primary); }
+  .btn.btn-ghost:not(.btn-circle):hover { background: var(--color-base-200); }
+  .btn.btn-primary:hover { box-shadow: var(--shadow-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .tab, .chip, .dock > a, .dock > button,
+  .row, .quick a, .datestrip__item,
+  button[data-action] { transition: none; }
+  .btn:active, .tab:active, .chip:active,
+  .dock > a:active, .dock > button:active,
+  .row:active, .quick a:active, .datestrip__item:active,
+  button[data-action]:active { transform: none; }
+}
 
 /* ---------- Micro utilities ----------
    DaisyUI 5 bản CSS thuần KHÔNG kèm utility của Tailwind (.flex, .w-10…).

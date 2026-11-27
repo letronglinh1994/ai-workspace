@@ -23,7 +23,7 @@ Không build, không CDN, không mạng. Deep link: `#S-10` `#S-23` `#S-30` `#S-
 | File | Vai trò |
 |---|---|
 | `vendor/daisyui.css` | **DaisyUI 5.8.3** (MIT, 1.13 MB, CSS thuần — không cần Tailwind). Vendored, không CDN. |
-| `app.css` | Theme map về token DS (grayscale, `--depth: 0` = không bóng, radius 8/12) + 6 khung tự viết + micro-utility. |
+| `app.css` | Theme map về token DS (nền trắng + elevation nhẹ, **primary = ink đen**, radius 8/12) + 6 khung tự viết + micro-utility. |
 | `app.js` | Router hash + render 13 màn + action (bắt đầu/hoàn tất khám, thêm–xoá thuốc, lưu đơn, filter theo trạng thái khám, chọn ngày, đăng xuất, validate mật khẩu). |
 | `demo-data.js` | Dữ liệu demo (tên/SĐT giả) — enum lấy từ web thật, giá trị bịa gắn `[demo]`. Xem `DATA-SOURCES.md`. |
 | `DATA-SOURCES.md` | Bảng truy vết **màn/trường → nguồn** (file:dòng trong `research/web-system/`), danh sách giá trị `[demo]`, và chỗ **không** hiển thị vì web chưa xác định (Q-04, Q-51). |
@@ -41,7 +41,7 @@ DaisyUI 5 **không có** `btm-nav` (bản 5 đổi thành `dock`), và bản CSS
 |---|---|
 | `btn` · `btn-primary` · `btn-ghost` · `btn-circle` | `.screen` 375×812 |
 | `badge` + `badge-soft-*` (5 màu trạng thái) | `.statusbar` |
-| `tabs` / `tabs-box` / `tab` / `tab-active` | `.appbar` |
+| `tabs` / `tab` / `tab-active` (override thành tab gạch chân) | `.appbar` |
 | `dock` / `dock-active` (bottom nav) | `.row` (list row 2 dòng + avatar + meta + badge) |
 | `avatar` / `avatar-placeholder` | `.empty` (3 dòng: title · desc · CTA) |
 | `input` · `select` · `textarea` · `toggle` | `.datestrip` (7 ngày) |
@@ -49,6 +49,17 @@ DaisyUI 5 **không có** `btm-nav` (bản 5 đổi thành `dock`), và bản CSS
 | `progress` · `modal` / `modal-bottom` · `toast` | `.kpi` · `.kv`/`.dl` |
 
 Tỉ lệ: **~60% phần tử là class DaisyUI**, 6 khung còn lại không thư viện nào có sẵn cho app nội bộ mobile.
+
+### Tab ≠ Chip — hai vai trò khác nhau
+
+| | Tab (`.tabs--line`) | Chip (`.chip`) |
+|---|---|---|
+| Việc | **Điều hướng màn** trong 1 màn cha (3 tab con của `Khám bệnh`, 8 tab hồ sơ ở `S-21`) | **Lọc dữ liệu** trong 1 màn (trạng thái khám ở `S-30`) |
+| Hình | Chỉ chữ + **gạch chân 2px** dưới tab đang chọn | Pill nhỏ, viền 1px; chip đang chọn = nền ink-soft + viền ink |
+| Số lượng | Nhiều (8) → cuộn ngang, lăn chuột dọc cũng cuộn, không lộ scrollbar | Ít (3) → **xuống dòng**, không phải cuộn |
+| Bàn phím/screen reader | `role="tab"` + `aria-selected` | `aria-pressed` |
+
+Không dùng chip cho điều hướng màn và không dùng tab cho filter — dễ đọc nhầm luồng.
 
 ## Kiểm nhất quán
 
@@ -64,9 +75,9 @@ python3 projects/gsv-mobile-app/ui/wireframe/audit-wireframe.py
 | Dock: 4 item + đúng 1 active mỗi màn | tuyệt đối | 13/13 |
 | Inline `style=` / mã màu thô trong DOM | 0 | 0 · 0 |
 | Chữ placeholder (`Label`, `Text`, `Lorem`…) | 0 | 0 |
-| Contrast chữ/nền (mọi cặp, không chỉ 7 màu) | ≥ 4.5:1 (chữ lớn ≥ 3:1) | **365 cặp · 0 vi phạm** |
-| Target chạm (nút, tab, dock, input, select, toggle) | ≥ 40×40 | **121 target · 0 dưới 40** |
-| `href="#S-xx"` trỏ màn tồn tại | 0 chết | **114 link · 0 chết** |
+| Contrast chữ/nền (mọi cặp, không chỉ 7 màu) | ≥ 4.5:1 (chữ lớn ≥ 3:1) | **397 cặp · 0 vi phạm** |
+| Target chạm (nút, tab, dock, chip, input, select, toggle) | ≥ 40×40 | **114 target · 0 dưới 40** |
+| `href="#S-xx"` trỏ màn tồn tại | 0 chết | **115 link · 0 chết** |
 | Màn mồ côi (BFS từ `S-10`, tính cả `data-next`) | 0 | 0 |
 | Cỡ chữ dùng thật trong DOM | ∈ {12,14,16,18,24} | {12,14,16,18} |
 | Bán kính trong `app.css` | ∈ {0,8,12,16,24,999} | đạt |

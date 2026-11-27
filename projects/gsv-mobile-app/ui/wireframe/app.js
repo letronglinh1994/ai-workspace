@@ -111,8 +111,9 @@
   }
 
   function subnav(active) {
-    return '<div class="subnav"><div role="tablist" class="tabs tabs-box tabs-sm">' + TAB_CON.map(function (t) {
-      return '<a role="tab" href="' + t.href + '" class="tab' + (t.id === active ? ' tab-active' : '') + '">' + t.label + '</a>';
+    return '<div class="subnav"><div role="tablist" class="tabs tabs--line">' + TAB_CON.map(function (t) {
+      var on = t.id === active;
+      return '<a role="tab" aria-selected="' + (on ? 'true' : 'false') + '" href="' + t.href + '" class="tab' + (on ? ' tab-active' : '') + '">' + t.label + '</a>';
     }).join('') + '</div></div>';
   }
 
@@ -239,10 +240,11 @@
       var list = D.exams.filter(function (e) { return e.status === currentFilter; });
       var tabs = EXAM_FILTERS.map(function (f) {
         var n = D.exams.filter(function (e) { return e.status === f; }).length;
-        return '<button role="tab" class="tab' + (f === currentFilter ? ' tab-active' : '') + '" data-action="filter" data-filter="' + f + '">' + f + ' (' + n + ')</button>';
+        var on = f === currentFilter;
+        return '<button class="chip' + (on ? ' chip--on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-action="filter" data-filter="' + f + '">' + f + '<span class="chip__count"> (' + n + ')</span></button>';
       }).join('');
 
-      var body = '<div role="tablist" class="tabs tabs-box tabs-sm tabs--inset tabs--scroll">' + tabs + '</div>';
+      var body = '<div class="chipbar chipbar--inset" role="group" aria-label="Lọc theo trạng thái khám">' + tabs + '</div>';
 
       body += list.length ? rows(list.map(function (e) {
         var c = cust(e.customer);
@@ -487,9 +489,10 @@
     note: '8 tab trong màn (<code>S-21a…h</code>) — không phải màn thật. Nút <b>Kê đơn</b> chỉ hiện ở tab Đơn thuốc; Bác sĩ không có nút Đặt lịch. <b>Hạng</b> và <b>Nguồn KH</b> là giá trị demo — web có cột nhưng chưa có danh mục.',
     render: function () {
       var c = D.customers[currentCustomer] || D.customers[0];
-      var tabBar = '<div class="subnav"><div role="tablist" class="tabs tabs-box tabs-sm">' +
+      var tabBar = '<div class="subnav"><div role="tablist" class="tabs tabs--line tabs--scroll" aria-label="Nội dung hồ sơ">' +
         CUSTOMER_TABS.map(function (t) {
-          return '<a role="tab" href="#' + t.id + '" class="tab' + (t.id === activeCustomerTab ? ' tab-active' : '') + '">' + t.label + '</a>';
+          var on = t.id === activeCustomerTab;
+          return '<a role="tab" aria-selected="' + (on ? 'true' : 'false') + '" href="#' + t.id + '" class="tab' + (on ? ' tab-active' : '') + '">' + t.label + '</a>';
         }).join('') + '</div></div>';
 
       var header = '<div class="card-box card-box--pad">' +
@@ -715,12 +718,15 @@
     else revealActiveTab();
   }
 
-  /* Tab đang chọn có thể nằm ngoài vùng nhìn của dải tab cuộn ngang → kéo vào giữa */
+  /* Tab/chip đang chọn có thể nằm ngoài vùng nhìn của dải cuộn ngang → kéo vào giữa */
   function revealActiveTab() {
     var on = document.querySelector('.screen:not([hidden]) .subnav .tab-active');
-    if (!on) return;
-    var wrap = on.closest('.subnav');
-    if (!wrap) return;
+    var wrap = on && on.closest('.subnav');
+    if (!on) {
+      on = document.querySelector('.screen:not([hidden]) .chipbar .chip--on');
+      wrap = on && on.closest('.chipbar');
+    }
+    if (!on || !wrap) return;
     var left = on.offsetLeft - (wrap.clientWidth - on.offsetWidth) / 2;
     wrap.scrollLeft = Math.max(0, left);
   }
@@ -773,6 +779,15 @@
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 2200);
   }
+
+  /* Dải tab/chip cuộn ngang: lăn chuột dọc → cuộn ngang (desktop không có scrollbar) */
+  document.addEventListener('wheel', function (ev) {
+    var box = ev.target.closest ? ev.target.closest('.chipbar, .tabs--scroll') : null;
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+    box.scrollLeft += ev.deltaY;
+    ev.preventDefault();
+  }, { passive: false });
 
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-action]');
