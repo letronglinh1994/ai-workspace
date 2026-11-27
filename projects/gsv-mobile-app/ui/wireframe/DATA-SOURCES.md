@@ -40,8 +40,8 @@
 | `S-20` Khách hàng | tìm theo tên/SĐT; dòng 2 dòng chữ | `screen-inventory.md:26` (nhận xét: mobile chỉ nên hiện tên + SĐT ở dòng danh sách) |
 | `S-21a` Thông tin | `Họ tên`, `Mã khách`, `Ngày sinh`, `Giới tính`, `Điện thoại`, `Địa chỉ`, `Chi nhánh`, `Hạng`, `Nguồn KH`, `Người chăm sóc`, `Ngày tạo` | `forms.md:14-23` · `screen-inventory.md:26` (19 cột) |
 | `S-21b` Lịch hẹn | ngày, giờ, `Loại`, `Dịch vụ`, `Thời lượng`, ghi chú | `forms.md:40-54` |
-| `S-21c` Dịch vụ | tên gói, tổng số buổi, đã dùng, còn lại, hiệu lực | BA để "Một phần"; web chỉ có đơn vị `Gói`, **không có danh mục gói** → tên gói là `[demo]` |
-| `S-21d` Khám bệnh | ngày, `Mục khám`, `Chẩn đoán`, `Trạng thái khám` | `screen-inventory.md:54` |
+| `S-21c` Dịch vụ | tên gói, tổng số buổi, đã dùng, còn lại, hiệu lực | BA để "Một phần"; web chỉ có đơn vị `Gói`, **không có danh mục gói** → tên gói là `[demo]`. Chưa có chi tiết từng buổi (Q-78) → ghi chú trong màn, không dựng danh sách |
+| `S-21d` Khám bệnh | ngày, `Mục khám`, `Chẩn đoán`, **`Bác sĩ`**, `Trạng thái khám` | `screen-inventory.md:54` · `screens.json` `/examination` tableHeaders[5] `Bác sĩ` |
 | `S-21e` Đơn thuốc | mã đơn, ngày, số thuốc, `Chẩn đoán` | `screen-inventory.md:66` |
 | `S-21f` Thanh toán | mã phiếu, tổng, đã thu, còn lại, `Trạng thái` | `enums.md:17` · `screen-inventory.md:98` (cột `Phải thu`/`Đã thu`/`Còn lại`) |
 | `S-21g` Tiền sử | dị ứng, bệnh nền | `gap-vs-ba.md` §IA #5 — web **chưa có** trường tiền sử chi tiết |
@@ -64,7 +64,7 @@
 | `S-44` Chăm sóc sau điều trị | khách, `Loại` (`Chăm sóc`/`Điều trị`), `Ngày điều trị`, `Dịch vụ`, ghi chú | `/care` (`screen-inventory.md` §10) |
 | `S-45` Sinh nhật khách hàng | khách, ngày sinh, tuổi, SĐT | `screen-inventory.md` §12 (danh sách sinh nhật) |
 | `S-46` Khách hẹn không đến | khách, ngày, giờ, `Loại`, `Dịch vụ`, người xử lý, ghi chú | `/customer-care/missed-appointment` (`screen-inventory.md` §11); nguồn dữ liệu "không đến" còn `[?]` Q-49 |
-| `S-50` Cần thu (Hotline, Kế toán, Admin) | `Phải thu` · `Đã thu` · `Còn lại` theo dòng + tổng 3 KPI | `screen-inventory.md` §phiếu thu (`due_amount` / `paid_amount` / `remaining_amount`) |
+| `S-50` Cần thu (Hotline, Kế toán, Admin) | `Tên hàng` · `ĐVT` · `SL` · `Đơn giá` · **`NV Tư vấn`** · `NV Hỗ trợ` · `Phải thu` · `Đã thu` · `Còn lại` theo dòng + tổng 3 KPI | `screens.json` `/fin-pending` (19 cột) · `screen-inventory.md` §phiếu thu (`due_amount` / `paid_amount` / `remaining_amount`) |
 | `S-51` Thu nhanh | `Số tiền thu lần này` (mặc định = còn lại) | Form phiếu thu + danh mục `Hình thức thu` **chưa khảo sát** (Q-14) → ghi "Chưa khảo sát (Q-14)", không đặt giá trị mặc định |
 | `S-52` Biên nhận điện tử | mã phiếu, khách, số tiền, thời điểm, trạng thái | `enums.md:17` (chỉ `Hoàn thành` sau khi thu) |
 

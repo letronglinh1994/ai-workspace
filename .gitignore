@@ -38,3 +38,6 @@ projects/*/research/screenshots/*.jpeg
 tmp/
 .cache/
 node_modules/
+
+# Wireframe export — file build lại được bằng ui/wireframe/build-single.py (1.3 MB)
+projects/*/ui/wireframe/dist/

@@ -24,6 +24,18 @@ Mã vai trò: `bac-si` · `hotline` · `ke-toan` · `duoc-sy` · `marketing` · 
 
 `preview/` = ảnh chụp review (Edge headless): `picker.png`, `board-<role>.png` ×6, `screen-S-40/50/31.png`. Chụp lại bằng `python3 …/screenshot.py`.
 
+### Gửi khách review — 1 file duy nhất
+
+```bash
+python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
+# → projects/gsv-mobile-app/ui/wireframe/dist/gsv-staff-wireframe.html (~1,3 MB)
+```
+
+- **1 file, không cần mạng**, không thư mục kèm theo — gửi qua chat/email, khách double-click là chạy (Chrome · Edge · Safari · Firefox).
+- Trong file có sẵn: màn chọn 6 vai trò · thanh đổi vai trò · **Xem board** (cả bộ màn của vai trò trên 1 trang) · deep link `#S-xx`.
+- Phải **build lại sau mỗi lần sửa** `app.js` / `demo-data.js` / `roles.js` / `app.css` — `dist/` bị gitignore nên file gửi khách luôn là bản build mới.
+- Copy riêng `bac-si.html` **không dùng được** (file đó chỉ là redirect, thiếu CSS/JS).
+
 ## Kiến trúc
 
 | File | Vai trò |
@@ -117,6 +129,11 @@ Phân loại đếm (theo sitemap §Quy ước):
 - `S-64` (Admin) chưa có thực thể dữ liệu (XĐ-32 · Q-97) → màn chỉ dựng phần "chờ chốt".
 - `S-15` Doanh thu tạm tính thiếu nguồn `/report/fin` (Q-21) → không hiện số.
 - `S-51` thiếu form phiếu thu + danh mục `Hình thức thu` (Q-14) → ghi "Chưa khảo sát (Q-14)".
+- **Dịch vụ – liệu trình** (gap thật, không phải chờ hiển thị):
+  - Không có màn tạo/bán/gán gói dịch vụ — trên web gói vào hệ thống như **một dòng hàng của phiếu thu** (`ĐVT = Gói`); mobile chỉ **đọc** ở `S-21c` (Q-80).
+  - **Từng buổi điều trị** (ngày · người thực hiện · trạng thái buổi) chưa có thực thể → `S-21c` mới hiện tổng/đã dùng/còn lại/hạn, kèm ghi chú chờ Q-78. Không dựng danh sách buổi khi chưa có cấu trúc.
+  - Đã hiện phần **có bằng chứng**: cột `Bác sĩ` ở `S-21d` (lấy từ `/examination`) và `NV tư vấn` / `NV hỗ trợ` ở `S-50`·`S-51` (lấy từ `/fin-pending`).
+  - Vai trò **KTV/điều dưỡng** trong `brief.md` (ghi nhận buổi điều trị) **không có trong sitemap** → đã chốt **gộp vào vai trò Bác sĩ**; chưa thêm màn ghi nhận buổi vì phụ thuộc Q-78.
 - Trạng thái `loading` / `error` mới có ở một số màn; chưa rải đủ 4 state.
 - Patient App chưa dựng.
 

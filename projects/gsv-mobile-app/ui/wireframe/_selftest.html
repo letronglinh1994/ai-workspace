@@ -92,7 +92,7 @@ step('S-21', function () {
   location.hash = '#S-21c';
   setTimeout(function () {
     var u = live();
-    ok('Khách chưa có gói → empty state', u.textContent.indexOf('Chưa mua gói dịch vụ') >= 0);
+    ok('Khách chưa có gói → empty state', u.textContent.indexOf('Chưa có gói dịch vụ') >= 0);
     location.hash = '#S-21f';
     setTimeout(function () {
       var t = live();

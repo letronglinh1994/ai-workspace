@@ -227,12 +227,13 @@ window.GSV = {
   ],
 
   /* S-21d — lịch sử ca khám */
+  /* `doctor` = cột `Bác sĩ` của /examination (screens.json: tableHeaders index 5). */
   examHistory: [
-    { customer: 'c1', ma_kham: 'PK-2708-041', date: '31/08/2026', muc_kham: 'Khám làm tiếp liệu trình', chan_doan: 'Tăng sắc tố sau viêm — nám má', total: 890000, status: 'Đã thực hiện' },
-    { customer: 'c1', ma_kham: 'PK-2602-018', date: '12/02/2026', muc_kham: 'Khám da liễu', chan_doan: 'Rối loạn sắc tố — chỉ định liệu trình 6 buổi', total: 350000, status: 'Đã thực hiện' },
-    { customer: 'c2', ma_kham: 'PK-2709-022', date: '05/09/2026', muc_kham: 'Khám da liễu', chan_doan: 'Mụn viêm mức độ trung bình vùng hàm', total: 350000, status: 'Đã thực hiện' },
-    { customer: 'c3', ma_kham: 'PK-2711-001', date: '27/11/2026', muc_kham: 'Khám da liễu', chan_doan: 'Nếp nhăn động vùng trán — da khô nhẹ', total: 450000, status: 'Đã thực hiện' },
-    { customer: 'c7', ma_kham: 'PK-2711-002', date: '27/11/2026', muc_kham: 'Khám lại sau 7 ngày', chan_doan: 'Da khô mất nước, hàng rào da suy yếu', total: 0, status: 'Đã thực hiện' }
+    { customer: 'c1', ma_kham: 'PK-2708-041', date: '31/08/2026', muc_kham: 'Khám làm tiếp liệu trình', chan_doan: 'Tăng sắc tố sau viêm — nám má', doctor: 'Trần Văn Anh', total: 890000, status: 'Đã thực hiện' },
+    { customer: 'c1', ma_kham: 'PK-2602-018', date: '12/02/2026', muc_kham: 'Khám da liễu', chan_doan: 'Rối loạn sắc tố — chỉ định liệu trình 6 buổi', doctor: 'Trần Văn Anh', total: 350000, status: 'Đã thực hiện' },
+    { customer: 'c2', ma_kham: 'PK-2709-022', date: '05/09/2026', muc_kham: 'Khám da liễu', chan_doan: 'Mụn viêm mức độ trung bình vùng hàm', doctor: 'Trần Văn Anh', total: 350000, status: 'Đã thực hiện' },
+    { customer: 'c3', ma_kham: 'PK-2711-001', date: '27/11/2026', muc_kham: 'Khám da liễu', chan_doan: 'Nếp nhăn động vùng trán — da khô nhẹ', doctor: 'Trần Văn Anh', total: 450000, status: 'Đã thực hiện' },
+    { customer: 'c7', ma_kham: 'PK-2711-002', date: '27/11/2026', muc_kham: 'Khám lại sau 7 ngày', chan_doan: 'Da khô mất nước, hàng rào da suy yếu', doctor: 'Trần Văn Anh', total: 0, status: 'Đã thực hiện' }
   ],
 
   /* S-21c — gói dịch vụ / liệu trình [demo: BA để "Một phần", web chỉ có đơn vị `Gói`] */

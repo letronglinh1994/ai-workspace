@@ -485,7 +485,7 @@
             : '<p class="muted">Chỉ đọc. Lịch hẹn chưa có bộ trạng thái có dữ liệu trên web (Q-04).</p>');
       } else if (activeCustomerTab === 'S-21c') {
         var packs = ofCustomer(D.packages, c.id);
-        content = packs.length ? packs.map(function (p) {
+        content = (packs.length ? packs.map(function (p) {
           return '<div class="card-box card-box--pad">' +
             '<div class="text-base font-semibold">' + txt(p.service) + '</div>' +
             '<div class="muted">Hiệu lực đến ' + p.valid_to + '</div>' +
@@ -493,13 +493,14 @@
             '<div class="kv"><dt>Đã dùng ' + p.used + '/' + p.total + ' buổi</dt><dd>Còn ' + p.remaining + ' buổi</dd></div>' +
             '</div>';
         }).join('') : empty({
-          title: 'Chưa mua gói dịch vụ',
-          desc: 'Khách chưa có liệu trình hoặc gói dịch vụ nào còn hiệu lực. Gói được tạo khi khách thanh toán ở quầy.'
-        });
+          title: 'Chưa có gói dịch vụ',
+          desc: 'Khách chưa có gói hoặc liệu trình nào còn hiệu lực trong hệ thống.'
+        })) +
+          '<div class="alert alert-soft"><span class="text-sm">Chưa xem được <b>từng buổi</b> (ngày, người thực hiện, trạng thái buổi): web không có cấu trúc buổi điều trị (Q-78). Tên gói và số buổi lấy từ nghiệp vụ brief, chưa có danh mục gói trên web (Q-75).</span></div>';
       } else if (activeCustomerTab === 'S-21d') {
         var examsC = ofCustomer(D.examHistory, c.id);
         content = examsC.length ? '<div class="card-box">' + rows(examsC.map(function (h) {
-          return row({ title: h.date + ' · ' + h.muc_kham, sub: h.chan_doan, side: statusBadge(h.status) });
+          return row({ title: h.date + ' · ' + h.muc_kham, sub: h.chan_doan, meta: 'Bác sĩ: ' + h.doctor, side: statusBadge(h.status) });
         })) + '</div>' : empty({
           title: 'Chưa có ca khám',
           desc: 'Khách chưa khám lần nào. Ca khám được tạo khi khách đến quầy hoặc từ lịch hẹn.'
@@ -1328,7 +1329,7 @@
           return row({
             title: txt(d.ten_hang),
             sub: c.full_name + ' · ' + d.ma,
-            meta: 'Phải thu ' + money(d.phai_thu) + ' · đã thu ' + money(d.da_thu),
+            meta: 'NV tư vấn: ' + d.nv_tu_van + ' · Phải thu ' + money(d.phai_thu) + ' · đã thu ' + money(d.da_thu),
             side: '<span class="row__time">' + money(d.con_lai) + '</span>',
             href: collect ? '#S-51' : null,
             attrs: ' data-due="' + d.id + '"'
@@ -1363,6 +1364,8 @@
         '<div class="kv"><dt>Phải thu</dt><dd>' + money(d.phai_thu) + '</dd></div>' +
         '<div class="kv"><dt>Đã thu</dt><dd>' + money(d.da_thu) + '</dd></div>' +
         '<div class="kv"><dt>Còn lại</dt><dd><b>' + money(d.con_lai) + '</b></dd></div>' +
+        '<div class="kv"><dt>NV tư vấn</dt><dd>' + txt(d.nv_tu_van) + '</dd></div>' +
+        '<div class="kv"><dt>NV hỗ trợ</dt><dd>' + txt(d.nv_ho_tro) + '</dd></div>' +
         '</dl></div>' +
 
         '<div class="card-box card-box--pad">' +
@@ -1527,13 +1530,20 @@
   };
 
   /* ================= ROUTER ================= */
-  var boardMode = /[?&]board=1/.test(location.search);
+  /* Board mode đọc được từ query (?board=1 — bản nhiều file) hoặc hash (#board:<role>
+     — bản 1 file export, vì file:// không đổi được query mà không tải lại trang). */
+  function isBoard() {
+    return /[?&]board=1/.test(location.search) || /^#board:/.test(location.hash);
+  }
+  var boardMode = isBoard();
   var ORDER = window.roleAllScreens(ROLE_ID);
 
   function resolve(hash) {
     var id = (hash || '').replace('#', '');
     var roleHash = /^role:([a-z-]+)$/.exec(id);
     if (roleHash) { applyRole(roleHash[1]); return { screen: 'S-10' }; }
+    var boardHash = /^board:([a-z-]+)$/.exec(id);
+    if (boardHash) { applyRole(boardHash[1]); return { screen: 'S-10' }; }
     if (!id) return { screen: 'S-10' };
     var m = /^(S-21)([a-h])$/.exec(id);
     if (m) { activeCustomerTab = id; return { screen: 'S-21' }; }
@@ -1546,6 +1556,7 @@
 
   function paint() {
     var root = document.getElementById('app');
+    boardMode = isBoard();
     /* ORDER phải tính lại TRƯỚC resolve: role có thể vừa đổi (query/hash) nên
        danh sách màn của lần init có thể của role khác → deep link rơi về S-10. */
     ORDER = window.roleAllScreens(ROLE_ID);
