@@ -41,3 +41,9 @@ node_modules/
 
 # Wireframe export — file build lại được bằng ui/wireframe/build-single.py (1.3 MB)
 projects/*/ui/wireframe/dist/
+projects/*/ui/wireframe/.maze-snippet.html
+
+# Wrangler cache (không commit)
+.wrangler/
+projects/*/ui/wireframe/.wrangler/
+projects/*/ui/diagrams/.build/
