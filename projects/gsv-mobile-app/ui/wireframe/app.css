@@ -186,6 +186,10 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 .subnav .tabs { width: 100%; flex-wrap: nowrap; }
 .subnav .tab { min-height: 40px; font-size: 12px; padding: 0 10px; flex: 0 0 auto; white-space: nowrap; }
 .tabs--inset { margin: 16px 16px 8px; }
+/* filter dài hơn bề ngang → cuộn ngang, không xuống dòng */
+.tabs--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.tabs--scroll::-webkit-scrollbar { display: none; }
+.tabs--scroll .tab { flex: 0 0 auto; white-space: nowrap; }
 
 /* ---------- Section + card ---------- */
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }

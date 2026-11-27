@@ -24,8 +24,9 @@ Không build, không CDN, không mạng. Deep link: `#S-10` `#S-23` `#S-30` `#S-
 |---|---|
 | `vendor/daisyui.css` | **DaisyUI 5.8.3** (MIT, 1.13 MB, CSS thuần — không cần Tailwind). Vendored, không CDN. |
 | `app.css` | Theme map về token DS (grayscale, `--depth: 0` = không bóng, radius 8/12) + 6 khung tự viết + micro-utility. |
-| `app.js` | Router hash + render 13 màn + action (nhận khám, thêm/xoá thuốc, lưu đơn, filter, chọn ngày, đăng xuất, validate mật khẩu). |
-| `demo-data.js` | Dữ liệu demo (tên/SĐT giả). Trường đặt theo `ux/data-model/screens-fields.md`. |
+| `app.js` | Router hash + render 13 màn + action (bắt đầu/hoàn tất khám, thêm–xoá thuốc, lưu đơn, filter theo trạng thái khám, chọn ngày, đăng xuất, validate mật khẩu). |
+| `demo-data.js` | Dữ liệu demo (tên/SĐT giả) — enum lấy từ web thật, giá trị bịa gắn `[demo]`. Xem `DATA-SOURCES.md`. |
+| `DATA-SOURCES.md` | Bảng truy vết **màn/trường → nguồn** (file:dòng trong `research/web-system/`), danh sách giá trị `[demo]`, và chỗ **không** hiển thị vì web chưa xác định (Q-04, Q-51). |
 | `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. |
 | `audit-wireframe.py` | Chạy Edge headless → đọc JSON → chấm ngưỡng → PASS/FAIL. |
 | `bac-si.html` | Shell: 2 thẻ CSS + 3 thẻ JS + `#app`. |
@@ -79,19 +80,27 @@ Vì sao không dùng PrebuiltUI: xem `decisions.md` 2026-11-27 — MIT nhưng 0 
 |---|---|---|
 | `S-10` | Trang chủ | 3 khối ① KPI ② shortcut ③ section; thẻ `Đơn chờ kê` **không hiện** (XĐ-22 chưa có màn nguồn) |
 | `S-23` | Lịch khám (tab con mặc định) | dải 7 ngày + empty state; chạm 1 lịch hẹn → `S-31` thẳng (QĐ-5); không có nút Đặt lịch |
-| `S-30` | DS chờ khám | 1 màn + 3 filter (Chờ/Đang/Đã khám); entry `S-33` Bệnh án ở app bar |
-| `S-31` | Ca khám | CTA `Nhận khám` → `Kê đơn`; cảnh báo dị ứng/bệnh nền; khối "Chờ dữ liệu" cho 5 nhóm nội dung khám + ICD-10 (Q-51) |
+| `S-30` | DS chờ khám | 1 màn + 3 filter theo `Trạng thái khám` thật (`Chưa thực hiện`/`Đã thực hiện`/`Hủy bỏ`, kèm số ca); entry `S-33` Bệnh án ở app bar |
+| `S-31` | Ca khám | `Bắt đầu khám` → nhập `Chẩn đoán`/`Kết luận` → `Hoàn tất khám` (đặt `Đã thực hiện`); cảnh báo dị ứng/bệnh nền; khối "Chờ dữ liệu" cho 5 nhóm nội dung khám + ICD-10 (Q-51). Hệ thống **không có** trạng thái "Đang khám" |
 | `S-32` | Kê đơn | sửa số lượng/cách dùng, thêm–xoá thuốc, lưu nháp, `Lưu đơn` → `S-34` |
 | `S-33` | Bệnh án | tra cứu + lọc 7/30 ngày; chỉ phần có trường |
 | `S-34` | Đơn đã kê | tab con `Đơn thuốc`; chạm 1 đơn → `S-21e` (link chéo, không có màn chi tiết riêng) |
 | `S-20` | Khách hàng | search theo tên/SĐT/mã + empty; dòng chỉ `full_name` + `phone`; không có nút `+` (bác sĩ không có `S-22`) |
-| `S-21` | Hồ sơ khách hàng | 8 tab trong màn `S-21a…h` (cuộn ngang, tự kéo tab active vào giữa); `Kê đơn` chỉ ở tab Đơn thuốc |
+| `S-21` | Hồ sơ khách hàng | 8 tab trong màn `S-21a…h` (cuộn ngang, tự kéo tab active vào giữa); mỗi tab lọc đúng dữ liệu của khách đang mở, có empty state riêng; `Kê đơn` chỉ ở tab Đơn thuốc |
 | `S-60` | Tài khoản | hồ sơ nhân viên + 3 màn con + đăng xuất (modal xác nhận) |
 | `S-61` | Đổi mật khẩu | validate 8 ký tự + khớp nhập lại |
 | `S-62` | Cài đặt | toggle thông báo (cả hàng là nhãn → vùng chạm 44), ngôn ngữ, bảo mật |
 | `S-63` | Trợ giúp & phiên bản | hotline, phiên bản, gửi phản hồi |
 
-Dữ liệu trong màn là **dữ liệu mẫu**, không phải khách thật.
+Dữ liệu trong màn là **dữ liệu mẫu**, không phải khách thật. Nguồn từng giá trị: `DATA-SOURCES.md`.
+
+### Dữ liệu theo nghiệp vụ làm đẹp (v2.1)
+
+- Khách: nám má, mụn viêm + sẹo mụn, nếp nhăn động vùng trán, rụng tóc vùng đỉnh, sẹo rỗ, da xỉn màu (khách mang thai), khách mới.
+- Dịch vụ chỉ dùng 2 giá trị web thật: `Chăm sóc da` · `Làm đẹp`.
+- Thuốc trong đơn là thuốc bôi/điều trị da liễu `[demo]` (Tretinoin, Hydroquinone, Azelaic acid, Clindamycin, Minoxidil, Vitamin C).
+- `Mục khám` dùng đúng 6 giá trị enum; trạng thái khám dùng đúng 3 giá trị enum.
+- **Không hiện** badge trạng thái lịch hẹn (Q-04) và badge trạng thái việc chăm sóc — web có cột nhưng 0 dòng.
 
 ## Chưa làm
 

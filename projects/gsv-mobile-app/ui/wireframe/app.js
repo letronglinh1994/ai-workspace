@@ -39,14 +39,16 @@
   }
 
   function statusKind(s) {
-    if (s === 'Đã đến' || s === 'Đã khám' || s === 'Đang hiệu lực' || s === 'Đã thu') return 'ok';
-    if (s === 'Chờ khám' || s === 'Chưa đến' || s === 'Chưa làm' || s === 'Đang xử lý' || s === 'Thu một phần') return 'wait';
-    if (s === 'Đã huỷ') return 'bad';
-    if (s === 'Đang khám') return 'info';
+    if (s === 'Đã thực hiện' || s === 'Hoàn thành' || s === 'Đang hiệu lực' || s === 'Đã xử lý') return 'ok';
+    if (s === 'Chưa thực hiện' || s === 'Tạo mới' || s === 'Chưa xử lý' || s === 'Nộp thiếu' || s === 'Đang xử lý') return 'wait';
+    if (s === 'Hủy bỏ') return 'bad';
     return 'none';
   }
 
   function statusBadge(s) { return badge(s, statusKind(s)); }
+
+  /* Bỏ tiền tố `[demo]` khi hiển thị — dữ liệu gốc vẫn giữ nhãn để truy vết ở DATA-SOURCES.md */
+  function txt(s) { return String(s || '').replace(/^\[demo\]\s*/, ''); }
 
   function row(o) {
     var tag = o.href ? 'a' : 'div';
@@ -74,10 +76,13 @@
   }
 
   function empty(o) {
+    var cta = '';
+    if (o.cta && o.cta.href) cta = '<a class="btn btn-ghost btn-sm" href="' + o.cta.href + '">' + o.cta.label + '</a>';
+    else if (o.cta) cta = '<button class="btn btn-ghost btn-sm" data-action="' + o.cta.action + '">' + o.cta.label + '</button>';
     return '<div class="empty' + (o.center ? ' empty--center' : '') + '">' +
       '<div class="empty__title">' + o.title + '</div>' +
       '<div class="empty__desc">' + o.desc + '</div>' +
-      (o.cta ? '<button class="btn btn-ghost btn-sm" data-action="' + o.cta.action + '">' + o.cta.label + '</button>' : '') +
+      cta +
       '</div>';
   }
 
@@ -140,23 +145,22 @@
     title: 'Trang chủ',
     note: 'Khối ① thống kê ② shortcut ③ section. Thẻ <b>Đơn chờ kê</b> không hiện — XĐ-22 chưa có màn nguồn.',
     render: function () {
-      var cho = D.exams.filter(function (e) { return e.status === 'Chờ khám'; });
-      var dang = D.exams.filter(function (e) { return e.status === 'Đang khám'; });
-      var da = D.exams.filter(function (e) { return e.status === 'Đã khám'; });
+      var cho = D.exams.filter(function (e) { return e.status === 'Chưa thực hiện'; });
+      var da = D.exams.filter(function (e) { return e.status === 'Đã thực hiện'; });
       var appt = D.appointments.filter(function (a) { return a.date === '27/11'; });
 
       return shell({
         code: 'S-10', dock: 'trang-chu',
         title: 'Xin chào, ' + D.staff.display_name,
         sub: D.today.label + ' · ' + D.staff.branch,
-        actions: '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="2 thông báo mới: 1 việc CSKH, 1 khiếu nại" aria-label="Thông báo">' + ic('bell') + '</button>',
+        actions: '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="2 thông báo mới: 1 việc chăm sóc, 1 khiếu nại" aria-label="Thông báo">' + ic('bell') + '</button>',
         body:
           secHead('Hôm nay', '#S-23', 'Lịch khám') +
           '<div class="kpi-grid">' +
-          kpi('Chờ khám', cho.length, 'ca') +
-          kpi('Đang khám', dang.length, 'ca') +
-          kpi('Đã khám', da.length + 5, 'ca') +
+          kpi('Chưa thực hiện', cho.length, 'ca') +
           kpi('Lịch hẹn', appt.length, 'lượt') +
+          kpi('Đã thực hiện', da.length, 'ca') +
+          kpi('Đơn đã kê', D.prescriptions.filter(function (p) { return p.date === '27/11/2026'; }).length, 'đơn') +
           '</div>' +
           '<div class="quick">' +
           '<a href="#S-23">' + ic('cal') + '<span>Lịch hẹn</span></a>' +
@@ -164,15 +168,15 @@
           '<a href="#S-20">' + ic('search') + '<span>Tra khách</span></a>' +
           '<a href="#S-34">' + ic('pill') + '<span>Đơn đã kê</span></a>' +
           '</div>' +
-          secHead('Ca chờ khám', '#S-30') +
+          secHead('Ca chưa thực hiện', '#S-30') +
           '<div class="card-box">' + rows(cho.slice(0, 3).map(function (e) {
             var c = cust(e.customer);
-            return row({ avatar: initials(c.full_name), title: c.full_name, sub: 'STT ' + e.stt + ' · ' + e.exam_type, sideTime: e.time, side: statusBadge(e.status), href: '#S-31' });
+            return row({ avatar: initials(c.full_name), title: c.full_name, sub: e.muc_kham, sideTime: e.time, side: statusBadge(e.status), href: '#S-31' });
           })) + '</div>' +
           secHead('Lịch hẹn hôm nay', '#S-23') +
           '<div class="card-box">' + rows(appt.slice(0, 2).map(function (a) {
             var c = cust(a.customer);
-            return row({ title: c.full_name, sub: a.time + ' · ' + a.type + ' · ' + a.service, side: statusBadge(a.status), href: '#S-31' });
+            return row({ title: c.full_name, sub: a.time + ' · ' + a.type + ' · ' + a.service, href: '#S-31' });
           })) + '</div>'
       });
     }
@@ -201,7 +205,7 @@
       if (list.length) {
         body += rows(list.map(function (a) {
           var c = cust(a.customer);
-          return row({ title: c.full_name, sub: a.type + ' · ' + a.service, sideTime: a.time, side: statusBadge(a.status), href: '#S-31' });
+          return row({ title: c.full_name, sub: a.type + ' · ' + a.service, meta: a.duration + ' · ' + a.note, sideTime: a.time, href: '#S-31' });
         })) + '<p class="hint">Chạm một lịch hẹn để mở ca khám</p>';
       } else {
         body += empty({
@@ -222,32 +226,36 @@
   };
 
   /* ---- S-30 Danh sách khám ---- */
-  var currentFilter = 'Chờ khám';
+  /* Filter theo `Trạng thái khám` — enum thật của web (Chưa thực hiện · Đã thực hiện · Hủy bỏ),
+     không có trạng thái "Đang khám" trong hệ thống. */
+  var EXAM_FILTERS = ['Chưa thực hiện', 'Đã thực hiện', 'Hủy bỏ'];
+  var currentFilter = 'Chưa thực hiện';
 
   SCREENS['S-30'] = {
     dock: 'kham-benh',
     title: 'DS chờ khám',
-    note: '1 màn + <b>3 filter</b> (state, không phải màn). Chỉ ca của bác sĩ đăng nhập. Chạm 1 ca → <b>S-31</b>.',
+    note: '1 màn + <b>3 filter</b> theo <code>Trạng thái khám</code> (state, không phải màn). Chỉ ca của bác sĩ đăng nhập. Chạm 1 ca → <b>S-31</b>.',
     render: function () {
       var list = D.exams.filter(function (e) { return e.status === currentFilter; });
-      var tabs = ['Chờ khám', 'Đang khám', 'Đã khám'].map(function (f) {
-        return '<button role="tab" class="tab' + (f === currentFilter ? ' tab-active' : '') + '" data-action="filter" data-filter="' + f + '">' + f + '</button>';
+      var tabs = EXAM_FILTERS.map(function (f) {
+        var n = D.exams.filter(function (e) { return e.status === f; }).length;
+        return '<button role="tab" class="tab' + (f === currentFilter ? ' tab-active' : '') + '" data-action="filter" data-filter="' + f + '">' + f + ' (' + n + ')</button>';
       }).join('');
 
-      var body = '<div role="tablist" class="tabs tabs-box tabs-sm tabs--inset">' + tabs + '</div>';
+      var body = '<div role="tablist" class="tabs tabs-box tabs-sm tabs--inset tabs--scroll">' + tabs + '</div>';
 
       body += list.length ? rows(list.map(function (e) {
         var c = cust(e.customer);
         return row({
           avatar: initials(c.full_name),
           title: c.full_name,
-          sub: 'STT ' + e.stt + ' · ' + e.exam_type + ' · ' + (c.gender === 'Nam' ? 'Nam' : 'Nữ') + ' ' + c.age + ' tuổi',
-          meta: e.paid ? 'Đã TT ' + money(e.paid) : 'Chưa thanh toán',
+          sub: e.muc_kham,
+          meta: 'STT ' + e.stt + ' · Đã TT ' + money(e.paid),
           sideTime: e.time,
           side: statusBadge(e.status),
           href: '#S-31'
         });
-      })) : empty({ center: true, title: 'Không có ca nào ở trạng thái này', desc: 'Chọn filter khác, hoặc chờ khách tiếp theo đến.' });
+      })) : empty({ center: true, title: 'Không có ca nào ở trạng thái này', desc: 'Chọn trạng thái khác, hoặc chờ khách tiếp theo đến.' });
 
       return shell({
         code: 'S-30', dock: 'kham-benh', subnav: subnav('ds-cho-kham'),
@@ -260,31 +268,33 @@
 
   /* ---- S-31 Ca khám ---- */
   var currentExam = 0;
-  var examState = {};
+  var examStarted = {};
 
   SCREENS['S-31'] = {
     dock: 'kham-benh',
     title: 'Ca khám',
-    note: 'CTA <b>Nhận khám</b> → trạng thái Đang khám; sau đó <b>Kê đơn</b> → S-32. 2 entry: S-30 và S-23. 5 nhóm nội dung khám + ICD-10 chưa có trường (Q-51) → để khối chờ dữ liệu, không bịa field.',
+    note: 'Nút <b>Bắt đầu khám</b> (đúng nhãn mobile M-S6 trong forms.md) → mở phần khám; <b>Hoàn tất khám</b> đặt <code>Trạng thái khám = Đã thực hiện</code>. Hệ thống <b>không có</b> trạng thái "Đang khám". 5 nhóm nội dung khám + ICD-10 chưa có trường (Q-51) → khối chờ dữ liệu, không bịa field.',
     render: function () {
       var e = D.exams[currentExam] || D.exams[0];
       var c = cust(e.customer);
-      var st = examState[e.ma_kham] || e.status;
-      var taken = st === 'Đang khám' || st === 'Đã khám';
+      var started = !!examStarted[e.ma_kham];
+      var done = e.status === 'Đã thực hiện';
 
       var body =
         '<div class="card-box card-box--pad">' +
         '<div class="flex items-center justify-between gap-2">' +
         '<div><div class="text-base font-semibold">' + c.full_name + '</div>' +
         '<div class="muted">' + c.gender + ' · ' + c.age + ' tuổi · ' + c.phone + '</div></div>' +
-        statusBadge(st) + '</div>' +
+        statusBadge(e.status) + '</div>' +
         '<div class="divide-line"></div>' +
         '<dl class="dl">' +
-        '<div class="kv"><dt>Mã khám</dt><dd>' + e.ma_kham + '</dd></div>' +
-        '<div class="kv"><dt>Loại khám</dt><dd>' + e.exam_type + '</dd></div>' +
+        '<div class="kv"><dt>Mã khám bệnh</dt><dd>' + e.ma_kham + '</dd></div>' +
+        '<div class="kv"><dt>Mục khám</dt><dd>' + e.muc_kham + '</dd></div>' +
+        '<div class="kv"><dt>Trạng thái khám</dt><dd>' + e.status + '</dd></div>' +
         '<div class="kv"><dt>Ngày khám</dt><dd>27/11/2026 · ' + e.time + '</dd></div>' +
-        '<div class="kv"><dt>Số tiền</dt><dd>' + money(e.paid || 350000) + '</dd></div>' +
-        '<div class="kv"><dt>Đã thanh toán</dt><dd>' + (e.paid ? money(e.paid) : 'Chưa thu') + '</dd></div>' +
+        '<div class="kv"><dt>Tổng tiền</dt><dd>' + money(e.total) + '</dd></div>' +
+        '<div class="kv"><dt>Đã TT</dt><dd>' + money(e.paid) + '</dd></div>' +
+        '<div class="kv"><dt>Mẫu khám</dt><dd>Chưa có danh mục</dd></div>' +
         '</dl>' +
         '<a class="btn btn-ghost btn-sm" href="#S-21a">Mở hồ sơ khách hàng</a>' +
         '</div>' +
@@ -295,27 +305,38 @@
           (c.background ? '<b>Bệnh nền:</b> ' + c.background + '.' : '') +
           '</span></div>' : '') +
 
-        secHead('Kết luận khám') +
         '<div class="card-box card-box--pad">' +
-        '<label class="field"><span class="field__label">Chẩn đoán</span>' +
-        '<textarea class="textarea" placeholder="Nhập chẩn đoán">' + (c.id === 'c1' ? 'Tăng huyết áp độ 1 — theo dõi' : '') + '</textarea></label>' +
-        '<label class="field"><span class="field__label">Kết luận</span>' +
-        '<textarea class="textarea" placeholder="Hướng xử trí, hẹn tái khám"></textarea></label>' +
-        '<div class="flex gap-2"><button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Đã chèn mẫu câu: Tái khám sau 2 tuần">Mẫu câu</button>' +
-        '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Đã lưu nháp lúc 10:12">Lưu nháp</button></div>' +
+        '<div class="muted">Ghi chú trước khám</div>' +
+        '<div class="text-sm">' + (e.note || 'Không có ghi chú trước khám.') + '</div>' +
         '</div>' +
+
+        ((started || done) ?
+          secHead('Kết luận khám') +
+          '<div class="card-box card-box--pad">' +
+          '<label class="field"><span class="field__label">Chẩn đoán</span>' +
+          '<textarea class="textarea" placeholder="Gõ phím @ để mở cửa sổ mẫu câu">' + (e.chan_doan || '') + '</textarea></label>' +
+          '<label class="field"><span class="field__label">Kết luận</span>' +
+          '<textarea class="textarea" placeholder="Hướng xử trí, hẹn tái khám">' + (e.ket_luan || '') + '</textarea></label>' +
+          '<div class="flex gap-2"><button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Đã chèn mẫu câu: Tái khám sau 2 tuần">Mẫu câu</button>' +
+          '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Đã lưu nháp lúc 10:12">Lưu nháp</button></div>' +
+          '</div>' : '') +
 
         '<div class="alert alert-soft"><span class="text-sm">Chờ dữ liệu: 5 nhóm nội dung khám, ICD-10, chỉ định cận lâm sàng và ảnh chưa có trường trong từ điển (Q-51) — không dựng field khi chưa chốt.</span></div>';
 
-      var foot = '<div class="foot">' +
-        (taken
-          ? '<a class="btn btn-primary" href="#S-32">Kê đơn</a>'
-          : '<button class="btn btn-primary" data-action="take-exam" data-exam="' + e.ma_kham + '" data-next="#S-32">Nhận khám</button>') +
-        '</div>';
+      var foot;
+      if (done) {
+        foot = '<div class="foot"><a class="btn btn-primary" href="#S-32">Kê đơn</a></div>';
+      } else if (!started) {
+        foot = '<div class="foot"><a class="btn btn-ghost" href="#S-32">Kê đơn</a>' +
+          '<button class="btn btn-primary" data-action="start-exam">Bắt đầu khám</button></div>';
+      } else {
+        foot = '<div class="foot"><a class="btn btn-ghost" href="#S-32">Kê đơn</a>' +
+          '<button class="btn btn-primary" data-action="finish-exam">Hoàn tất khám</button></div>';
+      }
 
       return shell({
         code: 'S-31', dock: 'kham-benh',
-        title: 'Ca khám', sub: st + ' · STT ' + e.stt,
+        title: 'Ca khám', sub: e.status + ' · STT ' + e.stt,
         back: '#S-30',
         body: body, foot: foot
       });
@@ -330,13 +351,13 @@
     title: 'Kê đơn',
     note: 'Cấp 4. 2 entry: từ S-31 và từ nút Kê đơn ở tab Đơn thuốc của S-21e. Lưu đơn xong về S-34.',
     render: function () {
-      var e = D.exams[0], c = cust(e.customer);
+      var e = D.exams[currentExam] || D.exams[0], c = cust(e.customer);
       var body =
         '<div class="card-box card-box--pad">' +
         '<div class="text-base font-semibold">' + c.full_name + '</div>' +
-        '<div class="muted">' + e.ma_kham + ' · ' + e.exam_type + '</div>' +
+        '<div class="muted">' + e.ma_kham + ' · ' + e.muc_kham + '</div>' +
         '</div>' +
-        '<label class="field"><span class="field__label">Chẩn đoán</span><input class="input" value="Tăng huyết áp độ 1 — theo dõi"></label>' +
+        '<label class="field"><span class="field__label">Chẩn đoán</span><textarea class="textarea" placeholder="Gõ phím @ để mở cửa sổ mẫu câu">' + (e.chan_doan || '') + '</textarea></label>' +
         secHead('Thuốc trong đơn', null) +
         '<div class="stack">' + lines.map(function (l, i) {
           return '<div class="card-box card-box--pad">' +
@@ -376,8 +397,8 @@
         rows(D.examHistory.map(function (h) {
           return '<div class="row"><div class="row__main">' +
             '<span class="row__title">' + h.ma_kham + '</span>' +
-            '<span class="row__sub">' + h.date + ' · ' + h.exam_type + '</span>' +
-            '<span class="row__meta">' + h.diagnosis + '</span></div>' + statusBadge(h.status) + '</div>';
+            '<span class="row__sub">' + h.date + ' · ' + h.muc_kham + '</span>' +
+            '<span class="row__meta">' + h.chan_doan + '</span></div>' + statusBadge(h.status) + '</div>';
         })) +
         '<div class="alert alert-soft"><span class="text-sm">Chưa có trường cho 5 nhóm nội dung khám, ICD-10, chỉ định và ảnh đính kèm (Q-51) — bệnh án trên mobile hiện chỉ xem tóm tắt.</span></div>';
 
@@ -397,7 +418,7 @@
           avatar: initials(c.full_name),
           title: c.full_name,
           sub: p.ma_don + ' · ' + p.item_count + ' thuốc',
-          meta: p.diagnosis,
+          meta: p.chan_doan,
           href: '#S-21e'
         });
       }));
@@ -454,13 +475,18 @@
     { id: 'S-21h', label: 'CSKH' }
   ];
   var activeCustomerTab = 'S-21a';
+  var currentCustomer = 0;
+  /* các bảng con của hồ sơ đều gắn `customer` → lọc theo khách đang mở */
+  function ofCustomer(list, id) {
+    return list.filter(function (x) { return x.customer === id; });
+  }
 
   SCREENS['S-21'] = {
     dock: 'khach-hang',
     title: 'Hồ sơ khách hàng',
-    note: '8 tab trong màn (<code>S-21a…h</code>) — không phải màn thật. Nút <b>Kê đơn</b> chỉ hiện ở tab Đơn thuốc; Bác sĩ không có nút Đặt lịch.',
+    note: '8 tab trong màn (<code>S-21a…h</code>) — không phải màn thật. Nút <b>Kê đơn</b> chỉ hiện ở tab Đơn thuốc; Bác sĩ không có nút Đặt lịch. <b>Hạng</b> và <b>Nguồn KH</b> là giá trị demo — web có cột nhưng chưa có danh mục.',
     render: function () {
-      var c = D.customers[0];
+      var c = D.customers[currentCustomer] || D.customers[0];
       var tabBar = '<div class="subnav"><div role="tablist" class="tabs tabs-box tabs-sm">' +
         CUSTOMER_TABS.map(function (t) {
           return '<a role="tab" href="#' + t.id + '" class="tab' + (t.id === activeCustomerTab ? ' tab-active' : '') + '">' + t.label + '</a>';
@@ -473,7 +499,7 @@
         '<span class="row__sub">' + c.ma_kh + ' · ' + c.phone + '</span></div>' +
         '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="Gọi ' + c.phone + '">' + ic('phone') + '</button>' +
         '</div>' +
-        '<div class="pill-row">' + badge(c.hang, 'info') + badge(c.branch, 'none') + (c.allergy ? badge('Dị ứng ' + c.allergy, 'bad') : '') + '</div>' +
+        '<div class="pill-row">' + badge(c.branch, 'none') + (c.allergy ? badge('Dị ứng ' + c.allergy, 'bad') : '') + '</div>' +
         '</div>';
 
       var content = '';
@@ -486,39 +512,60 @@
           '<div class="kv"><dt>Điện thoại</dt><dd>' + c.phone + '</dd></div>' +
           '<div class="kv"><dt>Địa chỉ</dt><dd>' + c.address + '</dd></div>' +
           '<div class="kv"><dt>Chi nhánh</dt><dd>' + c.branch + '</dd></div>' +
-          '<div class="kv"><dt>Hạng</dt><dd>' + c.hang + '</dd></div>' +
-          '<div class="kv"><dt>Nguồn khách</dt><dd>' + c.nguon_kh + '</dd></div>' +
+          '<div class="kv"><dt>Hạng</dt><dd>' + txt(c.hang) + '</dd></div>' +
+          '<div class="kv"><dt>Nguồn KH</dt><dd>' + txt(c.nguon_kh) + '</dd></div>' +
           '<div class="kv"><dt>Người chăm sóc</dt><dd>' + c.care_staff + '</dd></div>' +
           '<div class="kv"><dt>Ngày tạo</dt><dd>' + c.created_at + '</dd></div>' +
           '</dl></div>' +
           '<p class="muted">Bác sĩ chỉ đọc hồ sơ — sửa thông tin khách thuộc CSKH (S-22).</p>';
       } else if (activeCustomerTab === 'S-21b') {
-        content = '<div class="card-box">' + rows(D.appointmentHistory.map(function (a) {
-          return row({ title: a.date + ' · ' + a.time, sub: a.type + ' · ' + a.service, side: statusBadge(a.status) });
-        })) + '</div>' +
-          '<p class="muted">Chỉ đọc. Bác sĩ không có nút Đặt lịch (không có S-24).</p>';
+        var appts = ofCustomer(D.appointmentHistory, c.id);
+        content = (appts.length ? '<div class="card-box">' + rows(appts.map(function (a) {
+          return row({ title: a.date + ' · ' + a.time, sub: a.type + ' · ' + a.service, meta: a.duration + ' · ' + a.note });
+        })) + '</div>' : empty({
+          title: 'Chưa có lịch hẹn',
+          desc: 'Khách này chưa có lịch hẹn nào trong hệ thống. Lịch hẹn do lễ tân hoặc Hotline tạo trên Desktop.'
+        })) +
+          '<p class="muted">Chỉ đọc. Bác sĩ không có nút Đặt lịch (không có S-24). Lịch hẹn chưa có bộ trạng thái có dữ liệu trên web (Q-04).</p>';
       } else if (activeCustomerTab === 'S-21c') {
-        content = D.packages.map(function (p) {
+        var packs = ofCustomer(D.packages, c.id);
+        content = packs.length ? packs.map(function (p) {
           return '<div class="card-box card-box--pad">' +
-            '<div class="text-base font-semibold">' + p.service + '</div>' +
+            '<div class="text-base font-semibold">' + txt(p.service) + '</div>' +
             '<div class="muted">Hiệu lực đến ' + p.valid_to + '</div>' +
             '<progress class="progress progress-neutral" value="' + p.used + '" max="' + p.total + '"></progress>' +
             '<div class="kv"><dt>Đã dùng ' + p.used + '/' + p.total + ' buổi</dt><dd>Còn ' + p.remaining + ' buổi</dd></div>' +
             '</div>';
-        }).join('');
+        }).join('') : empty({
+          title: 'Chưa mua gói dịch vụ',
+          desc: 'Khách chưa có liệu trình hoặc gói dịch vụ nào còn hiệu lực. Gói được tạo khi khách thanh toán ở quầy.'
+        });
       } else if (activeCustomerTab === 'S-21d') {
-        content = '<div class="card-box">' + rows(D.examHistory.map(function (h) {
-          return row({ title: h.date + ' · ' + h.exam_type, sub: h.diagnosis, side: statusBadge(h.status) });
-        })) + '</div>';
+        var examsC = ofCustomer(D.examHistory, c.id);
+        content = examsC.length ? '<div class="card-box">' + rows(examsC.map(function (h) {
+          return row({ title: h.date + ' · ' + h.muc_kham, sub: h.chan_doan, side: statusBadge(h.status) });
+        })) + '</div>' : empty({
+          title: 'Chưa có ca khám',
+          desc: 'Khách chưa khám lần nào. Ca khám được tạo khi khách đến quầy hoặc từ lịch hẹn.'
+        });
       } else if (activeCustomerTab === 'S-21e') {
-        content = '<div class="card-box">' + rows(D.customerPrescriptions.map(function (p) {
-          return row({ title: p.ma_don, sub: p.date + ' · ' + p.item_count + ' thuốc', meta: p.diagnosis });
+        var rxs = ofCustomer(D.customerPrescriptions, c.id);
+        content = (rxs.length ? '<div class="card-box">' + rows(rxs.map(function (p) {
+          return row({ title: p.ma_don, sub: p.date + ' · ' + p.item_count + ' thuốc', meta: p.chan_doan });
         })) + '</div>' +
-          '<a class="btn btn-primary" href="#S-32">Kê đơn</a>';
+          '<a class="btn btn-primary" href="#S-32">Kê đơn</a>' : empty({
+          title: 'Chưa có đơn thuốc',
+          desc: 'Khách chưa được kê đơn lần nào. Đơn được tạo trong ca khám ở tab Khám bệnh.',
+          cta: { href: '#S-32', label: 'Kê đơn cho khách này' }
+        }));
       } else if (activeCustomerTab === 'S-21f') {
-        content = '<div class="card-box">' + rows(D.invoices.map(function (v) {
+        var bills = ofCustomer(D.invoices, c.id);
+        content = (bills.length ? '<div class="card-box">' + rows(bills.map(function (v) {
           return row({ title: v.ma_phieu + ' · ' + money(v.total), sub: v.created_at + ' · đã thu ' + money(v.paid), meta: v.remaining ? 'Còn lại ' + money(v.remaining) : 'Đã thu đủ', side: statusBadge(v.status) });
-        })) + '</div>' +
+        })) + '</div>' : empty({
+          title: 'Chưa có phiếu thu',
+          desc: 'Khách chưa phát sinh phiếu thu nào. Phiếu thu do thu ngân tạo ở quầy.'
+        })) +
           '<p class="muted">Bác sĩ chỉ xem để tư vấn công nợ — không thu tiền trên mobile.</p>';
       } else if (activeCustomerTab === 'S-21g') {
         content = '<div class="alert alert-warning alert-soft"><span class="text-sm"><b>Dị ứng:</b> ' + (c.allergy || 'Không ghi nhận') + '</span></div>' +
@@ -528,19 +575,27 @@
           '</dl></div>' +
           '<div class="alert alert-soft"><span class="text-sm">Dữ liệu tiền sử chi tiết chưa có trong web (IA §9 #5) — phần này mới có dị ứng + bệnh nền.</span></div>';
       } else {
+        var cares = ofCustomer(D.careTasks, c.id);
+        var comps = ofCustomer(D.complaints, c.id);
         content = secHead('Việc chăm sóc') +
-          '<div class="card-box">' + rows(D.careTasks.map(function (t) {
-            return row({ title: t.task_type, sub: t.care_date + ' · ' + t.handler, meta: t.note, side: statusBadge(t.status) });
-          })) + '</div>' +
+          (cares.length ? '<div class="card-box">' + rows(cares.map(function (t) {
+            return row({ title: t.loai, sub: t.care_date + ' · ' + t.handler, meta: t.note });
+          })) + '</div>' : empty({
+            title: 'Không có việc chăm sóc',
+            desc: 'Khách chưa có việc chăm sóc nào được giao. CSKH tạo việc sau mỗi buổi điều trị.'
+          })) +
           secHead('Khiếu nại') +
-          '<div class="card-box">' + rows(D.complaints.map(function (k) {
-            return row({ title: k.complaint_type, sub: k.content, meta: k.process_date, side: statusBadge(k.status) });
-          })) + '</div>';
+          (comps.length ? '<div class="card-box">' + rows(comps.map(function (k) {
+            return row({ title: k.loai, sub: k.content, meta: k.process_date + ' · ' + k.handler + ' · ' + k.status });
+          })) + '</div>' : empty({
+            title: 'Không có khiếu nại',
+            desc: 'Khách chưa gửi khiếu nại nào. Khiếu nại từ Patient App hoặc Hotline sẽ hiện ở đây.'
+          }));
       }
 
       return shell({
         code: 'S-21', dock: 'khach-hang', subnav: tabBar,
-        title: c.full_name, sub: c.ma_kh + ' · ' + c.hang,
+        title: c.full_name, sub: c.ma_kh + ' · ' + c.phone,
         back: '#S-20',
         body: header + content
       });
@@ -741,11 +796,21 @@
       return;
     }
 
-    if (a === 'take-exam') {
+    if (a === 'start-exam') {
       ev.preventDefault();
-      examState[el.getAttribute('data-exam')] = 'Đang khám';
+      examStarted[(D.exams[currentExam] || D.exams[0]).ma_kham] = true;
       paint();
-      toast('Đã nhận khám. Ca chuyển sang trạng thái Đang khám.');
+      toast('Đã bắt đầu khám — nhập chẩn đoán và kết luận');
+      return;
+    }
+    if (a === 'finish-exam') {
+      ev.preventDefault();
+      var ex = D.exams[currentExam] || D.exams[0];
+      ex.status = 'Đã thực hiện';
+      currentFilter = 'Đã thực hiện';
+      toast('Đã hoàn tất khám — ca chuyển sang Đã thực hiện');
+      location.hash = '#S-30';
+      paint();
       return;
     }
 
@@ -820,6 +885,17 @@
     var idx = -1;
     D.exams.forEach(function (e, i) { if (cust(e.customer).full_name === title.textContent) idx = i; });
     if (idx >= 0) currentExam = idx;
+  });
+
+  /* chọn khách hàng khi bấm từ danh sách khách */
+  document.addEventListener('click', function (ev) {
+    var r = ev.target.closest('.row[href^="#S-21"]');
+    if (!r) return;
+    var title = r.querySelector('.row__title');
+    if (!title) return;
+    var idx = -1;
+    D.customers.forEach(function (c, i) { if (c.full_name === title.textContent) idx = i; });
+    if (idx >= 0) currentCustomer = idx;
   });
 
   window.addEventListener('hashchange', paint);
