@@ -51,7 +51,7 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 | `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. Ngưỡng lấy từ `roles.js` (số tab, số màn, frame link chéo). |
 | `audit-wireframe.py` | Chạy Edge headless cho **6 vai trò** → đọc JSON → chấm ngưỡng → bảng tổng hợp PASS/FAIL. `--role <id>` để chạy lẻ. |
 | `screenshot.py` | Chụp picker + board 6 vai trò + 3 màn lẻ, tự cắt phần nền trắng đệm ở cuối ảnh board. |
-| `_selftest.html` | 37 bước test thao tác thật: cấu hình 6 vai trò, luồng Bác sĩ (khám → hoàn tất → hồ sơ), đổi vai trò bằng hash, luồng Hotline (CSKH → thu tiền), router chặn màn ngoài quyền. |
+| `_selftest.html` | 47 bước test thao tác thật: cấu hình 6 vai trò · luồng Bác sĩ (khám → hoàn tất → hồ sơ) · đổi vai trò bằng hash · luồng Hotline (CSKH → thu tiền) · **nút back về màn vừa xem (kể cả dock)** · router chặn màn ngoài quyền. |
 | `_v1/` | Kit v1 viết tay 18 component (giữ để đối chứng, không dùng nữa). |
 
 ### Màn chọn vai trò nằm ngoài app shell
@@ -68,6 +68,25 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 | Bàn phím/screen reader | `role="tab"` + `aria-selected` | `aria-pressed` |
 
 Không dùng chip cho điều hướng màn và không dùng tab cho filter — dễ đọc nhầm luồng.
+
+### Nút back — về màn vừa xem, không phải màn cha cố định
+
+App giữ một **lịch sử màn trong phiên** (`navStack` trong `app.js`): nút back trên app bar trỏ về **màn vừa xem trước đó**, giữ cả tab và khách đang mở.
+
+| Đi từ | Bấm back | Trước đây |
+|---|---|---|
+| `S-20` → hồ sơ khách `S-21b` → **`S-24` Đặt lịch** | về đúng hồ sơ khách, tab **Lịch hẹn** | về `S-23` Danh sách lịch hẹn (mất khách đang xem) |
+| Hồ sơ khách tab Thanh toán `S-21f` → `S-50` Cần thu | về hồ sơ khách tab Thanh toán | không có back (S-50 là màn gốc tab) |
+| `S-41` việc CSKH → hồ sơ khách | về đúng việc CSKH đang xử lý | về `S-20` danh sách |
+| Mở `S-24` từ Trang chủ `S-10` | về `S-10` | về `S-23` |
+
+Quy ước:
+
+- **Vào tab bằng dock = đổi tab**, không phải "màn trước" → xoá lịch sử, màn gốc không có nút back (thoát bằng dock, đúng 1 dock active).
+- Màn gốc tab vẫn **có** back nếu được mở bằng **link trong nội dung** (vd. `S-21f` → `S-50`), vì lúc đó nó là màn phía trước thật.
+- Đổi **tab trong cùng một màn** (`S-21a → S-21b`) không đẩy lịch sử vì tab không phải màn.
+- Đổi vai trò (hash `#role:` hoặc nút **Đổi vai trò**) **xoá** lịch sử — màn cũ có thể ngoài quyền vai trò mới.
+- Board mode hiện toàn bộ màn nên không dùng lịch sử; nút back trong board giữ link khai báo của màn.
 
 ## Kiểm nhất quán
 
@@ -91,7 +110,7 @@ Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp s�
 
 Lần chạy gần nhất: **PASS — 6 vai trò · 89 màn · 0 lỗi, 0 cảnh báo**.
 
-Selftest: mở `_selftest.html` bằng Edge/Chrome → **ALL PASS / 37 bước**.
+Selftest: mở `_selftest.html` bằng Edge/Chrome → **ALL PASS / 47 bước**.
 
 Vì sao không dùng PrebuiltUI: xem `decisions.md` 2026-11-27 — MIT nhưng 0 primitive app mobile, nút 38–40px < 40, màu indigo + shadow lệch master Figma. Bằng chứng đo: `_v1/_test-prebuiltui.html`.
 

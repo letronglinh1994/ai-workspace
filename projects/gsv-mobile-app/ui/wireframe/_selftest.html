@@ -160,6 +160,60 @@ step('S-52', function () {
   run();
 });
 
+/* ---------------- 4b. Nút back = màn vừa xem ---------------- */
+step('back', function () {
+  location.hash = '#S-20';
+  setTimeout(function () {
+    var row = live().querySelector('.row[data-customer="c2"]');
+    ok('Mở được hồ sơ khách từ S-20', !!row);
+    row.click();
+    setTimeout(function () {
+      var c = live();
+      var who = c.querySelector('.appbar__title').textContent;
+      ok('Hồ sơ khách mở đúng tab Thông tin', c.id === 'S-21' && c.querySelector('.subnav .tab-active').textContent === 'Thông tin');
+      location.hash = '#S-21b';
+      setTimeout(function () {
+        var b = live();
+        ok('Tab Lịch hẹn đang chọn', b.querySelector('.subnav .tab-active').textContent === 'Lịch hẹn');
+        var link = b.querySelector('a[href="#S-24"]');
+        ok('Có nút Đặt lịch cho khách này', !!link);
+        link.click();
+        setTimeout(function () {
+          var n = live();
+          var back = n.querySelector('.appbar a[aria-label="Quay lại"]');
+          ok('S-24 mở đúng', n.id === 'S-24');
+          ok('Back từ S-24 → hồ sơ khách tab Lịch hẹn', !!back && back.getAttribute('href') === '#S-21b');
+          back.click();
+          setTimeout(function () {
+            var r = live();
+            ok('Bấm back về đúng hồ sơ khách', r.id === 'S-21' && r.querySelector('.subnav .tab-active').textContent === 'Lịch hẹn');
+            ok('Hồ sơ khách vẫn đúng người', r.querySelector('.appbar__title').textContent === who);
+            run();
+          }, 180);
+        }, 180);
+      }, 180);
+    }, 180);
+  }, 180);
+});
+
+/* ---------------- 4c. Dock là đổi tab — không phải "màn trước" ---------------- */
+step('back-dock', function () {
+  location.hash = '#S-21f';
+  setTimeout(function () {
+    location.hash = '#S-50';
+    setTimeout(function () {
+      var b = live().querySelector('.appbar a[aria-label="Quay lại"]');
+      ok('S-50 mở từ hồ sơ khách → back về đúng hồ sơ khách', !!b && b.getAttribute('href') === '#S-21f');
+      live().querySelector('.dock a[href="#S-20"]').click();
+      setTimeout(function () {
+        var n = live();
+        ok('Vào tab bằng dock → không có back', n.id === 'S-20' && !n.querySelector('.appbar a[aria-label="Quay lại"]'));
+        run();
+      }, 180);
+    }, 180);
+  }, 180);
+});
+
 /* ---------------- 5. Router chặn màn ngoài quyền ---------------- */
 step('guard', function () {
   location.hash = '#S-31';

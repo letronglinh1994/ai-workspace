@@ -32,6 +32,9 @@
     currentCare = 0;
     currentComplaint = 0;
     activeCustomerTab = (ROLE.cross && ROLE.cross['S-21'] && ROLE.cross['S-21'].tab) || 'S-21a';
+    /* đổi vai trò → bỏ lịch sử màn của vai trò cũ (màn có thể không thuộc quyền mới) */
+    navStack = [];
+    paintEntry = null;
   }
 
   /* ---------------- helpers ---------------- */
@@ -181,6 +184,8 @@
     var subnav = o.subnav !== undefined ? o.subnav : subnavHtml(loc);
     var dockAttr = dockTab || 'none';
     var back = o.back !== undefined ? o.back : (loc.outside ? loc.outside.back : null);
+    /* Nút back = màn vừa xem (nếu có). Vào bằng dock thì lịch sử đã bị xoá → không back. */
+    if (o.code === paintCode && backTarget) back = backTarget;
     return '<div class="screen" id="' + o.code + '" data-code="' + o.code + '" data-dock="' + dockAttr + '"' + (o.hidden ? ' hidden' : '') + '>' +
       '<div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="statusbar__net">5G</span><span class="statusbar__batt"></span></span></div>' +
       appbar({ title: o.title, sub: o.sub, actions: o.actions, back: back }) +
@@ -211,6 +216,14 @@
   var afterCareType = 'Tất cả';
   var afterCareRange = '7 ngày';
   var lastReceipt = null;
+
+  /* Lịch sử màn trong phiên: nút back quay về màn VỪA XEM, không phải màn cha
+     cố định. Ví dụ: S-20 → hồ sơ khách (S-21b) → Đặt lịch (S-24) → back về
+     đúng hồ sơ khách ở tab Lịch hẹn. `paintEntry` = màn của lần paint trước. */
+  var navStack = [];
+  var paintEntry = null;
+  var paintCode = null;
+  var backTarget = null;
 
   var book = {
     step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải',
@@ -1563,6 +1576,21 @@
     var target = resolve(location.hash);
     /* resolve() có thể đổi role qua hash #role:<id> → tính lại danh sách màn. */
     ORDER = window.roleAllScreens(ROLE_ID);
+
+    /* Lịch sử màn: chỉ đẩy khi ĐỔI MÀN (đổi tab trong cùng màn không đẩy —
+       tab không phải màn). Dock xoá lịch sử ngay ở listener bên dưới.
+       Board mode không có back nên bỏ qua. */
+    var entry = { code: target.screen, tab: target.screen === 'S-21' ? activeCustomerTab : null };
+    if (!boardMode && paintEntry && paintEntry.code !== entry.code) {
+      navStack.push(paintEntry);
+      if (navStack.length > 30) navStack.shift();
+    }
+    paintEntry = entry;
+    paintCode = boardMode ? null : entry.code;
+    var prev = navStack.length ? navStack[navStack.length - 1] : null;
+    backTarget = (!boardMode && prev && ORDER.indexOf(prev.code) >= 0)
+      ? '#' + (prev.tab || prev.code) : null;
+
     root.innerHTML = ORDER.map(function (id) {
       var s = SCREENS[id];
       if (!s) return '';
@@ -1674,6 +1702,15 @@
     box.scrollLeft += ev.deltaY;
     ev.preventDefault();
   }, { passive: false });
+
+  /* Dock = đổi tab, không phải "màn trước" → xoá lịch sử màn (màn gốc không có back).
+     Dùng capture để chạy trước khi hashchange kịp paint. */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('.dock a') : null;
+    if (!a) return;
+    navStack = [];
+    paintEntry = null;
+  }, true);
 
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-action]');
