@@ -21,6 +21,8 @@
 | 10 | Thông báo | `notification` | M-P10 · push cả 2 app | Một phần (7% trường Đủ — 1/14) | `thong-bao.md` | Đủ file |
 
 > Thực thể #9 gộp 3 bảng vì luôn được dùng cùng nhau (chọn chi nhánh, người tạo, người xử lý, phân quyền menu). Khi làm sẽ tách bảng trường theo từng bảng, giữ một file.
+>
+> **Chưa có file (không tính vào 10/10):** `commission` (Hoa hồng cá nhân — màn mới `S-64`, QĐ #6). Chưa khảo sát phân hệ báo cáo hoa hồng ⇒ mới có **đề xuất 7 trường** ở `screens-fields.md`, chưa đủ bằng chứng để thành thực thể. **Blocker wireframe `S-64`**; `S-64` là Giai đoạn 2 (`brief.md:192`) nên không chặn đợt hiện tại.
 
 ## 2. Quy ước key của dự án
 
@@ -45,8 +47,8 @@
 | Trường `Một phần` | 69 (40%) |
 | Trường `Mobile-only` | 21 (12%) |
 | Trường `[?]` chờ trả lời | 48 (28%) — mỗi ô có `Q-xx` |
-| Màn có mapping (`screens-fields.md`) | **58 mã màn** |
-| Câu hỏi mở | **Q-30 … Q-90** (61 câu) |
+| Màn có mapping (`screens-fields.md`) | **56 mã màn** = 78% của 72 mã IA (16 mã còn lại ở mục `Chưa map`: `S-21g` `S-33` `P-35` `S-15` + 11 màn không gắn thực thể + `S-13`). Số `58`/`59` ở bản trước là đếm tay sai — đã đối lại bằng cách đếm dòng bảng |
+| Câu hỏi mở | **Q-30 … Q-90 + Q-97 … Q-101** (66 câu) — `Q-91…Q-96` đã dùng ở `sitemap-by-role.md` (câu hỏi cấp màn), nên từ điển nhảy sang `Q-97` để không trùng mã |
 | Audit `audit-data-dictionary.py` | **PASS** — 10 thực thể · 173 trường · 0 lỗi · 0 cảnh báo |
 
 Phân bố theo thực thể (số trường · % `Đủ`):
@@ -135,11 +137,17 @@ python3 .opencode/skills/ux-design/ux-data-dictionary/scripts/audit-data-diction
 | Q-88 | `Người nhận` là nhân viên hay khách (khoá đa hình hay 2 bảng); 1 thông báo nhiều người nhận lưu thế nào; `ref_type`/`ref_id` có tồn tại để mở đúng bản ghi? | `notification.recipient_id` · `ref_type` · `ref_id` | Backend |
 | Q-89 | Có thông báo trong app song song push; có cần `Trạng thái gửi` + gửi lại khi khách không nhận push; đánh dấu đã đọc theo hành vi nào? | `notification.channel` · `delivery_status` · `sent_at` · `read_at` | BA/backend |
 | Q-90 | Cài đặt nhận thông báo (P-54, S-62): danh mục loại được bật/tắt; loại giao dịch nào bắt buộc nhận; lưu ở đâu? | (Cài đặt nhận thông báo) | BA/backend |
+| Q-97 | **Hoa hồng cá nhân (`S-64`)**: có bảng/endpoint hoa hồng trên hệ thống trung tâm không; kỳ hoa hồng (tháng / kỳ lương / tuỳ chọn); doanh số tính hoa hồng lấy từ đâu (phiếu thu · ca khám · gói); % hoa hồng lưu theo nhân viên / dịch vụ / bậc; trạng thái chi trả gồm giá trị nào; có xem được hoa hồng của nhân viên khác không? | `commission_period` · `revenue_base` · `commission_rate` · `commission_amount` · `payout_status` · `paid_at` | BA/backend |
+| Q-98 | **Luồng kết thúc khám (`S-31`)**: "Cho về" là **hành động nghiệp vụ riêng** (endpoint/màn riêng, có ghi nhận thời điểm ra về) hay chỉ là kết quả của việc đặt `Trạng thái khám = Đã thực hiện`? Có bắt buộc nhập `Chẩn đoán`/`Kết luận` trước khi cho về? Có cảnh báo khi còn chỉ định dịch vụ chưa thực hiện / công nợ chưa thu? | `status` · `diagnosis` · `conclusion` | BA/backend |
+| Q-99 | **Chỉ định dịch vụ trong ca khám**: bảng/màn nào của web (không có trên form ca khám đã khảo sát); mỗi dòng chỉ định gồm trường gì (dịch vụ, số buổi/số lượng, đơn giá, chiết khấu, trạng thái thực hiện, người chỉ định, thời điểm); có sinh **dòng phải thu**/phiếu thu hay chỉ ghi nhận để điều dưỡng thực hiện; chỉ định có sửa/huỷ được sau khi lưu? | `service_order.*` (chưa có) · quan hệ Ca khám 1–n Chỉ định dịch vụ | BA/backend |
+| Q-100 | **Hẹn tái khám trong ca khám**: có trường `Ngày tái khám` / `Số ngày tái khám` lưu trên ca khám không, hay bắt buộc tạo **lịch hẹn mới** (liên kết ca khám ↔ lịch hẹn)? Có giá trị mặc định theo `Mục khám`/dịch vụ; ai xác nhận với khách (bác sĩ hay lễ tân); khách không đến thì xử lý ở đâu? | `rebook_date` · `rebook_days` (chưa có) · quan hệ Ca khám 0–1 Lịch hẹn | BA |
+| Q-101 | **Khoá sửa sau khi kết thúc khám**: ca `Đã thực hiện` còn sửa `Chẩn đoán`/`Kết luận`/kê đơn/chỉ định dịch vụ được không; sửa có ghi log/phiên bản bệnh án; bác sĩ khác (hoặc cùng bác sĩ ngày hôm sau) mở lại được không; huỷ ca (`Hủy bỏ`) có cần lý do? | `record_status` · `diagnosis` · `conclusion` · (audit bệnh án) | BA/backend |
 
 ## 5. Việc tiếp theo
 
 1. **Trả lời câu hỏi mở** — ưu tiên các câu chặn wireframe: `Q-30` (độ dài `ma_kh`/`full_name`/`phone`/`address`) · `Q-37` (NOT NULL) · `Q-38` (định dạng SĐT) · `Q-44` (mã lịch hẹn / mã ca khám / mã đơn / mã phiếu) · `Q-51` (nội dung khám + ICD-10) · `Q-56` (cấu trúc dòng thuốc) · `Q-75…Q-78` (gói dịch vụ) · `Q-86…Q-89` (thông báo).
 2. **Wireframe** dùng cột `Trường (key)` làm checklist: mỗi ô ghi `Field/<key>`; field không có trong từ điển = blocker.
+   - **`S-64` Hoa hồng cá nhân** là màn duy nhất hiện **chưa có thực thể** ⇒ chỉ dựng khung + `[?]` khi tới Giai đoạn 2, sau khi trả lời `Q-97`.
 3. **Gói dịch vụ (7% Đủ) và Thông báo (7% Đủ)** chưa đủ mức field → chỉ dựng khung + empty state, không cam kết lưới field cho tới khi có câu trả lời.
 4. **48 trường `[?]`** không chặn dựng khung màn, nhưng chặn `maxLength` / keyboard / validation — chốt trước khi sang UI chi tiết.
 5. **Figma:** bảng dữ liệu dạng visual ở `Section/GSV · Data Dictionary` (file `MoRZoglm5QBEAMhABK607c`, page ` ↳ UX Architecture`) — mỗi thực thể một card, cùng style bảng với `Section/GSV · IA Tables`.

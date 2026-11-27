@@ -5,7 +5,7 @@
 | Tên thực thể | Ca khám |
 | Mã | examination |
 | Module | M-S6 (Khám bệnh) · M-S2 (Trang chủ) · M-S8 (Bệnh án — một phần) · M-P5 (Lịch sử khám) |
-| Màn dùng | S-14 · S-21d · S-30 · S-31 · P-30 · P-31 |
+| Màn dùng | S-21d · S-30 · S-31 · P-30 · P-31 (`S-14` Ca khám hôm nay **bỏ toàn hệ thống** 27/11/2026 — QĐ #5/F6) |
 | Khoá chính | `ma_kham` — mã nghiệp vụ `Mã khám bệnh` (IA §3); quy tắc sinh mã + kiểu chưa xác nhận (Q-44) |
 | Quan hệ | n–1 Khách hàng · n–1 Bác sĩ (nhân viên) · n–1 Chi nhánh · 1–n Đơn thuốc · 0–1 Lịch hẹn · 1–1 Bệnh án (chưa có bảng) · 1–n Chỉ định dịch vụ (chưa có bảng) · 1–n Ảnh cận lâm sàng (chưa có bảng) |
 | Mức đủ | Một phần — 24% trường Đủ (4/17) · 9 trường Một phần · 3 trường `[?]` · 1 mobile-only. Lý do: web **chưa có màn chi tiết ca khám** nên 5 nhóm nội dung khám (bệnh sử, lâm sàng, chẩn đoán, hướng xử trí, lời dặn), ICD-10 và trạng thái ký bệnh án **không có bằng chứng** (gap-vs-ba M-S6 ≈ 40%); danh mục `Mẫu khám` trống |
@@ -39,7 +39,7 @@
 - `Chiết khấu` (`discount_amount`, number, đơn vị `đ`): thuộc nghiệp vụ Desktop.
 - `Ghi chú trên hoá đơn điện tử` (text): phục vụ xuất HĐĐT, ngoài phạm vi mobile (brief §8).
 
-**Chưa có trường vì chưa có bằng chứng** (ghi để orchestrator route, **không** bịa field): 5 nhóm nội dung khám theo BA (bệnh sử · khám lâm sàng · chẩn đoán · hướng xử trí · lời dặn), ICD-10, chỉ định dịch vụ, ảnh cận lâm sàng, trạng thái ký số → Q-51.
+**Chưa có trường vì chưa có bằng chứng** (ghi để orchestrator route, **không** bịa field): 5 nhóm nội dung khám theo BA (bệnh sử · khám lâm sàng · chẩn đoán · hướng xử trí · lời dặn), ICD-10, chỉ định dịch vụ, ảnh cận lâm sàng, trạng thái ký số → Q-51. **Hành động sau khám** (`Cho về` · `Kê dịch vụ` · `Hẹn tái khám`) chưa có bằng chứng trên web (chỉ `Kê đơn` là màn `/prescription` có thật) → Q-98 … Q-101.
 
 ## Quan hệ
 
@@ -49,9 +49,9 @@
 | Ca khám | n–1 | Nhân viên (bác sĩ) | `doctor_id` → `staff.id` | S-30 lọc ca của bác sĩ đăng nhập |
 | Ca khám | n–1 | Chi nhánh | `branch_id` → `branch.id` | Mọi danh sách lọc theo chi nhánh phiên |
 | Ca khám | 1–n | Đơn thuốc | ? | Form đơn thuốc **không có** field ca khám (chỉ `Mã khách hàng`) → khoá nối chưa xác nhận (Q-57) |
-| Ca khám | 0–1 | Lịch hẹn | ? | Không có khoá nối ở cả hai phía (Q-57) |
+| Ca khám | 0–1 | Lịch hẹn | ? | Không có khoá nối ở cả hai phía (Q-57); hẹn tái khám có tạo lịch hẹn mới gắn ca khám hay không chưa rõ (Q-100) |
 | Ca khám | 1–1 | Bệnh án | ? | IA §3 vẽ Bệnh án dưới Ca khám nhưng chưa có bảng/màn trên web (Q-51) |
-| Ca khám | 1–n | Chỉ định dịch vụ | ? | Không có trên form ca khám đã khảo sát (gap-vs-ba M-S6) → Q-51 |
+| Ca khám | 1–n | Chỉ định dịch vụ | ? | Không có trên form ca khám đã khảo sát (gap-vs-ba M-S6) → Q-51 · Q-99 |
 | Ca khám | 1–n | Ảnh cận lâm sàng | ? | Mobile-only theo brief §6.2 (chụp ảnh bằng camera) — lưu ở đâu chưa có (Q-51) |
 | Ca khám | 1–n | Phiếu thu | ? | `Đã TT` cần nguồn từ phiếu thu — chưa rõ 1 ca ↔ nhiều phiếu hay 1 phiếu (Q-52, Q-53) |
 
@@ -68,4 +68,8 @@
 | Q-59 | Trường nào của ca khám được hiển thị cho khách ở P-31: `Ghi chú trước khám`, `Kết luận`, `Chẩn đoán` — mức tóm tắt theo cấu hình nào? | `pre_exam_note` · `conclusion` · `diagnosis` | BA |
 | Q-30 | Độ dài + định dạng `ma_kh` (đã hỏi ở pilot) — ảnh hưởng ô chọn bệnh nhân | `customer_id` | Backend/BA |
 | Q-41 | Bảng `branch` / `staff` dùng khoá `id` (uuid) hay mã nghiệp vụ? | `branch_id` · `doctor_id` | Backend |
+| Q-98 | "Cho về" là hành động nghiệp vụ riêng hay chỉ là đặt `Trạng thái khám = Đã thực hiện`; có bắt buộc nhập chẩn đoán/kết luận trước khi cho về; có cảnh báo còn chỉ định/công nợ chưa xong? | `status` · `diagnosis` · `conclusion` | BA/backend |
+| Q-99 | Chỉ định dịch vụ trong ca khám nằm ở bảng/màn nào; mỗi dòng gồm trường gì; có sinh dòng phải thu không; có sửa/huỷ sau khi lưu? | (bảng chưa có) · quan hệ 1–n Chỉ định dịch vụ | BA/backend |
+| Q-100 | Hẹn tái khám: lưu ngày/số ngày tái khám trên ca khám hay tạo lịch hẹn mới; có mặc định theo dịch vụ; ai xác nhận với khách? | (trường chưa có) · quan hệ 0–1 Lịch hẹn | BA |
+| Q-101 | Ca `Đã thực hiện` có được sửa chẩn đoán/kết luận/kê đơn/chỉ định không; sửa có ghi log/phiên bản; huỷ ca có cần lý do? | `record_status` · `diagnosis` · `conclusion` | BA/backend |
 | IA Q-03 | Có API khung giờ/slot để biết ca nào đang chờ không (S-30 xếp theo thứ tự chờ)? | `stt` | Backend |
