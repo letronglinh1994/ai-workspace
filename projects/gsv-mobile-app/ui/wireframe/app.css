@@ -1,0 +1,340 @@
+/* ============================================================================
+   GSV Wireframe — lớp app shell trên DaisyUI 5
+   - DaisyUI: vendor/daisyui.css (MIT 5.8.3) → lo phần primitive
+     (btn · badge · tab · dock · stat · input · toggle · modal · table ·
+      progress · alert · avatar · collapse · skeleton · steps · toast)
+   - File này: theme map về token DS + 6 phần khung mà không thư viện nào có
+     (screen · app bar · list row · empty · date strip · quick action)
+   ========================================================================== */
+
+/* ---------- Theme: grayscale 2 lớp, không bóng, radius theo DS ---------- */
+:root {
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f6f8;
+  --color-base-300: #e6e9ee;
+  --color-base-content: #0f1115;
+
+  --color-primary: #0f1115;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5f6772;
+  --color-secondary-content: #ffffff;
+  --color-accent: #23508f;
+  --color-accent-content: #ffffff;
+  --color-neutral: #333940;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #23508f;
+  --color-info-content: #ffffff;
+  --color-success: #1e6b3a;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5a00;
+  --color-warning-content: #ffffff;
+  --color-error: #9b2c2c;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  /* token riêng của khung */
+  --ink-2: #5f6772;
+  --ink-3: #667085;
+  --line: #e6e9ee;
+  --hit: 44px;
+  --screen-w: 375px;
+  --screen-h: 812px;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  padding: 32px;
+  background: #f5f6f8;
+  color: #0f1115;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- Trang bọc (board / single) ---------- */
+.head { max-width: 1180px; margin: 0 auto 24px; }
+.head h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 600; }
+.head p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.head__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; color: var(--ink-2); }
+.head__links code { font-size: 12px; }
+
+.board { display: flex; flex-wrap: wrap; gap: 32px 24px; justify-content: flex-start; max-width: 1180px; margin: 0 auto; }
+.group { width: 100%; max-width: 1180px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; color: #333940; }
+.cell { display: flex; flex-direction: column; }
+.cap { display: flex; gap: 8px; align-items: baseline; width: var(--screen-w); margin-bottom: 8px; font-size: 12px; color: var(--ink-2); }
+.cap b { color: #0f1115; font-weight: 600; }
+.note { width: var(--screen-w); margin-top: 8px; padding-left: 12px; border-left: 2px solid #cdd2d9; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+
+/* Chế độ 1 màn: thu khung lại giữa trang */
+body.single-mode { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100vh; }
+body.single-mode .head { display: none; }
+body.single-mode .board { display: block; }
+body.single-mode .group, body.single-mode .cap, body.single-mode .note { display: none; }
+
+/* ---------- Screen ---------- */
+.screen {
+  width: var(--screen-w);
+  height: var(--screen-h);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-base-100);
+  border: 1px solid #cdd2d9;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.screen[hidden] { display: none; }
+
+/* status bar giả lập */
+.statusbar {
+  height: 28px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.statusbar__right { display: flex; align-items: center; gap: 6px; }
+.statusbar__net { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.statusbar__batt { width: 20px; height: 10px; border: 1px solid #333940; border-radius: 3px; position: relative; }
+.statusbar__batt::after { content: ""; position: absolute; inset: 1px 3px 1px 1px; background: #333940; border-radius: 1px; }
+
+/* ---------- App bar ---------- */
+.appbar {
+  height: 56px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--color-base-100);
+}
+
+.appbar--plain { padding-left: 16px; }
+
+.appbar__text { flex: 1 1 auto; min-width: 0; padding-left: 4px; }
+.appbar__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appbar__sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.appbar .btn { width: var(--hit); height: var(--hit); min-height: var(--hit); padding: 0; }
+.appbar .btn svg { width: 20px; height: 20px; }
+
+/* ---------- Body ---------- */
+.viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+.viewport::-webkit-scrollbar { display: none; }
+/* viewport là flex column + overflow:auto → con phải giữ chiều cao gốc, không co lại */
+.viewport > * { flex-shrink: 0; }
+.viewport > .empty--center { flex-shrink: 1; }
+.viewport--pad { padding: 16px; gap: 16px; }
+.viewport--flush { gap: 0; }
+
+.pad { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.pad--flush-b { padding-bottom: 0; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.stack--16 { gap: 16px; }
+
+.foot {
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--color-base-100);
+  display: flex;
+  gap: 8px;
+}
+.foot .btn { flex: 1 1 0; min-height: var(--hit); }
+
+/* ---------- Tab con (segmented) ---------- */
+.subnav {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.subnav::-webkit-scrollbar { display: none; }
+.subnav .tabs { width: 100%; flex-wrap: nowrap; }
+.subnav .tab { min-height: 40px; font-size: 12px; padding: 0 10px; flex: 0 0 auto; white-space: nowrap; }
+.tabs--inset { margin: 16px 16px 8px; }
+
+/* ---------- Section + card ---------- */
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sec-head h2 { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600; }
+.sec-head a { font-size: 12px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid #cdd2d9; }
+
+.card-box {
+  background: var(--color-base-100);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card-box--pad { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- KPI ---------- */
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.kpi__label { font-size: 12px; color: var(--ink-2); }
+.kpi__value { font-size: 24px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi__unit { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+
+/* ---------- Quick action ---------- */
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.quick a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 4px; border-radius: 12px; background: var(--color-base-200);
+  text-align: center; text-decoration: none; color: #333940; font-size: 12px; line-height: 1.25;
+  min-height: 64px;
+}
+.quick a:active { background: var(--color-base-300); }
+.quick svg { width: 20px; height: 20px; }
+
+/* ---------- List row (mobile) ---------- */
+.rows { display: flex; flex-direction: column; background: var(--color-base-100); }
+.row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  min-height: var(--hit);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none; color: inherit;
+}
+.row:last-child { border-bottom: 0; }
+.row:active { background: var(--color-base-200); }
+.row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row__title { font-size: 16px; line-height: 1.25; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__sub { font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__meta { font-size: 12px; color: var(--ink-2); }
+.row__side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.row__time { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.row__chev { width: 16px; height: 16px; color: var(--ink-3); flex: 0 0 auto; }
+.row--static:active { background: transparent; }
+
+/* ---------- Date strip ---------- */
+.datestrip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.datestrip__item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 0; border-radius: 8px; border: 0; background: transparent;
+  font-size: 12px; color: var(--ink-2); cursor: pointer; font-family: inherit;
+}
+.datestrip__day { font-size: 14px; font-weight: 600; }
+.datestrip__item--on { background: var(--color-primary); color: var(--color-primary-content); }
+
+/* ---------- Empty state ---------- */
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 32px 24px; }
+.empty--center { flex: 1 1 auto; justify-content: center; }
+.empty__icon { width: 40px; height: 40px; color: var(--ink-3); }
+.empty__title { font-size: 16px; font-weight: 600; }
+.empty__desc { font-size: 14px; color: var(--ink-2); max-width: 260px; }
+
+/* ---------- Dock (bottom nav) ---------- */
+/* DaisyUI .dock là position:fixed cho app thật — trong khung wireframe phải để static */
+.dock {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  flex: 0 0 auto;
+  height: 64px;
+  border-top: 1px solid var(--line);
+  background: var(--color-base-100);
+  padding: 0 0 4px;
+  justify-content: space-around;
+}
+.dock > a, .dock > button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 12px; color: var(--ink-3); text-decoration: none; background: transparent; border: 0;
+  min-height: 56px; cursor: pointer; font-family: inherit;
+}
+.dock > a svg, .dock > button svg { width: 22px; height: 22px; }
+.dock > a.dock-active, .dock > button.dock-active {
+  color: var(--color-primary); font-weight: 600;
+}
+
+/* ---------- Form ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field__label { font-size: 12px; color: var(--ink-2); }
+.field__hint { font-size: 12px; color: var(--ink-3); }
+.input, .select, .textarea { width: 100%; min-height: var(--hit); font-size: 14px; }
+.textarea { min-height: 88px; padding: 8px 12px; }
+
+.select { appearance: none; }
+.btn { min-height: var(--hit); font-size: 14px; font-weight: 600; }
+.btn-sm { min-height: var(--hit); font-size: 12px; }
+/* Toggle: giữ kích thước switch nhỏ nhưng cả hàng là nhãn → vùng chạm = hàng 44px */
+.toggle { flex: 0 0 auto; }
+
+/* ---------- Misc ---------- */
+.muted { font-size: 12px; color: var(--ink-2); }
+.hint { padding: 8px 12px; font-size: 12px; color: var(--ink-2); }
+.divide-line { height: 1px; background: var(--line); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.kv dt { color: var(--ink-2); flex: 0 0 auto; }
+.kv dd { margin: 0; text-align: right; font-weight: 500; max-width: 210px; }
+.dl { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.alert { font-size: 14px; }
+.steps .step { font-size: 12px; }
+.tabs .tab { min-height: var(--hit); }
+
+/* Trong chế độ board, màn không active vẫn hiển thị; board để chiều cao tự do
+   để thấy hết nội dung (trong app thật viewport sẽ cuộn) */
+body.board-mode .screen { display: flex !important; height: auto; min-height: var(--screen-h); }
+body.board-mode .viewport { overflow: visible; }
+
+/* ---------- Micro utilities ----------
+   DaisyUI 5 bản CSS thuần KHÔNG kèm utility của Tailwind (.flex, .w-10…).
+   Chỉ khai báo đúng những lớp shell dùng — không phải Tailwind, không mở rộng. */
+.flex { display: flex; }
+.grow { flex: 1 1 auto; }
+.flex-1 { flex: 1 1 0; }
+.flex-2 { flex: 2 1 0; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+
+.w-10 { width: 40px; }
+.w-14 { width: 56px; }
+.w-16 { width: 64px; }
+.rounded-full { border-radius: 999px; }
+.bg-base-300 { background-color: var(--color-base-300); }
+.text-base-content { color: var(--color-base-content); }
+
+.text-sm { font-size: 14px; line-height: 1.3; }
+.text-base { font-size: 16px; line-height: 1.25; }
+.text-lg { font-size: 18px; line-height: 1.25; }
+.font-semibold { font-weight: 600; }
+.opacity-60 { opacity: 0.6; }
+.text-center { text-align: center; }
+.mt-8 { margin-top: 8px; }

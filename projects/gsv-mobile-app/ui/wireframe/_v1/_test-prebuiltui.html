@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test PrebuiltUI vs kit nội bộ — 375px</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+
+<h1 class="board__title" style="max-width:900px;margin:0 auto 8px">Test: PrebuiltUI (copy nguyên class) ở khung 375px</h1>
+<p class="board__meta" style="max-width:900px;margin:0 auto 24px">Markup lấy đúng từ prebuiltui.com/components/buttons và /components/card (MIT). Đặt cạnh kit nội bộ để so.</p>
+
+<div class="board__row" style="align-items:flex-start">
+
+  <!-- ---------- PrebuiltUI ---------- -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">A</span><span>PrebuiltUI — copy nguyên class</span></div>
+    <div class="screen" style="padding:16px;gap:16px;display:flex;flex-direction:column">
+      <p class="text-xs text-slate-500 m-0">Nút (buttons)</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="px-6 py-2 active:scale-95 transition bg-gray-500/15 border border-blue-500 rounded text-blue-500 text-sm font-medium" data-m="pb1">Bordered</button>
+        <button type="button" class="px-6 py-2 active:scale-95 transition bg-blue-500 rounded text-white shadow-lg shadow-blue-500/30 text-sm font-medium" data-m="pb2">Shadow</button>
+        <button class="group px-8 py-2.5 bg-indigo-600 rounded-lg text-white cursor-pointer active:scale-95 transition duration-300 hover:bg-indigo-700" data-m="pb3">Hover Me</button>
+      </div>
+
+      <p class="text-xs text-slate-500 m-0">Card (card)</p>
+      <div class="p-4 bg-white rounded-lg shadow max-w-80">
+        <p class="text-gray-900 text-xl font-semibold uppercase m-0">Daily mix</p>
+        <p class="text-gray-500 text-sm m-0">12 Tracks</p>
+        <p class="text-gray-900 font-semibold text-sm mb-3 m-0">Frontend Radio</p>
+        <img class="rounded-md w-full" src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=700&auto=format&fit=crop" alt="">
+      </div>
+
+      <div class="flex items-center p-2 border border-black/10 rounded-xl w-full">
+        <img src="https://assets.prebuiltui.com/components/card/card-houseImage1.png" alt="" class="w-full max-w-[118px] rounded-lg object-cover">
+        <div class="ml-4">
+          <h3 class="text-lg text-zinc-900 m-0">The Ridgewood Apartment</h3>
+          <p class="text-base text-zinc-600 m-0">Aspen, Colorado</p>
+          <p class="text-lg text-zinc-900 mt-3 m-0">$2.5 M</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 m-0" id="measure">đang đo…</p>
+    </div>
+    <p class="screen__note">Không có: khung màn, app bar, list row, bottom nav, date strip, empty state, KPI. Phải tự viết — tức là vẫn phải làm kit.</p>
+  </div>
+
+  <!-- ---------- Kit nội bộ ---------- -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">B</span><span>Kit nội bộ — same job</span></div>
+    <div class="screen">
+      <div class="appbar"><div class="appbar__title">Nút</div></div>
+      <div class="body">
+        <div class="btn-row">
+          <div class="btn btn--ghost">Bordered</div>
+          <div class="btn btn--primary">Shadow</div>
+        </div>
+        <div class="card">
+          <div class="section-h"><h2 class="section-h__title">Daily mix</h2><span class="muted">12 tracks</span></div>
+          <div class="row">
+            <div class="avatar">NH</div>
+            <div class="row__main"><span class="row__title">Nguyễn Thị Hồng</span><span class="row__sub">0912 345 678</span></div>
+            <span class="chip chip--warn">Chờ khám</span>
+          </div>
+          <div class="row">
+            <div class="avatar">QB</div>
+            <div class="row__main"><span class="row__title">Lê Quốc Bảo</span><span class="row__sub">0987 654 321</span></div>
+            <span class="chip chip--success">Đã đến</span>
+          </div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tabbar__item tabbar__item--on"><span>Trang chủ</span></div>
+        <div class="tabbar__item"><span>Khám bệnh</span></div>
+        <div class="tabbar__item"><span>Khách hàng</span></div>
+        <div class="tabbar__item"><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Cùng dữ liệu, cùng khung. Kiểm được bằng script: 4 tab, không màu rời, contrast đạt.</p>
+  </div>
+</div>
+
+<script>
+  const out = [];
+  ["pb1", "pb2", "pb3"].forEach(function (id) {
+    const el = document.querySelector('[data-m="' + id + '"]');
+    if (el) out.push(id + " " + el.offsetHeight + "px");
+  });
+  const t = document.querySelectorAll(".screen")[0].querySelectorAll("button");
+  document.getElementById("measure").textContent =
+    "Chiều cao nút PrebuiltUI: " + out.join(" · ") + " — vùng chạm cần ≥ 44px";
+</script>
+</body>
+</html>

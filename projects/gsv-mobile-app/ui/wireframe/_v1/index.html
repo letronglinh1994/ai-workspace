@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSV Mobile App — Wireframe Bác sĩ (HTML)</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-6v-6H10v6H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stetho" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9.5h3.5l1.5 2.5 1.5-2.5H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 15h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 6.5a3 3 0 0 1 0 6M17.5 20c0-2.2-1-3.8-2.5-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c0-3.5 3.4-5.5 7.5-5.5s7.5 2 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.5v4M16 3.5v4M3.5 10.5h17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2.5H4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="board__head">
+  <h1 class="board__title">GSV Staff App — Wireframe tab gốc · Bác sĩ</h1>
+  <p class="board__meta">4 tab gốc + 2 state · sitemap bản 4 (27/11/2026) · khung 375×812 · dữ liệu mẫu, không phải khách thật</p>
+  <div class="board__legend">
+    <span>1 thang chữ: 12 · 14 · 16 · 18 · 24</span>
+    <span>1 thang khoảng cách: 4 · 8 · 12 · 16 · 24 · 32</span>
+    <span>1 thang bo góc: 8 · 12 · 16 · 24 · full</span>
+    <span>Mọi khối dựng từ 18 component của <code>wireframe.css</code></span>
+    <span>Vùng chạm ≥ 44px</span>
+  </div>
+</header>
+
+<div class="board__group">Tab 1 · Trang chủ</div>
+<div class="board__row">
+
+  <!-- ================= S-10 Trang chủ ================= -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">S-10</span><span>Trang chủ · khối ① thống kê ② shortcut ③ section</span></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="status__dots"><span class="status__dot"></span><span class="status__dot"></span><span class="status__dot"></span></span></div>
+
+      <div class="appbar">
+        <div class="appbar__title">Xin chào, BS. Trần Minh<span class="appbar__sub">Thứ Năm, 27/11 · CN Quận 1</span></div>
+        <svg class="icon"><use href="#i-bell"/></svg>
+      </div>
+
+      <div class="body">
+        <div class="section-h"><h2 class="section-h__title">Hôm nay</h2><a class="section-h__link" href="#">Lịch khám</a></div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi__label">Chờ khám</span><span class="kpi__value">4 <span class="kpi__unit">ca</span></span></div>
+          <div class="kpi"><span class="kpi__label">Đang khám</span><span class="kpi__value">1 <span class="kpi__unit">ca</span></span></div>
+          <div class="kpi"><span class="kpi__label">Đã khám</span><span class="kpi__value">7 <span class="kpi__unit">ca</span></span></div>
+          <div class="kpi"><span class="kpi__label">Lịch hẹn</span><span class="kpi__value">6 <span class="kpi__unit">lượt</span></span></div>
+        </div>
+
+        <div class="quick">
+          <div class="quick__item"><svg class="icon"><use href="#i-cal"/></svg><span class="quick__label">Lịch hẹn</span></div>
+          <div class="quick__item"><svg class="icon"><use href="#i-stetho"/></svg><span class="quick__label">DS chờ khám</span></div>
+          <div class="quick__item"><svg class="icon"><use href="#i-search"/></svg><span class="quick__label">Tra khách</span></div>
+          <div class="quick__item"><svg class="icon"><use href="#i-pill"/></svg><span class="quick__label">Đơn đã kê</span></div>
+        </div>
+
+        <div class="section-h"><h2 class="section-h__title">Ca chờ khám</h2><a class="section-h__link" href="#">Xem tất cả</a></div>
+
+        <div class="card card--flush">
+          <div class="list">
+            <div class="row">
+              <div class="avatar">NH</div>
+              <div class="row__main"><span class="row__title">Nguyễn Thị Hồng</span><span class="row__sub">STT 12 · Nội tổng quát</span></div>
+              <div class="row__side"><span class="row__time">08:30</span><span class="chip chip--warn">Chờ khám</span></div>
+            </div>
+            <div class="row">
+              <div class="avatar">QB</div>
+              <div class="row__main"><span class="row__title">Lê Quốc Bảo</span><span class="row__sub">STT 13 · Cơ xương khớp</span></div>
+              <div class="row__side"><span class="row__time">09:00</span><span class="chip chip--warn">Chờ khám</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-h"><h2 class="section-h__title">Lịch hẹn hôm nay</h2><a class="section-h__link" href="#">Xem tất cả</a></div>
+
+        <div class="card card--flush">
+          <div class="list">
+            <div class="row">
+              <div class="row__main"><span class="row__title">Vũ Đình Nam</span><span class="row__sub">10:00 · Khám mới · Tim mạch</span></div>
+              <div class="row__side"><span class="chip chip--danger">Đã huỷ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <div class="tabbar__item tabbar__item--on"><svg class="icon"><use href="#i-home"/></svg><span>Trang chủ</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-stetho"/></svg><span>Khám bệnh</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-users"/></svg><span>Khách hàng</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-user"/></svg><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Không hiện thẻ <b>Đơn chờ kê</b> — XĐ-22 chưa có màn nguồn. Mọi section là preview, chạm vào mới sang màn (Trang chủ không có màn con).</p>
+  </div>
+</div>
+
+<div class="board__group">Tab 2 · Khám bệnh › tab con mặc định “Lịch khám”</div>
+<div class="board__row">
+
+  <!-- ================= S-23 Lịch khám ================= -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">S-23</span><span>Lịch hẹn (theo ngày) · chỉ đọc · mặc định hôm nay</span></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="status__dots"><span class="status__dot"></span><span class="status__dot"></span><span class="status__dot"></span></span></div>
+
+      <div class="appbar">
+        <div class="appbar__title">Lịch khám<span class="appbar__sub">Thứ Năm, 27/11/2026</span></div>
+        <svg class="icon"><use href="#i-cal"/></svg>
+      </div>
+
+      <div class="body body--flush">
+        <div class="datestrip">
+          <div class="datestrip__item"><span>T2</span><span class="datestrip__day">24</span></div>
+          <div class="datestrip__item"><span>T3</span><span class="datestrip__day">25</span></div>
+          <div class="datestrip__item"><span>T4</span><span class="datestrip__day">26</span></div>
+          <div class="datestrip__item datestrip__item--on"><span>T5</span><span class="datestrip__day">27</span></div>
+          <div class="datestrip__item"><span>T6</span><span class="datestrip__day">28</span></div>
+          <div class="datestrip__item"><span>T7</span><span class="datestrip__day">29</span></div>
+          <div class="datestrip__item"><span>CN</span><span class="datestrip__day">30</span></div>
+        </div>
+
+        <div class="list">
+          <div class="row">
+            <div class="row__side"><span class="row__time">08:30</span></div>
+            <div class="row__main"><span class="row__title">Nguyễn Thị Hồng</span><span class="row__sub">Tái khám · Nội tổng quát</span></div>
+            <span class="chip chip--success">Đã đến</span>
+          </div>
+          <div class="row">
+            <div class="row__side"><span class="row__time">09:00</span></div>
+            <div class="row__main"><span class="row__title">Lê Quốc Bảo</span><span class="row__sub">Khám mới · Cơ xương khớp</span></div>
+            <span class="chip">Chưa đến</span>
+          </div>
+          <div class="row">
+            <div class="row__side"><span class="row__time">09:30</span></div>
+            <div class="row__main"><span class="row__title">Phạm Thu Hà</span><span class="row__sub">Tái khám · Da liễu</span></div>
+            <span class="chip">Chưa đến</span>
+          </div>
+          <div class="row">
+            <div class="row__side"><span class="row__time">10:00</span></div>
+            <div class="row__main"><span class="row__title">Vũ Đình Nam</span><span class="row__sub">Khám mới · Tim mạch</span></div>
+            <span class="chip chip--danger">Đã huỷ</span>
+          </div>
+          <div class="row">
+            <div class="row__side"><span class="row__time">10:30</span></div>
+            <div class="row__main"><span class="row__title">Đỗ Minh Châu</span><span class="row__sub">Tái khám · Nội tổng quát</span></div>
+            <span class="chip">Chưa đến</span>
+          </div>
+          <div class="row">
+            <div class="row__side"><span class="row__time">11:00</span></div>
+            <div class="row__main"><span class="row__title">Hoàng Anh Tuấn</span><span class="row__sub">Tái khám · Cơ xương khớp</span></div>
+            <span class="chip chip--success">Đã đến</span>
+          </div>
+        </div>
+
+        <p class="muted">Chạm một lịch hẹn để mở ca khám</p>
+      </div>
+
+      <nav class="tabbar">
+        <div class="tabbar__item"><svg class="icon"><use href="#i-home"/></svg><span>Trang chủ</span></div>
+        <div class="tabbar__item tabbar__item--on"><svg class="icon"><use href="#i-stetho"/></svg><span>Khám bệnh</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-users"/></svg><span>Khách hàng</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-user"/></svg><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Chạm 1 lịch hẹn → <b>S-31 thẳng</b> (QĐ-5, không qua danh sách trung gian). Không có nút <b>Đặt lịch</b> — Bác sĩ không có S-24.</p>
+  </div>
+
+  <!-- ================= S-23 empty ================= -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">S-23</span><span>state <b>empty</b> · ngày chưa có lịch hẹn</span></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="status__dots"><span class="status__dot"></span><span class="status__dot"></span><span class="status__dot"></span></span></div>
+
+      <div class="appbar">
+        <div class="appbar__title">Lịch khám<span class="appbar__sub">Chủ Nhật, 30/11/2026</span></div>
+        <svg class="icon"><use href="#i-cal"/></svg>
+      </div>
+
+      <div class="body body--flush">
+        <div class="datestrip">
+          <div class="datestrip__item"><span>T2</span><span class="datestrip__day">24</span></div>
+          <div class="datestrip__item"><span>T3</span><span class="datestrip__day">25</span></div>
+          <div class="datestrip__item"><span>T4</span><span class="datestrip__day">26</span></div>
+          <div class="datestrip__item"><span>T5</span><span class="datestrip__day">27</span></div>
+          <div class="datestrip__item"><span>T6</span><span class="datestrip__day">28</span></div>
+          <div class="datestrip__item"><span>T7</span><span class="datestrip__day">29</span></div>
+          <div class="datestrip__item datestrip__item--on"><span>CN</span><span class="datestrip__day">30</span></div>
+        </div>
+
+        <div class="empty empty--center">
+          <div class="empty__title">Ngày này chưa có lịch hẹn</div>
+          <div class="empty__desc">Không có khách nào đặt lịch với bạn trong ngày 30/11. Chọn ngày khác, hoặc xem hàng chờ ở tab DS chờ khám.</div>
+          <div class="btn btn--ghost">Chọn ngày khác</div>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <div class="tabbar__item"><svg class="icon"><use href="#i-home"/></svg><span>Trang chủ</span></div>
+        <div class="tabbar__item tabbar__item--on"><svg class="icon"><use href="#i-stetho"/></svg><span>Khám bệnh</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-users"/></svg><span>Khách hàng</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-user"/></svg><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Empty theo ux-writing: tiêu đề nói đúng chuyện gì · mô tả 2 câu nêu cách xử lý · 1 CTA. Không dùng chữ “Không có dữ liệu”.</p>
+  </div>
+</div>
+
+<div class="board__group">Tab 3 · Khách hàng › tab con mặc định “Danh sách”</div>
+<div class="board__row">
+
+  <!-- ================= S-20 Danh sách khách hàng ================= -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">S-20</span><span>Danh sách khách hàng · tìm + sắp xếp</span></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="status__dots"><span class="status__dot"></span><span class="status__dot"></span><span class="status__dot"></span></span></div>
+
+      <div class="appbar">
+        <div class="appbar__title">Khách hàng</div>
+        <svg class="icon"><use href="#i-plus"/></svg>
+      </div>
+
+      <div class="body body--flush">
+        <div class="pad">
+          <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><span>Tìm tên hoặc số điện thoại</span></div>
+          <div class="section-h">
+            <span class="muted">Sắp xếp: Ngày tạo</span>
+            <span class="chip chip--outline">CN Quận 1</span>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="row">
+            <div class="avatar">NH</div>
+            <div class="row__main"><span class="row__title">Nguyễn Thị Hồng</span><span class="row__sub">0912 345 678</span></div>
+            <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+          </div>
+          <div class="row">
+            <div class="avatar">QB</div>
+            <div class="row__main"><span class="row__title">Lê Quốc Bảo</span><span class="row__sub">0987 654 321</span></div>
+            <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+          </div>
+          <div class="row">
+            <div class="avatar">TH</div>
+            <div class="row__main"><span class="row__title">Phạm Thu Hà</span><span class="row__sub">0903 112 233</span></div>
+            <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+          </div>
+          <div class="row">
+            <div class="avatar">VN</div>
+            <div class="row__main"><span class="row__title">Vũ Đình Nam</span><span class="row__sub">0938 445 566</span></div>
+            <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+          </div>
+          <div class="row">
+            <div class="avatar">MC</div>
+            <div class="row__main"><span class="row__title">Đỗ Minh Châu</span><span class="row__sub">0977 889 900</span></div>
+            <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+          </div>
+          <div class="row">
+            <div class="avatar">AT</div>
+            <div class="row__main"><span class="row__title">Hoàng Anh Tuấn</span><span class="row__sub">0966 223 344</span></div>
+            <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <div class="tabbar__item"><svg class="icon"><use href="#i-home"/></svg><span>Trang chủ</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-stetho"/></svg><span>Khám bệnh</span></div>
+        <div class="tabbar__item tabbar__item--on"><svg class="icon"><use href="#i-users"/></svg><span>Khách hàng</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-user"/></svg><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Dòng danh sách chỉ 2 dòng chữ: <code>full_name</code> + <code>phone</code> (data dictionary §2). <code>ma_kh</code> · <code>hang</code> · <code>branch_id</code> để trong hồ sơ, không lên dòng.</p>
+  </div>
+
+  <!-- ================= S-20 empty search ================= -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">S-20</span><span>state <b>empty</b> · tìm không ra kết quả</span></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="status__dots"><span class="status__dot"></span><span class="status__dot"></span><span class="status__dot"></span></span></div>
+
+      <div class="appbar">
+        <div class="appbar__title">Khách hàng</div>
+        <svg class="icon"><use href="#i-plus"/></svg>
+      </div>
+
+      <div class="body body--flush">
+        <div class="pad">
+          <div class="search"><svg class="icon icon--sm"><use href="#i-search"/></svg><span>0909 88 77 66</span></div>
+        </div>
+
+        <div class="empty empty--center">
+          <div class="empty__title">Không tìm thấy khách hàng</div>
+          <div class="empty__desc">Không có khách nào khớp “0909 88 77 66”. Thử số điện thoại khác, hoặc tìm theo tên và mã khách.</div>
+          <div class="btn btn--ghost">Xoá từ khoá</div>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <div class="tabbar__item"><svg class="icon"><use href="#i-home"/></svg><span>Trang chủ</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-stetho"/></svg><span>Khám bệnh</span></div>
+        <div class="tabbar__item tabbar__item--on"><svg class="icon"><use href="#i-users"/></svg><span>Khách hàng</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-user"/></svg><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Empty của tìm kiếm phải nêu lại từ khoá + 2 cách sửa (số khác · tìm theo tên/mã). Không có CTA tạo khách vì Bác sĩ không có S-22.</p>
+  </div>
+</div>
+
+<div class="board__group">Tab 4 · Tài khoản</div>
+<div class="board__row">
+
+  <!-- ================= S-60 Tài khoản ================= -->
+  <div class="cell">
+    <div class="screen__cap"><span class="screen__code">S-60</span><span>Tài khoản · hồ sơ + 3 màn con</span></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="status__dots"><span class="status__dot"></span><span class="status__dot"></span><span class="status__dot"></span></span></div>
+
+      <div class="appbar">
+        <div class="appbar__title">Tài khoản</div>
+      </div>
+
+      <div class="body">
+        <div class="card">
+          <div class="row">
+            <div class="avatar avatar--lg">TM</div>
+            <div class="row__main">
+              <span class="row__title">BS. Trần Minh</span>
+              <span class="row__sub">Mã NV: NV-0142</span>
+            </div>
+          </div>
+          <div class="section-h">
+            <span class="chip chip--info">Bác sĩ</span>
+            <span class="chip chip--outline">CN Quận 1</span>
+          </div>
+        </div>
+
+        <div class="card card--flush">
+          <div class="list">
+            <div class="row">
+              <div class="row__main"><span class="row__title">Đổi mật khẩu</span><span class="row__sub">Cập nhật mật khẩu đăng nhập</span></div>
+              <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+            </div>
+            <div class="row">
+              <div class="row__main"><span class="row__title">Cài đặt</span><span class="row__sub">Thông báo · Bảo mật · Ngôn ngữ</span></div>
+              <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+            </div>
+            <div class="row">
+              <div class="row__main"><span class="row__title">Trợ giúp &amp; phiên bản</span><span class="row__sub">Hotline 1900 6789 · v1.0.0 (build 42)</span></div>
+              <svg class="icon icon--sm"><use href="#i-chev"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="btn btn--ghost btn--block">Đăng xuất</div>
+      </div>
+
+      <nav class="tabbar">
+        <div class="tabbar__item"><svg class="icon"><use href="#i-home"/></svg><span>Trang chủ</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-stetho"/></svg><span>Khám bệnh</span></div>
+        <div class="tabbar__item"><svg class="icon"><use href="#i-users"/></svg><span>Khách hàng</span></div>
+        <div class="tabbar__item tabbar__item--on"><svg class="icon"><use href="#i-user"/></svg><span>Tài khoản</span></div>
+      </nav>
+    </div>
+    <p class="screen__note">Trường hiển thị: <code>full_name</code> · <code>role_id</code> · <code>branch_id</code> · <code>username</code>. 3 màn con S-61 / S-62 / S-63 chưa dựng trong lô này.</p>
+  </div>
+</div>
+
+</body>
+</html>
