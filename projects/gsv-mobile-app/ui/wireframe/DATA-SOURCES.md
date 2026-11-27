@@ -33,7 +33,7 @@
 | `S-10` Trang chủ | 4 KPI: `Chưa thực hiện` / `Lịch hẹn` / `Đã thực hiện` / `Đơn đã kê` | KPI tự chọn từ dữ liệu có thật (trạng thái khám + lịch hẹn + đơn thuốc); web không có màn dashboard mobile tương ứng → QĐ-3 |
 | `S-23` Lịch khám | dải ngày + dòng lịch hẹn: giờ, `Loại`, `Dịch vụ`, `Thời lượng`, `Ghi chú` | `screen-inventory.md:40` (cột lịch hẹn) · `forms.md:40-54` (form lịch hẹn) |
 | `S-30` Danh sách khám | filter theo `Trạng thái khám`; dòng: bệnh nhân, `Mục khám`, `STT`, `Đã TT`, giờ | `screen-inventory.md:54` (15 cột, M-S6 giữ `Trạng thái`/`Bệnh nhân`/`Loại khám`/`Đã TT`) |
-| `S-31` Ca khám | `Mã khám bệnh`, `Mục khám`, `Trạng thái khám`, `Ngày khám`, `Tổng tiền`, `Đã TT`, `Mẫu khám`, `Ghi chú trước khám`, `Chẩn đoán`, `Kết luận` | `forms.md:66-76` (form ca khám) · `screen-inventory.md:54` (cột `Chẩn đoán`, `Kết luận`) |
+| `S-31` Ca khám | `Mã khám bệnh`, `Mục khám`, `Trạng thái khám`, `Ngày khám`, `Tổng tiền`, `Đã TT`, `Mẫu khám`, `Ghi chú trước khám`, `Chẩn đoán`, `Kết luận` · 4 việc sau khám: `Cho về` · `Kê đơn` · `Kê dịch vụ` `[?]` · `Hẹn tái khám` `[?]` | `forms.md:66-76` (form ca khám) · `screen-inventory.md:54` (cột `Chẩn đoán`, `Kết luận`) · `forms.md:88-96` (kê đơn) · `gap-vs-ba.md:90,158` (thiếu chỉ định dịch vụ, chưa mở màn ca khám) |
 | `S-32` Kê đơn | `Chẩn đoán`, dòng thuốc (tên, số lượng, liều, cách dùng), `Lời dặn bác sĩ` | `forms.md:88-96` |
 | `S-33` Bệnh án | tra cứu + dòng: mã khám, ngày, `Mục khám`, `Chẩn đoán`, trạng thái | `screen-inventory.md:54` |
 | `S-34` Đơn đã kê | mã đơn, ngày, khách, số thuốc, `Chẩn đoán & Lời dặn` | `screen-inventory.md:66` |
@@ -90,6 +90,9 @@
 | Badge trạng thái **lịch hẹn** | Web có cột `Trạng thái` nhưng 0 dòng → chưa biết bộ giá trị | Q-04 (`gap-vs-ba.md:65,164`) |
 | Badge trạng thái **việc chăm sóc** | Web có cột nhưng 0 dòng | `gap-vs-ba.md` §CSKH |
 | 5 nhóm nội dung khám, ICD-10, chỉ định cận lâm sàng, ảnh | Chưa có trường | Q-51 |
+| Chỉ định dịch vụ trong ca khám (`S-31` → `Kê dịch vụ`) | Không có trên form ca khám đã khảo sát; `gap-vs-ba.md:90` xếp "Thiếu" | Q-51 · Q-99 |
+| `Ngày tái khám` / `Số ngày tái khám` | Không có trường trên ca khám; web chỉ có `Mục khám = Tái khám (Không thu tiền)` | Q-100 |
+| Hành động "Cho về" như một nghiệp vụ riêng | `Trạng thái khám` chỉ 3 giá trị, không có "Cho về" | Q-98 |
 | Trạng thái "Đang khám" | Hệ thống chỉ có 3 trạng thái khám → không có bước trung gian | `enums.md:13` |
 | `Mẫu khám` | Dropdown web **trống** khi khảo sát | `forms.md:69` |
 | `Nguồn lịch hẹn`, `Chọn kho` | Dropdown trống | `forms.md:52,89` |
@@ -104,7 +107,9 @@
 |---|---|---|
 | Xem lịch hẹn theo ngày → mở ca khám | ✔ (`/appointment` → `/examination`) | Lịch hẹn và ca khám là **2 thực thể riêng**; web không tự sinh ca khám từ lịch hẹn |
 | Danh sách khám lọc theo `Trạng thái khám` | ✔ (`/examination` filter) | |
-| Tạo/đổi `Trạng thái khám` | ✔ (form ca khám) | Mobile: `Bắt đầu khám` → `Hoàn tất khám` = `Đã thực hiện` |
+| Tạo/đổi `Trạng thái khám` | ✔ (form ca khám) | Mobile: `Bắt đầu khám` → nhập chẩn đoán/kết luận → `Kết thúc khám` mở 4 việc; **`Cho về` = đặt `Đã thực hiện`** (chờ BA xác nhận — Q-98) |
+| Chỉ định dịch vụ / cận lâm sàng trong ca khám | ✕ (không có trên form đã khảo sát) | `gap-vs-ba.md:90` xếp "Thiếu"; chỉ dựng khối "chờ dữ liệu" + badge `Chờ BA`, không bịa field (Q-51 · Q-99) |
+| Hẹn tái khám từ ca khám | ✕ (web chỉ có `Mục khám = Tái khám (Không thu tiền)`) | Dựng nút mở `S-24` với khách đã chọn; trường ngày tái khám chưa có (Q-100) |
 | Kê đơn sau khám | ✔ (`/prescription`) | Web có nút `Thêm mới và đi tới khám bệnh`; đơn gắn `Mã khách hàng` + `Chẩn đoán` |
 | Tra hồ sơ khách, xem 8 nhóm dữ liệu | ✔ (`/customer` + các màn liên quan) | Mobile gộp thành tab trong hồ sơ |
 | Khiếu nại: xem loại + trạng thái | ✔ (`/complain`) | Marketing/Hotline ghi nội dung xử lý; Admin chỉ đọc; Bác sĩ chỉ xem |

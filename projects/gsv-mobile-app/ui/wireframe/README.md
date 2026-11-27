@@ -43,7 +43,7 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 | `vendor/daisyui.css` | **DaisyUI 5.8.3** (MIT, CSS thuần — không cần Tailwind). Vendored, không CDN. |
 | `app.css` | Theme map về token DS (nền trắng + elevation nhẹ, **primary = ink đen**, radius 8/12) + 6 khung tự viết + micro-utility + `.pagebar`. |
 | `roles.js` | **Nguồn cấu hình vai trò**: tab bottom nav → tab con → màn, 3 khối Trang chủ §0b, quyền ghi (`can`), `count`, `outside`, `cross`; helper `roleScreens` / `roleCross` / `roleAllScreens` / `roleLocate`. Đổi tab/màn ở đây là dock, subnav, board, màn chọn vai trò và audit đổi theo. |
-| `app.js` | Router hash + render 30 mã màn (role-aware: dock/subnav/home theo `roles.js`, chặn màn ngoài quyền) + action (bắt đầu/hoàn tất khám, kê đơn, lọc trạng thái, thu tiền, ghi kết quả CSKH…). |
+| `app.js` | Router hash + render 30 mã màn (role-aware: dock/subnav/home theo `roles.js`, chặn màn ngoài quyền) + action (bắt đầu khám → kết thúc khám mở **4 việc sau khám**, kê đơn, lọc trạng thái, thu tiền, ghi kết quả CSKH…). |
 | `demo-data.js` | Dữ liệu demo 6 vai trò (`staffByRole`, `dues`, `inventory`, `careWorklist`, `afterCare`, `noShows`, `complaints`…). Tên/SĐT giả; enum lấy từ web thật; giá trị bịa gắn `[demo]`. |
 | `DATA-SOURCES.md` | Bảng truy vết **màn/trường → nguồn** (file:dòng trong `research/web-system/`), danh sách `[demo]`, chỗ **không** hiển thị vì web chưa xác định. |
 | `index.html` + `picker.css` | Màn chọn vai trò (ngoài shell): card có tagline, việc chính ≤ 3 chạm, số tab/màn/mã, chip tab, nút Mở wireframe / Xem board. |
@@ -51,7 +51,7 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 | `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. Ngưỡng lấy từ `roles.js` (số tab, số màn, frame link chéo). |
 | `audit-wireframe.py` | Chạy Edge headless cho **6 vai trò** → đọc JSON → chấm ngưỡng → bảng tổng hợp PASS/FAIL. `--role <id>` để chạy lẻ. |
 | `screenshot.py` | Chụp picker + board 6 vai trò + 3 màn lẻ, tự cắt phần nền trắng đệm ở cuối ảnh board. |
-| `_selftest.html` | 47 bước test thao tác thật: cấu hình 6 vai trò · luồng Bác sĩ (khám → hoàn tất → hồ sơ) · đổi vai trò bằng hash · luồng Hotline (CSKH → thu tiền) · **nút back về màn vừa xem (kể cả dock)** · router chặn màn ngoài quyền. |
+| `_selftest.html` | 52 bước test thao tác thật: cấu hình 6 vai trò · luồng Bác sĩ (khám → kết thúc khám mở 4 việc → cho về → hồ sơ) · đổi vai trò bằng hash · luồng Hotline (CSKH → thu tiền) · **nút back về màn vừa xem (kể cả dock)** · router chặn màn ngoài quyền. |
 | `_v1/` | Kit v1 viết tay 18 component (giữ để đối chứng, không dùng nữa). |
 
 ### Màn chọn vai trò nằm ngoài app shell
@@ -88,6 +88,19 @@ Quy ước:
 - Đổi vai trò (hash `#role:` hoặc nút **Đổi vai trò**) **xoá** lịch sử — màn cũ có thể ngoài quyền vai trò mới.
 - Board mode hiện toàn bộ màn nên không dùng lịch sử; nút back trong board giữ link khai báo của màn.
 
+### Luồng kết thúc khám — 4 việc sau khám (`S-31`)
+
+Web **chưa khảo sát được màn chi tiết ca khám** (tạo ca test = ghi dữ liệu). Vì vậy `S-31` dựng đúng 4 việc theo brief §7 (M-S6: chỉ định dịch vụ/cận lâm sàng · kê đơn ngay · lưu nháp), phần nào chưa có bằng chứng thì gắn nhãn chờ BA chứ không bịa trường:
+
+| Hành động | Bấm vào thì | Bằng chứng |
+|---|---|---|
+| **Cho về** | đặt `Trạng thái khám = Đã thực hiện` rồi về `S-30` (lọc tự sang `Đã thực hiện`) | triệu chứng trên `S-30` có 3 trạng thái; "cho về" là **hành động**, không phải giá trị enum (Q-98) |
+| **Kê đơn** | mở `S-32`, đơn gắn `Mã khách hàng` + `Chẩn đoán` | `forms.md` §form đơn thuốc · `gap-vs-ba.md:158` |
+| **Kê dịch vụ** | mở khối "Kê dịch vụ — chờ dữ liệu" (5 dòng giải thích) | **Không có** trên form ca khám — `gap-vs-ba.md:90` xếp "Thiếu" (Q-51 · Q-99) |
+| **Hẹn tái khám** | mở `S-24` với khách đã chọn, dừng ở bước 1 (không tự nhảy bước) | Web chỉ có `Mục khám` = `Tái khám (Không thu tiền)`; không có hành động hẹn trong ca khám (Q-100) |
+
+Quy ước: nút `Bắt đầu khám` mở phần `Chẩn đoán`/`Kết luận`; `Kết thúc khám` **không** đóng ca ngay mà mở khối 4 việc (đóng ca là việc **Cho về**) — khối có nút `Huỷ` để quay lại nhập tiếp. `Kê dịch vụ` và `Hẹn tái khám` gắn badge `Chờ BA`; ghi chú cuối màn ghi rõ Q-98 … Q-101.
+
 ## Kiểm nhất quán
 
 ```bash
@@ -110,7 +123,7 @@ Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp s�
 
 Lần chạy gần nhất: **PASS — 6 vai trò · 89 màn · 0 lỗi, 0 cảnh báo**.
 
-Selftest: mở `_selftest.html` bằng Edge/Chrome → **ALL PASS / 47 bước**.
+Selftest: mở `_selftest.html` bằng Edge/Chrome → **ALL PASS / 52 bước**.
 
 Vì sao không dùng PrebuiltUI: xem `decisions.md` 2026-11-27 — MIT nhưng 0 primitive app mobile, nút 38–40px < 40, màu indigo + shadow lệch master Figma. Bằng chứng đo: `_v1/_test-prebuiltui.html`.
 
@@ -146,6 +159,7 @@ Phân loại đếm (theo sitemap §Quy ước):
 ## Chưa làm / đang chờ dữ liệu
 
 - `S-64` (Admin) chưa có thực thể dữ liệu (XĐ-32 · Q-97) → màn chỉ dựng phần "chờ chốt".
+- **`S-31` luồng kết thúc khám**: web chưa khảo sát màn chi tiết ca khám. Đã dựng 4 việc sau khám, trong đó `Kê dịch vụ` (Q-51 · Q-99) và `Hẹn tái khám` (Q-100) gắn badge `Chờ BA` vì chưa có bằng chứng; `Cho về` = đặt `Đã thực hiện` đang chờ BA xác nhận là hành động hay chỉ là trạng thái (Q-98); khoá sửa sau khi kết thúc ca chưa rõ (Q-101).
 - `S-15` Doanh thu tạm tính thiếu nguồn `/report/fin` (Q-21) → không hiện số.
 - `S-51` thiếu form phiếu thu + danh mục `Hình thức thu` (Q-14) → ghi "Chưa khảo sát (Q-14)".
 - **Dịch vụ – liệu trình** (gap thật, không phải chờ hiển thị):

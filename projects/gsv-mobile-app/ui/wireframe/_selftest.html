@@ -67,15 +67,23 @@ step('S-31', function () {
   setTimeout(function () {
     var y = live();
     ok('Sau Bắt đầu khám có 2 textarea', y.querySelectorAll('.textarea').length === 2);
-    ok('Có nút Hoàn tất khám', !!y.querySelector('[data-action="finish-exam"]'));
+    ok('Có nút Kết thúc khám', !!y.querySelector('[data-action="finish-exam"]'));
+    ok('Chưa mở khối Sau khi khám', y.textContent.indexOf('Sau khi khám') < 0);
     y.querySelector('[data-action="finish-exam"]').click();
+    var z = live();
+    ok('Kết thúc khám mở 4 việc sau khám', !!z && z.querySelectorAll('.rows .row').length === 4);
+    ok('Đủ Cho về · Kê đơn · Kê dịch vụ · Hẹn tái khám',
+      ['Cho về', 'Kê đơn', 'Kê dịch vụ', 'Hẹn tái khám'].every(function (t) { return z.textContent.indexOf(t) >= 0; }));
+    ok('Kê dịch vụ + Hẹn tái khám gắn nhãn Chờ BA', (z.textContent.match(/Chờ BA/g) || []).length === 2);
+    ok('Có nút Huỷ để đóng khối', !!z.querySelector('[data-action="close-finish"]'));
+    z.querySelector('[data-action="exam-checkout"]').click();
     run();
   }, 140);
 });
 
 step('finish-exam', function () {
   var z = live();
-  ok('Hoàn tất → S-30', z.id === 'S-30' && location.hash === '#S-30');
+  ok('Cho về → S-30, Trạng thái khám = Đã thực hiện', z.id === 'S-30' && location.hash === '#S-30');
   ok('Filter tự sang Đã thực hiện (3)', z.textContent.indexOf('Đã thực hiện (3)') >= 0);
   ok('Chưa thực hiện còn (4)', z.textContent.indexOf('Chưa thực hiện (4)') >= 0);
   location.hash = '#S-20';

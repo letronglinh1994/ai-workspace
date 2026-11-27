@@ -199,6 +199,9 @@
   /* ================= trạng thái trong phiên ================= */
   var currentExam = 0;
   var examStarted = {};
+  /* 4 việc sau khám của S-31 — trạng thái mở/đóng của khối "Sau khi khám" */
+  var examFinishOpen = false;
+  var examServiceOpen = false;
   var currentDate = '27/11';
   var lines = D.drugLines.slice();
   var searchTerm = '';
@@ -848,12 +851,35 @@
   /* ---- S-31 Ca khám ---- */
   SCREENS['S-31'] = {
     title: 'Ca khám',
-    note: 'Nút <b>Bắt đầu khám</b> (đúng nhãn mobile M-S6 trong forms.md) → mở phần khám; <b>Hoàn tất khám</b> đặt <code>Trạng thái khám = Đã thực hiện</code>. Hệ thống <b>không có</b> trạng thái "Đang khám".',
+    note: 'Nút <b>Bắt đầu khám</b> (đúng nhãn mobile M-S6) → nhập chẩn đoán/kết luận → <b>Kết thúc khám</b> mở 4 việc sau khám. Chỉ <b>kê đơn</b> và <b>cho về = Trạng thái khám Đã thực hiện</b> có bằng chứng; <b>kê dịch vụ</b> và <b>hẹn tái khám</b> đánh dấu <code>[?]</code> chờ BA (Q-98…Q-101).',
     render: function () {
       var e = D.exams[currentExam] || D.exams[0];
       var c = cust(e.customer);
       var started = !!examStarted[e.ma_kham];
       var done = e.status === 'Đã thực hiện';
+
+      function act(title, sub, opt) {
+        opt = opt || {};
+        return '<a class="row" href="' + (opt.href || '#S-31') + '"' + (opt.action ? ' data-action="' + opt.action + '"' : '') + '>' +
+          '<div class="row__main"><span class="row__title">' + title + '</span><span class="row__sub">' + sub + '</span></div>' +
+          '<div class="row__side">' + (opt.unknown ? badge('Chờ BA', 'wait') : ic('chev', 'row__chev')) + '</div></a>';
+      }
+
+      var showActions = (started && examFinishOpen) || done;
+      var afterExam = showActions ?
+        secHead('Sau khi khám', null) +
+        '<div class="card-box">' + rows([
+          done ? '' : act('Cho về — kết thúc ca', 'Trạng thái khám → Đã thực hiện, quay về danh sách chờ', { action: 'exam-checkout' }),
+          act('Kê đơn', 'Mở S-32 — đơn gắn ca khám ' + e.ma_kham, { href: '#S-32' }),
+          act('Kê dịch vụ', 'Chưa có cấu trúc chỉ định dịch vụ trong ca khám (Q-51 · Q-99)', { action: 'exam-service', unknown: true }),
+          act('Hẹn tái khám', 'Mở đặt lịch với khách đã chọn — web chưa có hành động này trong ca khám (Q-100)', { action: 'exam-rebook', unknown: true })
+        ].filter(Boolean)) + '</div>' +
+        (examServiceOpen
+          ? '<div class="alert alert-soft"><span class="text-sm"><b>Kê dịch vụ — chờ dữ liệu.</b> Web không có màn chỉ định dịch vụ trong ca khám (<code>gap-vs-ba.md</code> M-S6 xếp "Thiếu"); danh mục dịch vụ/gói chưa khảo sát (Q-99 · Q-75). Khi có dữ liệu: chọn dịch vụ → số buổi/số lượng → giá → sinh dòng <i>Phải thu</i>.</span></div>' +
+            '<button class="btn btn-ghost btn-sm" data-action="exam-service-close">Đóng</button>'
+          : '') +
+        '<div class="alert alert-soft"><span class="text-sm"><b>Chờ chốt (Q-98…Q-101):</b> web chưa khảo sát màn chi tiết ca khám. "Cho về" không có trong enum <code>Trạng thái khám</code> (chỉ 3 giá trị); kê dịch vụ và hẹn tái khám trong ca khám chưa có bằng chứng — đang vẽ theo mô hình đề xuất từ brief §7 (chỉ định dịch vụ · kê đơn ngay · lưu nháp).</span></div>'
+        : '';
 
       var body =
         '<div class="card-box card-box--pad">' +
@@ -896,6 +922,8 @@
           '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Đã lưu nháp lúc 10:12">Lưu nháp</button></div>' +
           '</div>' : '') +
 
+        afterExam +
+
         '<div class="alert alert-soft"><span class="text-sm">Chờ dữ liệu: 5 nhóm nội dung khám, ICD-10, chỉ định cận lâm sàng và ảnh chưa có trường trong từ điển (Q-51) — không dựng field khi chưa chốt.</span></div>';
 
       var foot;
@@ -904,9 +932,11 @@
       } else if (!started) {
         foot = '<div class="foot"><a class="btn btn-ghost" href="#S-32">Kê đơn</a>' +
           '<button class="btn btn-primary" data-action="start-exam">Bắt đầu khám</button></div>';
+      } else if (examFinishOpen) {
+        foot = '<div class="foot"><button class="btn btn-ghost" data-action="close-finish">Huỷ</button></div>';
       } else {
         foot = '<div class="foot"><a class="btn btn-ghost" href="#S-32">Kê đơn</a>' +
-          '<button class="btn btn-primary" data-action="finish-exam">Hoàn tất khám</button></div>';
+          '<button class="btn btn-primary" data-action="finish-exam">Kết thúc khám</button></div>';
       }
 
       return shell({
@@ -1742,18 +1772,45 @@
     if (a === 'start-exam') {
       ev.preventDefault();
       examStarted[(D.exams[currentExam] || D.exams[0]).ma_kham] = true;
+      examFinishOpen = false;
+      examServiceOpen = false;
       paint();
       toast('Đã bắt đầu khám — nhập chẩn đoán và kết luận');
       return;
     }
+    /* Kết thúc khám → mở 4 việc sau khám (S-31) */
     if (a === 'finish-exam') {
       ev.preventDefault();
-      var ex = D.exams[currentExam] || D.exams[0];
-      ex.status = 'Đã thực hiện';
+      examFinishOpen = true;
+      examServiceOpen = false;
+      paint();
+      return;
+    }
+    if (a === 'close-finish') { ev.preventDefault(); examFinishOpen = false; examServiceOpen = false; paint(); return; }
+    if (a === 'exam-service') { ev.preventDefault(); examServiceOpen = true; paint(); return; }
+    if (a === 'exam-service-close') { ev.preventDefault(); examServiceOpen = false; paint(); return; }
+    if (a === 'exam-checkout') {
+      ev.preventDefault();
+      var exOut = D.exams[currentExam] || D.exams[0];
+      exOut.status = 'Đã thực hiện';
       currentFilter = 'Đã thực hiện';
-      toast('Đã hoàn tất khám — ca chuyển sang Đã thực hiện');
+      examFinishOpen = false;
+      examServiceOpen = false;
+      toast('Đã kết thúc ca khám — chuyển sang Đã thực hiện');
       location.hash = '#S-30';
       paint();
+      return;
+    }
+    if (a === 'exam-rebook') {
+      ev.preventDefault();
+      var exRe = D.exams[currentExam] || D.exams[0];
+      book.customer = exRe.customer;
+      book.step = 1;
+      examFinishOpen = false;
+      examServiceOpen = false;
+      location.hash = '#S-24';
+      paint();
+      toast('Mở đặt lịch cho khách đã chọn — chọn ngày và giờ hẹn');
       return;
     }
 
@@ -2000,6 +2057,8 @@
     if (el.getAttribute('data-exam')) {
       var mid = el.getAttribute('data-exam');
       D.exams.forEach(function (e, i) { if (e.ma_kham === mid) currentExam = i; });
+      examFinishOpen = false;
+      examServiceOpen = false;
     }
     if (el.getAttribute('data-customer')) {
       var cid = el.getAttribute('data-customer');
