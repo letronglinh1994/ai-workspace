@@ -1,8 +1,8 @@
 # Sitemap theo vai trò — GSV Mobile App
 
 > **Mục đích:** trả lời "vai trò nào thấy tab nào, bấm vào đâu để làm việc, màn nào là frame riêng" — đầu vào để dựng doc sitemap + wireframe và để UI Designer biết màn nào dùng chung.
-> **Ngày:** 26/11/2026 (bản 3) · **Người lập:** `ux-architect` · **Trạng thái:** **áp mô hình đã chốt của user cho cả 6 role** (XĐ-21 · XĐ-29 đóng).
-> **Số liệu chốt:** **138 dòng role** (+6 auth = **144 dòng phân quyền**) · **98 màn thật cộng theo role** (có trùng lặp giữa role) · **35 frame duy nhất** · M1 = **7** · M2 = **43 mã / 35 màn thật (frame)** · M2c Patient = **29** · M2d 2 app = **72** · M3 = **6/7** · M3b = **37/37** mã role dùng chung (+6 auth = 43/43).
+> **Ngày:** 27/11/2026 (bản 4) · **Người lập:** `ux-architect` · **Trạng thái:** **Admin thu về đúng brief (QĐ #5) + thêm `S-64` (QĐ #6)** — XĐ-21 · XĐ-29 · **XĐ-01** · F6 đóng.
+> **Số liệu chốt:** **129 dòng role** (+6 auth = **135 dòng phân quyền**) · **89 màn thật cộng theo role** (có trùng lặp giữa role) · **35 frame duy nhất** · M1 = **7** · M2 = **43 mã / 35 màn thật (frame)** · M2c Patient = **29** · M2d 2 app = **72 mã / 64 màn** · M3 = **5/7** · M3b = **31/37** mã role dùng chung (+6 auth = 37/43).
 > Bằng chứng số: `ux/sitemap-metrics.md` + `python3 projects/gsv-mobile-app/ux/count-sitemap.py` (số trong tài liệu **phải bằng** output script).
 
 ## Mô hình đã chốt (áp cho cả 6 role)
@@ -24,13 +24,23 @@
 - **Cùng nghiệp vụ = 1 mã + 1 frame** dùng chung cho nhiều role, khác nhau bằng **quyền/variant** — không nhân bản frame.
 - **Tab cuối luôn `Tài khoản`.**
 
+**Changelog bản 4 (đổi so với bản 3):**
+
+| # | Đổi gì | Vì sao |
+|---|---|---|
+| 1 | **Admin bỏ tab `Khám bệnh`** (`S-14` `S-30` `S-31` `S-32` `S-33` `S-34`) và **bỏ mọi màn ghi** (`S-22` tạo khách · `S-24` đặt lịch · `S-51` thu nhanh · `S-52` biên nhận): **37 mã → 28 mã** · **5 tab → 4 tab** · cấp 2/3/4 **15/12/10 → 12/8/8** · 12 tab con → 9 | **QĐ #5** — `brief.md:57` (`Quản lý` = "Dashboard rút gọn, hoa hồng cá nhân"), `brief.md:85` (quản trị/phân quyền/danh mục = **Không**), `roles-permissions.md:44` (Admin CN "xem tất cả, **không thao tác chuyên môn**"). Đóng **XĐ-01** |
+| 2 | **`S-14` Ca khám hôm nay bỏ toàn hệ thống** — Admin là role cuối còn giữ | đóng **F6**: mã không còn role nào ⇒ bỏ, không giữ màn chết |
+| 3 | **Thêm `S-64` Hoa hồng cá nhân** — cấp 3 · cha `S-60` · tab `Tài khoản` · `R` · Giai đoạn 2 | **QĐ #6** — việc chính duy nhất của role `Quản lý` trong `brief.md:57` mà sitemap chưa có mã; `brief.md:82` cho nhân viên xem hoa hồng của chính mình |
+| 4 | Số role **138 → 129** · dòng phân quyền **144 → 135** · màn thật cộng theo role **98 → 89** · M3 **6/7 → 5/7** · M3b **37/37 → 31/37**; union **43 mã / 35 frame giữ nguyên** (mất `S-14`, thêm `S-64`) | tính lại theo Quy ước đếm |
+| 5 | Bảng `Link chéo`: **bỏ Admin** ở 2 dòng (`S-34 → S-21e`, `S-21b → S-24`); **giữ Admin** ở dòng `S-44` · `S-45` · `S-46` → `S-21` | Admin không còn `S-34` và `S-24` nên 2 đường đó không áp dụng |
+
 **Changelog bản 3 (đổi so với bản 2):**
 
 | # | Đổi gì | Vì sao |
 |---|---|---|
 | 1 | **`S-11` Lịch hẹn hôm nay** và **`S-12` Nhắc hẹn hôm nay` ĐÃ BỎ toàn hệ thống** (D1) — thay bằng `S-23` (lọc ngày) và `S-40` (nhóm "hôm nay") | trùng chức năng, user chốt D1 |
 | 2 | Bỏ mô hình "cây cấp màn 1–3" của bản 2 → **`tab → tab con → detail`** (XĐ-21 đóng) | user chốt QĐ-4 |
-| 3 | Bác sĩ **bỏ `S-23` · `S-24` · `S-25`**; `S-14 → S-31` **thẳng** (QĐ-5) | giảm 1 chạm |
+| 3 | Bác sĩ **bỏ `S-22` · `S-24` · `S-25`**; tab `Lịch khám` dùng **`S-23`** (chỉ đọc) thay `S-14`; **`S-23 → S-31` thẳng** (QĐ-5) | giảm 1 chạm · tab `Lịch khám` = lịch hẹn khách đã đặt, khác `S-30` (list task theo ngày) |
 | 4 | Số role: Bác sĩ 21 · Hotline 29 · Kế toán 22 · Dược sỹ 7 · Marketing 22 · Admin 37 = **138** | tính lại theo mô hình mới |
 
 **Quy ước quyền**
@@ -51,7 +61,7 @@
 
 ## 0. Auth shell dùng chung (6 màn · tầng trước phiên)
 
-Áp dụng cho **cả 6 vai trò Staff**, không phụ thuộc quyền. **Không có cấp/cha** trong cây tab và **không tính** vào số màn của role nào: 6 auth + 138 dòng role = **144 dòng phân quyền**.
+Áp dụng cho **cả 6 vai trò Staff**, không phụ thuộc quyền. **Không có cấp/cha** trong cây tab và **không tính** vào số màn của role nào: 6 auth + 129 dòng role = **135 dòng phân quyền**.
 
 | Tab | Mã | Tên | Loại | Cấp | Cha | Quyền | Mục đích · Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -77,7 +87,7 @@
 | Vai trò | Chỉ số (số đếm) | Nguồn (màn) | Ghi chú |
 |---|---|---|---|
 | Bác sĩ | Ca **chờ khám** · **đang khám** · **đã khám** | `S-30` Danh sách khám — 3 filter trong màn | đếm theo `status` + `doctor_id`; `S-30` đã định nghĩa "chỉ ca của bác sĩ đăng nhập" |
-| Bác sĩ | **Ca khám hôm nay** | `S-14` Ca khám hôm nay (lọc theo bác sĩ đăng nhập) | đây là nguồn "lịch khám hôm nay" **duy nhất** của Bác sĩ (màn lịch hẹn hôm nay đã bỏ — D1) |
+| Bác sĩ | **Lịch hẹn hôm nay** | `S-23` Lịch hẹn (theo ngày) — lọc bác sĩ đăng nhập + ngày = hôm nay | lịch hẹn **khách đã đặt** (nguồn: khách tự đặt / Hotline), bác sĩ **chỉ đọc**; đếm **ca khám** vẫn lấy `S-30` / `S-31` (khác `S-23`) |
 | Bác sĩ | **Đơn đã kê hôm nay** | `S-34` Đơn đã kê | đếm số đơn trong ngày; chi tiết 1 đơn → `S-21e` (link chéo, state `[?]` Q-95) |
 | Hotline / Lễ tân | Lịch hẹn **hôm nay** | `S-23` Lịch hẹn (theo ngày) — bộ lọc ngày = hôm nay | nguồn duy nhất là `S-23` (màn lịch hẹn hôm nay đã bỏ — D1); `S-20` không có trường "ngày tiếp đón" nên không dùng |
 | Hotline / Lễ tân | Việc CSKH **quá hạn** | `S-40` Worklist CSKH — nhóm "hôm nay / quá hạn" | danh mục 5 loại việc có sẵn |
@@ -87,7 +97,7 @@
 | Dược sỹ | **Hết hàng** · **Sắp hết hàng** | `S-13` Cảnh báo tồn kho | `[?]` XĐ-25 — `S-13` chưa có field-level ⇒ chỉ nên hiện 2 số đếm |
 | Marketing | **Khiếu nại chưa xử lý** | `S-42` Khiếu nại — `status = Chưa xử lý` | enum có thật: `Chưa xử lý` · `Đang xử lý` · `Đã xử lý` |
 | Marketing | Sinh nhật **hôm nay** | `S-45` Sinh nhật khách hàng | lọc theo ngày/tháng của `customer.dob`; **nhắc hẹn đọc ở `S-40`** (màn nhắc hẹn hôm nay đã bỏ — D1) |
-| Admin chi nhánh | **Tổng hợp** mỗi chỉ số trên, mỗi dòng 1 màn nguồn | `S-13` · `S-14` · `S-15` · `S-23` · `S-40` · `S-42` · `S-45` · `S-50` | **không** cộng dồn thành 1 số; mỗi chỉ số giữ đúng màn nguồn |
+| Admin chi nhánh | **Tổng hợp** mỗi chỉ số trên, mỗi dòng 1 màn nguồn | `S-13` · `S-15` · `S-23` · `S-40` · `S-42` · `S-45` · `S-50` | **không** cộng dồn thành 1 số; mỗi chỉ số giữ đúng màn nguồn; **tất cả chỉ đọc** — Admin **không** còn tab `Khám bệnh` (QĐ #5) |
 
 ### 0b.2 Khối 2 — Shortcut đến module (tối đa 4 / vai trò)
 
@@ -95,19 +105,19 @@
 
 | Vai trò | Shortcut | Đích (cấp) | Ghi chú |
 |---|---|---|---|
-| Bác sĩ | `Ca khám hôm nay` · `DS chờ khám` · `Tra khách` · `Đơn đã kê` | `S-14` (2) · `S-30` (2) · `S-20` (2) · `S-34` (2) | nhãn = tên màn đích |
+| Bác sĩ | `Lịch hẹn hôm nay` · `DS chờ khám` · `Tra khách` · `Đơn đã kê` | `S-23` (2) · `S-30` (2) · `S-20` (2) · `S-34` (2) | nhãn = tên màn đích |
 | Hotline / Lễ tân | `Tạo khách` · `Đặt lịch` · `Việc CSKH` · `Thu nhanh` | `S-22` (3) · `S-24` (3) · `S-40` (2) · `S-51` (3) | `S-51` còn `[?]` GĐ2 (**XĐ-10**) — chốt XĐ-10 trước khi bật shortcut |
 | Kế toán | `Cần thu` · `Tra khách` · `Lịch hẹn theo ngày` | `S-50` (2) · `S-20` (2) · `S-23` (2) | `S-52` không dùng làm shortcut (còn `[?]` Q-14) |
 | Dược sỹ | `Tồn kho` · `Đơn thuốc` | `S-13` (2) · `S-34` (2) | 2 tab con của tab `Kho`; `S-21e` chỉ là link chéo, không phải đích shortcut |
 | Marketing | `Việc CSKH` · `Khiếu nại` · `Sinh nhật` · `Khách không đến` | `S-40` · `S-42` · `S-45` · `S-46` (đều cấp 2) | 4 tab con của tab `CSKH` |
-| Admin chi nhánh | `Khách hàng` · `DS chờ khám` · `Việc CSKH` · `Cần thu` | `S-20` (2) · `S-30` (2) · `S-40` (2) · `S-50` (2) | `S-20` / `S-50` nằm trong tab nhóm `Vận hành` |
+| Admin chi nhánh | `Khách hàng` · `Lịch hẹn` · `Việc CSKH` · `Cần thu` | `S-20` (2) · `S-23` (2) · `S-40` (2) · `S-50` (2) | cả 4 đích nằm trong tab nhóm `Vận hành` / `CSKH`; **không** shortcut tới màn ghi `S-30` · `S-51` (Admin không có — QĐ #5) |
 
 ### 0b.3 Khối 3 — Section theo tính năng
 
 | Vai trò | Khối nội dung | Màn nguồn | Ghi chú |
 |---|---|---|---|
 | Bác sĩ | Ca chờ khám | `S-30` — filter `Chờ khám` | cùng frame, mở sẵn filter |
-| Bác sĩ | Ca khám hôm nay | `S-14` | |
+| Bác sĩ | Lịch hẹn hôm nay | `S-23` | lịch hẹn khách đã đặt, lọc bác sĩ + ngày = hôm nay; chạm 1 lịch hẹn → `S-31` |
 | Bác sĩ | Đơn đã kê | `S-34` | chi tiết → `S-21e` (link chéo) |
 | Bác sĩ | **Đơn chờ kê** | `[?]` | **XĐ-22** — chưa có màn nguồn ⇒ **không hiện thẻ** |
 | Hotline / Lễ tân | Lịch hẹn sắp tới | `S-23` | 2 chế độ danh sách / lưới giờ |
@@ -121,7 +131,7 @@
 | Marketing | Khiếu nại chưa xử lý | `S-42` | lọc `status = Chưa xử lý` |
 | Marketing | Sinh nhật khách hàng | `S-45` | |
 | Marketing | Khách hẹn không đến | `S-46` | nguồn "không đến" còn `[?]` Q-49 |
-| Admin chi nhánh | Lịch hẹn hôm nay · Ca khám hôm nay · Việc CSKH hôm nay · Cảnh báo tồn kho · Doanh thu tạm tính | `S-23` · `S-14` · `S-40` · `S-13` · `S-15` | `S-13` **ngoài tab** (mở từ section, dùng chung màn với Dược sỹ) |
+| Admin chi nhánh | Lịch hẹn hôm nay · Việc CSKH hôm nay · Cảnh báo tồn kho · Doanh thu tạm tính | `S-23` · `S-40` · `S-13` · `S-15` | **chỉ đọc**; `S-13` **ngoài tab** (mở từ section, dùng chung màn với Dược sỹ); **không có** section ca khám (QĐ #5 — Admin không có tab `Khám bệnh`) |
 
 ### 0b.4 Quy tắc hiển thị
 
@@ -138,8 +148,9 @@
 
 ## 1. Bác sĩ — 4 tab · 21 mã · 13 màn thật
 
-> **Việc chính (≤ 3 chạm):** mở app → tab `Khám bệnh` → tab con `DS chờ khám` → chạm 1 ca = `S-31` (CTA **`Nhận khám`**). Hoặc: tab con `Lịch khám` (`S-14`, **mặc định**) → chạm 1 ca → **`S-31` thẳng** (QĐ-5, không qua danh sách trung gian).
-> Bác sĩ **không có** `S-22` · `S-23` · `S-24` · `S-25`.
+> **Việc chính (≤ 3 chạm):** mở app → tab `Khám bệnh` → tab con `DS chờ khám` → chạm 1 ca = `S-31` (CTA **`Nhận khám`**). Hoặc: tab con `Lịch khám` (`S-23`, **mặc định**) → chạm 1 lịch hẹn → **`S-31` thẳng** (QĐ-5, không qua danh sách trung gian).
+> Bác sĩ **không có** `S-22` · `S-24` · `S-25`.
+> Bác sĩ **có** `S-23` ở dạng **chỉ đọc** (lịch hẹn của chính mình) — màn dùng chung với Hotline / Kế toán / Admin, khác nhau bằng quyền (Bác sĩ = `R`).
 
 ```
 [Bác sĩ] 4 tab · 21 mã · 13 màn thật (+8 tab trong màn) · cấp 2/3/4 = 6/6/9
@@ -148,10 +159,10 @@
     └─ S-10  Trang chủ                        (cấp 2) — 3 khối §0b; section không có mã
 
 2 · Khám bệnh — 6 mã · 3 tab con (mặc định: Lịch khám)
-    ├─ [tab con] Lịch khám    · S-14  Ca khám hôm nay       (cấp 2 · mặc định)
-    │        └── chạm 1 ca ──→ S-31  (ĐI THẲNG — QĐ-5)
+    ├─ [tab con] Lịch khám    · S-23  Lịch hẹn (theo ngày)  (cấp 2 · mặc định · chỉ đọc)
+    │        └── chạm 1 lịch hẹn ──→ S-31  (ĐI THẲNG — QĐ-5)
     ├─ [tab con] DS chờ khám  · S-30  Danh sách khám         (cấp 2) ⟨3 filter: Chờ khám · Đang khám · Đã khám⟩
-    │        ├─ S-31  Ca khám                  (cấp 3 · CTA Nhận khám · entry từ S-30 và S-14)
+    │        ├─ S-31  Ca khám                  (cấp 3 · CTA Nhận khám · entry từ S-30 và S-23)
     │        │     └─ S-32  Kê đơn             (cấp 4)
     │        └─ S-33  Bệnh án (tra cứu & xem)  (cấp 3)
     └─ [tab con] Đơn thuốc    · S-34  Đơn đã kê              (cấp 2) ─↗ S-21e (link chéo)
@@ -171,9 +182,9 @@
 | Tab | Mã | Tên | Loại | Cấp | Cha | Quyền | Mục đích · Ghi chú |
 |---|---|---|---|---|---|---|---|
 | Trang chủ | S-10 | Trang chủ | Màn | 2 | — (tab Trang chủ) | R | xem việc của mình hôm nay; 3 khối §0b; 1 frame dùng chung 6 role |
-| Khám bệnh › Lịch khám | S-14 | Ca khám hôm nay | Màn | 2 | — (tab con Lịch khám) | R | **tab con mặc định**; xem ca khám hôm nay của mình; chạm 1 ca → `S-31` thẳng (QĐ-5) |
+| Khám bệnh › Lịch khám | S-23 | Lịch hẹn (theo ngày) | Màn | 2 | — (tab con Lịch khám) | R | tab con **mặc định**; lịch hẹn khách đã đặt (nguồn: khách tự đặt / Hotline), lọc theo bác sĩ đăng nhập + ngày, mặc định hôm nay; chạm 1 lịch hẹn → S-31 (nhận khám) — QĐ-5. **Khác `S-30`**: S-30 là list task theo ngày của bác sĩ |
 | Khám bệnh › DS chờ khám | S-30 | Danh sách khám | Màn | 2 | — (tab con DS chờ khám) | R | xem hàng chờ của mình; **1 màn + 3 filter** (Chờ khám · Đang khám · Đã khám); chạm 1 ca → `S-31` |
-| Khám bệnh › DS chờ khám | S-31 | Ca khám | Màn | 3 | S-30 | RW | khám + ghi kết luận; **CTA `Nhận khám`**; 2 entry: `S-14` (thẳng) + `S-30`; xong → về danh sách đã mở, giữ vị trí cuộn |
+| Khám bệnh › DS chờ khám | S-31 | Ca khám | Màn | 3 | S-30 | RW | khám + ghi kết luận; **CTA `Nhận khám`**; 2 entry: `S-23` (thẳng) + `S-30`; xong → về danh sách đã mở, giữ vị trí cuộn |
 | Khám bệnh › DS chờ khám | S-32 | Kê đơn | Màn | 4 | S-31 | W | kê đơn sau khi khám; 2 entry: `S-31` + nút `Kê đơn` ở `S-21e` |
 | Khám bệnh › DS chờ khám | S-33 | Bệnh án (tra cứu & xem) | Màn | 3 | S-30 | R | tra cứu & xem bệnh án của bệnh nhân |
 | Khám bệnh › Đơn thuốc | S-34 | Đơn đã kê | Màn | 2 | — (tab con Đơn thuốc) | R | xem đơn **đã** kê trong ngày; chi tiết 1 đơn → `S-21e` (link chéo, không có màn chi tiết riêng) |
@@ -200,8 +211,8 @@
 | Khám bệnh › DS chờ khám | — | Đang khám | Filter | — | S-30 | R | state lọc trong màn |
 | Khám bệnh › DS chờ khám | — | Đã khám | Filter | — | S-30 | R | state lọc trong màn |
 
-**Đếm:** **21 mã · 13 màn thật** · cấp 2/3/4 = **6/6/9** · **4 tab** · **4 tab con** (2 tab có tab con, đều có mặc định) · **8 tab trong màn** · **3 filter** · 1 link chéo (`S-34 → S-21e`, không đếm).
-**Không có quyền:** `S-13` · `S-15` · `S-22` · `S-23` · `S-24` · `S-25` · `S-40`…`S-46` · `S-50` · `S-51` · `S-52`.
+**Đếm:** **21 mã · 13 màn thật** · cấp 2/3/4 = **6/6/9** · **4 tab** · **4 tab con** (2 tab có tab con, đều có mặc định) · **8 tab trong màn** · **3 filter** · 3 link chéo (`S-23 → S-31` · `S-34 → S-21e` · `S-21e → S-32`, không đếm).
+**Không có quyền:** `S-13` · `S-15` · `S-22` · `S-24` · `S-25` · `S-40`…`S-46` · `S-50` · `S-51` · `S-52`.
 
 ---
 
@@ -276,7 +287,7 @@
 | Tài khoản | S-63 | Trợ giúp / phiên bản | Màn | 3 | S-60 | R | xem hotline + phiên bản app |
 
 **Đếm:** **29 mã · 21 màn thật** · cấp 2/3/4 = **10/10/9** · **5 tab** · **8 tab con** · **8 tab trong màn** · 0 filter riêng (3 filter thuộc `S-30`, không thuộc role này) · 3 link chéo (`S-44` · `S-45` · `S-46` → `S-21`, không đếm).
-**Không có quyền:** `S-13` · `S-14` · `S-15` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34`.
+**Không có quyền:** `S-13` · `S-15` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34`.
 
 ---
 
@@ -335,7 +346,7 @@
 | Tài khoản | S-63 | Trợ giúp / phiên bản | Màn | 3 | S-60 | R | xem hotline + phiên bản app |
 
 **Đếm:** **22 mã · 14 màn thật** · cấp 2/3/4 = **6/7/9** · **4 tab** · **4 tab con** · **8 tab trong màn** · 0 filter · 0 link chéo.
-**Không có quyền:** `S-13` · `S-14` · `S-24` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34` · `S-40`…`S-46`.
+**Không có quyền:** `S-13` · `S-24` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34` · `S-40`…`S-46`.
 
 ---
 
@@ -370,7 +381,7 @@
 | Tài khoản | S-63 | Trợ giúp / phiên bản | Màn | 3 | S-60 | R | xem hotline + phiên bản app |
 
 **Đếm:** **7 mã · 7 màn thật** · cấp 2/3/4 = **4/3/0** · **3 tab** · **2 tab con** · 0 tab trong màn · 0 filter · 1 link chéo (`S-21e`, không đếm).
-**Không có quyền:** `S-14` · `S-15` · `S-20` · `S-21` · `S-21a`–`S-21d` · `S-21f`–`S-21h` · `S-22` · `S-23` · `S-24` · `S-25` · `S-30` · `S-31` · `S-32` · `S-33` · `S-40`…`S-46` · `S-50` · `S-51` · `S-52`.
+**Không có quyền:** `S-15` · `S-20` · `S-21` · `S-21a`–`S-21d` · `S-21f`–`S-21h` · `S-22` · `S-23` · `S-24` · `S-25` · `S-30` · `S-31` · `S-32` · `S-33` · `S-40`…`S-46` · `S-50` · `S-51` · `S-52`.
 
 ---
 
@@ -430,51 +441,41 @@
 | Tài khoản | S-63 | Trợ giúp / phiên bản | Màn | 3 | S-60 | R | xem hotline + phiên bản app |
 
 **Đếm:** **22 mã · 14 màn thật** · cấp 2/3/4 = **8/6/8** · **4 tab** · **6 tab con** · **8 tab trong màn** · 0 filter · 3 link chéo (`S-44` · `S-45` · `S-46` → `S-21`, không đếm).
-**Không có quyền:** `S-13` · `S-14` · `S-15` · `S-22` · `S-23` · `S-24` · `S-25` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34` · `S-50` · `S-51` · `S-52`.
+**Không có quyền:** `S-13` · `S-15` · `S-22` · `S-23` · `S-24` · `S-25` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34` · `S-50` · `S-51` · `S-52`.
 
 ---
 
-## 6. Admin chi nhánh — 5 tab · 37 mã · 29 màn thật
+## 6. Admin chi nhánh — 4 tab · 28 mã · 20 màn thật
 
-> **Việc chính (≤ 3 chạm):** mở app → tab `Vận hành` → tab con `Khách hàng` (`S-20`, **mặc định**) → chạm khách = `S-21`. Hoặc: tab `Vận hành` → tab con `Cần thu` (`S-50`) → chạm khoản = `S-51`.
-> Vai trò rộng nhất. Tab 2 **`Vận hành` là tab NHÓM** (không phải module) chứa 4 tab con trỏ vào module đã có.
+> **Việc chính (≤ 3 chạm):** mở app → tab `Vận hành` → tab con `Khách hàng` (`S-20`, **mặc định**) → chạm khách = `S-21`. Hoặc: tab `Vận hành` → tab con `Cần thu` (`S-50`) — **chỉ xem**, không thu tiền tại chỗ.
+> **Toàn bộ nghiệp vụ ở dạng CHỈ ĐỌC** (QĐ #5): `roles-permissions.md:44` — Admin CN *"xem tất cả, **không thao tác chuyên môn**"*; `brief.md:57` — role `Quản lý` chỉ cần *"Dashboard rút gọn, hoa hồng cá nhân"*; `brief.md:85` — quản trị/phân quyền/danh mục = **Không**. ⇒ **không** tab `Khám bệnh`; **không** màn ghi nghiệp vụ. Ngoại lệ duy nhất là tự phục vụ tài khoản: `S-61` `S-62` (như mọi role).
+> Tab 2 **`Vận hành` là tab NHÓM** (không phải module) chứa 4 tab con trỏ vào module đã có.
+> **Bỏ so với bản 3:** `S-14` `S-30` `S-31` `S-32` `S-33` `S-34` (tab `Khám bệnh`) · `S-22` `S-24` `S-51` `S-52` (màn ghi). Không màn nào thành mồ côi — cả 10 mã vẫn thuộc role khác.
 
 ```
-[Admin chi nhánh] 5 tab · 37 mã · 29 màn thật (+8 tab trong màn) · cấp 2/3/4 = 15/12/10
+[Admin chi nhánh] 4 tab · 28 mã · 20 màn thật (+8 tab trong màn) · cấp 2/3/4 = 12/8/8
 
 1 · Trang chủ — 1 màn · KHÔNG có màn con
-    └─ S-10  Trang chủ   (cấp 2) — 3 khối §0b (tổng hợp theo quyền)
+    └─ S-10  Trang chủ   (cấp 2) — 3 khối §0b (tổng hợp theo quyền, chỉ đọc)
 
-2 · Vận hành (TAB NHÓM, không phải module) — 18 mã · 4 tab con (mặc định: Khách hàng)
+2 · Vận hành (TAB NHÓM, không phải module) — 14 mã · 4 tab con (mặc định: Khách hàng) · CHỈ ĐỌC
     ├─ [tab con] Khách hàng · S-20  Danh sách khách hàng        (cấp 2 · mặc định)
-    │     ├─ S-21  Hồ sơ khách hàng                             (cấp 3)
-    │     │     └─ S-21a … S-21h  8 TAB TRONG MÀN — cấp 4, KHÔNG phải màn thật
-    │     └─ S-22  Tạo khách hàng                               (cấp 3)
+    │     └─ S-21  Hồ sơ khách hàng                             (cấp 3)
+    │           └─ S-21a … S-21h  8 TAB TRONG MÀN — cấp 4, KHÔNG phải màn thật
     ├─ [tab con] Lịch hẹn   · S-23  Lịch hẹn (theo ngày)        (cấp 2)
-    │     ├─ S-24  Đặt lịch hẹn                                 (cấp 3)
     │     └─ S-25  Chi tiết lịch hẹn                            (cấp 3)
     ├─ [tab con] Cần thu    · S-50  Cần thu                     (cấp 2)
-    │     ├─ S-51  Thu nhanh                                    (cấp 3)
-    │     └─ S-52  Biên nhận điện tử                            (cấp 4)
     └─ [tab con] Doanh thu  · S-15  Doanh thu tạm tính          (cấp 2) — [?] Q-21
 
-3 · Khám bệnh — 6 mã · 3 tab con (mặc định: Lịch khám)
-    ├─ [tab con] Lịch khám   · S-14  Ca khám hôm nay            (cấp 2 · mặc định)
-    ├─ [tab con] DS chờ khám · S-30  Danh sách khám              (cấp 2) ⟨3 filter như S-30⟩
-    │     ├─ S-31  Ca khám                                      (cấp 3) — [?] XĐ-01
-    │     │     └─ S-32  Kê đơn                                 (cấp 4) — [?] XĐ-01
-    │     └─ S-33  Bệnh án (tra cứu & xem)                      (cấp 3) — [?] XĐ-01
-    └─ [tab con] Đơn thuốc   · S-34  Đơn đã kê                  (cấp 2) ─↗ S-21e
-
-4 · CSKH — 7 mã · 5 tab con (mặc định: Việc)
-    ├─ [tab con] Việc            · S-40  Worklist CSKH          (cấp 2 · mặc định) → S-41
+3 · CSKH — 7 mã · 5 tab con (mặc định: Việc) · CHỈ ĐỌC
+    ├─ [tab con] Việc            · S-40  Worklist CSKH           (cấp 2 · mặc định) → S-41
     ├─ [tab con] Khiếu nại       · S-42  Khiếu nại (danh sách)   (cấp 2) → S-43
     ├─ [tab con] Sau điều trị    · S-44  Chăm sóc sau điều trị   (cấp 2) ─↗ S-21
     ├─ [tab con] Sinh nhật       · S-45  Sinh nhật khách hàng     (cấp 2) ─↗ S-21
-    └─ [tab con] Khách không đến · S-46  Khách hẹn không đến       (cấp 2) ─↗ S-21
+    └─ [tab con] Khách không đến · S-46  Khách hẹn không đến      (cấp 2) ─↗ S-21
 
-5 · Tài khoản — 4 màn
-    └─ S-60  Tài khoản (cấp 2) → S-61 · S-62 · S-63              (cấp 3)
+4 · Tài khoản — 5 màn
+    └─ S-60  Tài khoản (cấp 2) → S-61 · S-62 · S-63 · S-64       (cấp 3)
 
 — (ngoài tab) — 1 mã
     └─ S-13  Cảnh báo tồn kho   (cấp 2) — vào từ section trên S-10; dùng chung màn với Dược sỹ
@@ -483,46 +484,37 @@
 | Tab | Mã | Tên | Loại | Cấp | Cha | Quyền | Mục đích · Ghi chú |
 |---|---|---|---|---|---|---|---|
 | Trang chủ | S-10 | Trang chủ | Màn | 2 | — (tab Trang chủ) | R | xem tổng hợp chỉ số theo quyền (3 khối §0b) |
-| Vận hành › Khách hàng | S-20 | Danh sách khách hàng | Màn | 2 | — (tab con Khách hàng) | R | **tab con mặc định** của `Vận hành`; tìm khách của chi nhánh |
-| Vận hành › Khách hàng | S-21 | Hồ sơ khách hàng | Màn | 3 | S-20 | RW | xem/sửa hồ sơ khách; chứa 8 tab trong màn |
-| Vận hành › Khách hàng | S-21a | Tab Thông tin | Tab trong màn | 4 | S-21 | RW | xem/sửa thông tin cơ bản của khách |
-| Vận hành › Khách hàng | S-21b | Tab Lịch hẹn | Tab trong màn | 4 | S-21 | RW | xem lịch sử lịch hẹn; nút `Đặt lịch` → `S-24` |
+| Vận hành › Khách hàng | S-20 | Danh sách khách hàng | Màn | 2 | — (tab con Khách hàng) | R | **tab con mặc định** của `Vận hành`; tra khách của chi nhánh |
+| Vận hành › Khách hàng | S-21 | Hồ sơ khách hàng | Màn | 3 | S-20 | R | xem hồ sơ khách; chứa 8 tab trong màn; **không sửa** (QĐ #5) |
+| Vận hành › Khách hàng | S-21a | Tab Thông tin | Tab trong màn | 4 | S-21 | R | xem thông tin cơ bản của khách |
+| Vận hành › Khách hàng | S-21b | Tab Lịch hẹn | Tab trong màn | 4 | S-21 | R | xem lịch sử lịch hẹn; **không có** nút `Đặt lịch` (Admin không có `S-24` — QĐ #5) |
 | Vận hành › Khách hàng | S-21c | Tab Dịch vụ & điều trị | Tab trong màn | 4 | S-21 | R | xem gói / tiến trình; dữ liệu `[?]` |
-| Vận hành › Khách hàng | S-21d | Tab Khám bệnh | Tab trong màn | 4 | S-21 | R | xem lịch sử ca khám |
-| Vận hành › Khách hàng | S-21e | Tab Đơn thuốc | Tab trong màn | 4 | S-21 | R | xem đơn thuốc; **không** kê đơn (IA §6 Kê đơn ✖) — lệch với tab `Khám bệnh` ⇒ XĐ-01 |
-| Vận hành › Khách hàng | S-21f | Tab Thanh toán | Tab trong màn | 4 | S-21 | RW | xem công nợ + thu tiền |
+| Vận hành › Khách hàng | S-21d | Tab Khám bệnh | Tab trong màn | 4 | S-21 | R | xem lịch sử ca khám của khách (chỉ đọc — khác tab `Khám bệnh` đã bỏ) |
+| Vận hành › Khách hàng | S-21e | Tab Đơn thuốc | Tab trong màn | 4 | S-21 | R | xem đơn thuốc; **không** kê đơn |
+| Vận hành › Khách hàng | S-21f | Tab Thanh toán | Tab trong màn | 4 | S-21 | R | xem công nợ; **không thu tiền** (Admin không có `S-51`) |
 | Vận hành › Khách hàng | S-21g | Tab Tiền sử | Tab trong màn | 4 | S-21 | R | xem dị ứng / bệnh nền; dữ liệu `[?]` |
-| Vận hành › Khách hàng | S-21h | Tab CSKH & khiếu nại | Tab trong màn | 4 | S-21 | RW | xem lịch sử + ghi kết quả CSKH |
-| Vận hành › Khách hàng | S-22 | Tạo khách hàng | Màn | 3 | S-20 | W | tạo khách mới cho chi nhánh |
-| Vận hành › Lịch hẹn | S-23 | Lịch hẹn (theo ngày) | Màn | 2 | — (tab con Lịch hẹn) | RW | xem lịch hẹn theo ngày; **cùng màn** với `Vận hành › Khách hàng` khi chạm từ hồ sơ — đây là **entry thứ 2**, không nhân bản frame |
-| Vận hành › Lịch hẹn | S-24 | Đặt lịch hẹn | Màn | 3 | S-23 | W | tạo lịch hẹn (wizard 4 bước) |
-| Vận hành › Lịch hẹn | S-25 | Chi tiết lịch hẹn | Màn | 3 | S-23 | RW | xem/sửa/huỷ 1 lịch + gửi xác nhận |
-| Vận hành › Cần thu | S-50 | Cần thu | Màn | 2 | — (tab con Cần thu) | R | xem khoản phải thu / đã thu / còn lại của chi nhánh |
-| Vận hành › Cần thu | S-51 | Thu nhanh | Màn | 3 | S-50 | W | thu tiền tại quầy; `[?]` XĐ-10 |
-| Vận hành › Cần thu | S-52 | Biên nhận điện tử | Màn | 4 | S-51 | R | xem/chia sẻ biên nhận; `[?]` Q-14 |
+| Vận hành › Khách hàng | S-21h | Tab CSKH & khiếu nại | Tab trong màn | 4 | S-21 | R | xem lịch sử chăm sóc / khiếu nại; **không ghi kết quả** |
+| Vận hành › Lịch hẹn | S-23 | Lịch hẹn (theo ngày) | Màn | 2 | — (tab con Lịch hẹn) | R | xem lịch hẹn theo ngày; **cùng frame** với Bác sĩ / Hotline / Kế toán, khác quyền |
+| Vận hành › Lịch hẹn | S-25 | Chi tiết lịch hẹn | Màn | 3 | S-23 | R | xem 1 lịch hẹn; **không** sửa / huỷ / gửi xác nhận |
+| Vận hành › Cần thu | S-50 | Cần thu | Màn | 2 | — (tab con Cần thu) | R | xem khoản phải thu / đã thu / còn lại của chi nhánh; **không thu tiền** (Admin không có `S-51`) |
 | Vận hành › Doanh thu | S-15 | Doanh thu tạm tính | Màn | 2 | — (tab con Doanh thu) | R | xem doanh thu tạm tính của chi nhánh; `[?]` Q-21 |
-| Khám bệnh › Lịch khám | S-14 | Ca khám hôm nay | Màn | 2 | — (tab con Lịch khám) | R | **tab con mặc định**; xem ca khám hôm nay của chi nhánh (phạm vi Admin cần định nghĩa lại — XĐ-01) |
-| Khám bệnh › DS chờ khám | S-30 | Danh sách khám | Màn | 2 | — (tab con DS chờ khám) | R | xem hàng chờ của chi nhánh; 1 màn + 3 filter như Bác sĩ (không đếm lại filter) |
-| Khám bệnh › DS chờ khám | S-31 | Ca khám | Màn | 3 | S-30 | R | xem ca khám; quyền thao tác chuyên môn **XĐ-01** |
-| Khám bệnh › DS chờ khám | S-32 | Kê đơn | Màn | 4 | S-31 | [?] | IA §6 ✖ nhưng tab được cấp ⇒ **XĐ-01** |
-| Khám bệnh › DS chờ khám | S-33 | Bệnh án (tra cứu & xem) | Màn | 3 | S-30 | R | xem bệnh án; IA §6 ghi Bệnh án ✖ ⇒ **XĐ-01** |
-| Khám bệnh › Đơn thuốc | S-34 | Đơn đã kê | Màn | 2 | — (tab con Đơn thuốc) | R | xem đơn đã kê; chi tiết → `S-21e` (link chéo) |
-| Khám bệnh › Đơn thuốc | S-21e | Tab Đơn thuốc (của frame `S-21`) | Link chéo | — | S-34 | R | **link chéo — KHÔNG đếm**: đã đếm 1 lần ở dòng `Vận hành › Khách hàng` |
 | CSKH › Việc | S-40 | Worklist CSKH | Màn | 2 | — (tab con Việc) | R | **tab con mặc định** của `CSKH`; xem 5 loại việc |
-| CSKH › Việc | S-41 | Chi tiết việc chăm sóc | Màn | 3 | S-40 | RW | gọi/nhắn + ghi kết quả chăm sóc |
+| CSKH › Việc | S-41 | Chi tiết việc chăm sóc | Màn | 3 | S-40 | R | xem việc + kết quả chăm sóc đã ghi; **không gọi/nhắn/ghi kết quả** |
 | CSKH › Khiếu nại | S-42 | Khiếu nại (danh sách) | Màn | 2 | — (tab con Khiếu nại) | R | xem khiếu nại theo trạng thái + loại |
-| CSKH › Khiếu nại | S-43 | Chi tiết khiếu nại | Màn | 3 | S-42 | RW | xử lý khiếu nại: đổi trạng thái + ghi nội dung |
-| CSKH › Sau điều trị | S-44 | Chăm sóc sau điều trị | Màn | 2 | — (tab con Sau điều trị) | R | xem khách cần chăm sóc sau điều trị; chạm khách → `S-21` |
-| CSKH › Sinh nhật | S-45 | Sinh nhật khách hàng | Màn | 2 | — (tab con Sinh nhật) | R | xem khách có sinh nhật; chạm khách → `S-21` |
-| CSKH › Khách không đến | S-46 | Khách hẹn không đến | Màn | 2 | — (tab con Khách không đến) | R | xem khách hẹn không đến; chạm khách → `S-21` |
+| CSKH › Khiếu nại | S-43 | Chi tiết khiếu nại | Màn | 3 | S-42 | R | xem nội dung xử lý; **không đổi trạng thái** |
+| CSKH › Sau điều trị | S-44 | Chăm sóc sau điều trị | Màn | 2 | — (tab con Sau điều trị) | R | xem khách cần chăm sóc; chạm khách → `S-21` (link chéo) |
+| CSKH › Sinh nhật | S-45 | Sinh nhật khách hàng | Màn | 2 | — (tab con Sinh nhật) | R | xem khách có sinh nhật; chạm khách → `S-21` (link chéo) |
+| CSKH › Khách không đến | S-46 | Khách hẹn không đến | Màn | 2 | — (tab con Khách không đến) | R | xem khách hẹn không đến; chạm khách → `S-21` (link chéo) |
 | Tài khoản | S-60 | Tài khoản | Màn | 2 | — (tab Tài khoản) | R | xem tên, vai trò, chi nhánh |
-| Tài khoản | S-61 | Đổi mật khẩu | Màn | 3 | S-60 | W | đổi mật khẩu tài khoản |
+| Tài khoản | S-61 | Đổi mật khẩu | Màn | 3 | S-60 | W | đổi mật khẩu của chính mình (tự phục vụ, như mọi role) |
 | Tài khoản | S-62 | Cài đặt | Màn | 3 | S-60 | RW | thông báo, bảo mật (link `S-05`), ngôn ngữ |
 | Tài khoản | S-63 | Trợ giúp / phiên bản | Màn | 3 | S-60 | R | xem hotline + phiên bản app |
+| Tài khoản | S-64 | Hoa hồng cá nhân | Màn | 3 | S-60 | R | **QĐ #6** — xem hoa hồng của chính mình; **Giai đoạn 2** (`brief.md:192`); công thức / % / kỳ chi trả `[?]` ⇒ **XĐ-32 · Q-97** (chưa có thực thể → blocker wireframe) |
 | — (ngoài tab) | S-13 | Cảnh báo tồn kho | Màn | 2 | S-10 | R | xem cảnh báo hết hàng / sắp hết của chi nhánh; **không có tab riêng**, vào từ section trên `S-10`; **dùng chung màn với Dược sỹ**; `[?]` XĐ-25 |
 
-**Đếm:** **37 mã · 29 màn thật** · cấp 2/3/4 = **15/12/10** · **5 tab** · **12 tab con** (3 tab có tab con, đều có mặc định; `Vận hành` có 4) · **8 tab trong màn** · 0 filter riêng · 2 link chéo (`S-34 → S-21e`, `S-44`/`S-45`/`S-46` → `S-21`, không đếm).
-**Không loại trừ màn nào** trong 37 mã. Xung đột quyền còn mở (không phải thiếu màn): `S-31` · `S-32` · `S-33` ⇒ **XĐ-01**.
+**Đếm:** **28 mã · 20 màn thật** · cấp 2/3/4 = **12/8/8** · **4 tab** · **9 tab con** (2 tab có tab con, đều có mặc định: `Vận hành` 4 · `CSKH` 5) · **8 tab trong màn** · 0 filter · **3 link chéo** (`S-44` · `S-45` · `S-46` → `S-21`, không đếm nên **không có dòng `Loại = Link chéo`** trong bảng này).
+**Không có quyền:** `S-22` · `S-24` · `S-30` · `S-31` · `S-32` · `S-33` · `S-34` · `S-51` · `S-52` (**9 mã** — tất cả thuộc role khác, Admin chỉ xem-chung ở `S-31` `/` `S-33` khi có quyền xem bệnh án của chi nhánh *[?]*). `S-14` **không còn trong hệ thống** nên không liệt kê.
+`S-13` **không phải link chéo**: màn ngoài tab, cấp 2 dưới `S-10` (vào từ section Cảnh báo tồn kho).
 
 ---
 
@@ -578,11 +570,12 @@
 | Kế toán | 4 | `S-10` | ✔ (2) | ✖ | ✖ | ✔ (2) | ✖ | ✖ | `S-60` | ✖ |
 | Dược sỹ | 3 | `S-10` | ✖ | ✖ | ✖ | ✖ | ✔ (2) | ✖ | `S-60` | ✖ |
 | Marketing | 4 | `S-10` | ✔ (1) | ✖ | ✔ (5) | ✖ | ✖ | ✖ | `S-60` | ✖ |
-| Admin chi nhánh | 5 | `S-10` | ✔ *(trong `Vận hành`)* | ✔ (3) | ✔ (5) | ✔ *(trong `Vận hành`)* | ✖ | ✔ (4) | `S-60` | `S-13` |
+| Admin chi nhánh | 4 | `S-10` | ✔ *(trong `Vận hành`)* | ✖ | ✔ (5) | ✔ *(trong `Vận hành`)* | ✖ | ✔ (4) | `S-60` | `S-13` |
 
 - Không role nào >5 tab. `Trang chủ` luôn tab 1, `Tài khoản` luôn tab cuối.
 - `Vận hành` **là tab nhóm, không phải module** — 4 tab con của nó render **frame gốc** của module đã có (`S-20` · `S-23` · `S-50` · `S-15`) ⇒ **không sinh module mới** (M1 vẫn 7).
 - `Kho` là **nhãn mới** của module cũ `Cảnh báo kho` (D3) — cùng module, cùng màn `S-13`. Admin không có tab `Kho`, chỉ vào `S-13` từ section `S-10`.
+- **Admin không còn tab `Khám bệnh`** (QĐ #5): 4 tab, **toàn bộ nghiệp vụ là `R`** — bỏ `S-14` `S-30` `S-31` `S-32` `S-33` `S-34` (tab) và `S-22` `S-24` `S-51` `S-52` (màn ghi). `S-21d` Tab Khám bệnh **trong hồ sơ khách** vẫn còn, nhưng là `R` — không phải tab `Khám bệnh` của role.
 - `Khách hàng` là **nhãn mới** của module cũ `Tiếp đón` (đổi toàn cục, chỉ đổi nhãn).
 
 ---
@@ -591,14 +584,12 @@
 
 | Từ | Tới | Role | Nghĩa |
 |---|---|---|---|
-| `S-34` Đơn đã kê | `S-21e` Tab Đơn thuốc | Bác sĩ · Admin · Dược sỹ | chạm 1 đơn → mở frame `S-21` với tab Đơn thuốc đang chọn; **không có màn chi tiết đơn riêng** (state `[?]` Q-95) |
-| `S-14` Lịch khám | `S-31` Ca khám | Bác sĩ · Admin | **đi thẳng** (QĐ-5), không qua danh sách trung gian — đây là **entry thứ 2** của `S-31`, không phải cha–con |
-| `S-31` Ca khám | `S-32` Kê đơn | Bác sĩ · Admin | từ ca khám sang form kê đơn |
+| `S-34` Đơn đã kê | `S-21e` Tab Đơn thuốc | Bác sĩ · Dược sỹ | chạm 1 đơn → mở frame `S-21` với tab Đơn thuốc đang chọn; **không có màn chi tiết đơn riêng** (state `[?]` Q-95). **Admin không còn** đường này (bỏ `S-34` — QĐ #5) |
+| `S-23` Lịch hẹn (tab Lịch khám) | `S-31` Ca khám | Bác sĩ | **đi thẳng** (QĐ-5), không qua danh sách trung gian — đây là **entry thứ 2** của `S-31`, không phải cha–con |
 | `S-21e` Tab Đơn thuốc | `S-32` Kê đơn | Bác sĩ | nút `Kê đơn` trong hồ sơ khách |
-| `S-21b` Tab Lịch hẹn | `S-24` Đặt lịch hẹn | Hotline · Admin | nút `Đặt lịch` với khách chọn sẵn; **Bác sĩ không có** `S-24` (QĐ-5) |
+| `S-21b` Tab Lịch hẹn | `S-24` Đặt lịch hẹn | Hotline | nút `Đặt lịch` với khách chọn sẵn; **Bác sĩ không có** `S-24` (QĐ-5) · **Admin không có** `S-24` (QĐ #5) |
 | `S-44` · `S-45` · `S-46` | `S-21` Hồ sơ khách hàng | Hotline · Marketing · Admin | chạm tên khách trong danh sách CSKH |
 | `S-60` Cài đặt (`S-62`) | `S-05` Cài đặt bảo mật | cả 6 role | link sang auth shell |
-| `S-10` section Cảnh báo tồn kho | `S-13` | Admin | màn **ngoài tab**, dùng chung với Dược sỹ |
 
 ---
 
@@ -606,7 +597,7 @@
 
 | # | Vấn đề | Ảnh hưởng | Ai | Trạng thái |
 |---|---|---|---|---|
-| **XĐ-01** | **Xung đột Admin — tab `Khám bệnh`.** IA §4.3 cấp Admin tab `Khám bệnh` (`S-14` `S-30` `S-31` `S-32` `S-33` `S-34`) nhưng IA §6 ghi "Khám bệnh / Kê đơn ✖" + "Bệnh án ✖". Số Admin **37 mã tính theo §4.3 (có tab)** | Admin / `S-14` `S-30` `S-31` `S-32` `S-33` `S-34` | BA | **MỞ** |
+| **XĐ-01** | ~~Xung đột Admin — tab `Khám bệnh`~~ — **ĐÃ CHỐT:** Admin **bỏ tab `Khám bệnh`** (`S-14` `S-30` `S-31` `S-32` `S-33` `S-34`) và **bỏ mọi màn ghi** (`S-22` `S-24` `S-51` `S-52`); giữ `Vận hành` (4 tab con) + `CSKH` (5 tab con) + `S-13` ở dạng **chỉ đọc**. **37 mã → 28 mã · 29 → 20 màn thật · 15/12/10 → 12/8/8** | Admin / 10 mã trên | User | **ĐÓNG 27/11/2026 — QĐ #5** (`brief.md:57`, `brief.md:85`, `roles-permissions.md:44`) |
 | XĐ-02 | Xung đột Admin — Thu phí (deep link) | Admin / `S-50` `S-51` `S-52` | User | **ĐÓNG 26/11/2026 — D3** (tab con `Cần thu` của `Vận hành`) |
 | XĐ-03 | `S-22` Tạo khách hàng của Kế toán: web 23/24 quyền, IA §6 chỉ ghi "chỉ xem" | Kế toán / `S-22` | BA | MỞ |
 | XĐ-04 | Dược sỹ xem đơn thuốc qua đâu | Dược sỹ / `S-13` `S-34` | User | **ĐÓNG 26/11/2026 — D3** (tab con `Đơn thuốc`) |
@@ -627,7 +618,8 @@
 | XĐ-27 | Board Figma `10158:213` chưa cập nhật mô hình mới | mọi role | `ui-designer` | **MỞ** (không sửa canvas ở node này) |
 | XĐ-28 | `ux/data-model/` + `ux/count-sitemap.py` + board còn theo bản cũ | toàn bộ | `ux-architect` | **ĐÓNG 26/11/2026 phần data-model + script** (đã dọn `S-11`/`S-12`, đổi tên `S-10`/`S-30`/`S-34`, viết lại script). **Còn phần board = XĐ-27** |
 | XĐ-29 | `S-11` `S-12` chỉ có ở Bác sĩ (trái D1) | Bác sĩ + 5 role | User | **ĐÓNG 26/11/2026 — D1 bỏ toàn hệ thống**, 2 mã không còn trong sitemap |
-| **XĐ-31** | **Mô hình đã chốt vượt 2 ngưỡng của `ux-sitemap`**: tab `CSKH` có **5 tab con** (ngưỡng 4) và **cấp 4** tồn tại ở `S-32` · `S-52` · 8 tab trong màn. **Không tự sửa** — ghi nhận để rà sau · tab chỉ có **1 tab con** (Bác sĩ/Marketing › `Khách hàng`; Hotline/Kế toán › `Thu phí`) = **tầng thừa** — đề xuất bỏ tab con, `S-20`/`S-50` làm màn gốc của tab (không đổi số màn/không đổi mã) | Hotline · Marketing · Admin · Bác sĩ | User | **MỚI — MỞ (ghi nhận)** |
+| **XĐ-31** | **Mô hình đã chốt vượt 3 ngưỡng của `ux-sitemap`**: tab `CSKH` có **5 tab con** (ngưỡng 4) · **cấp 4** tồn tại ở `S-32` · `S-52` · 8 tab trong màn · tab chỉ có **1 tab con** (Bác sĩ/Marketing › `Khách hàng`; Hotline/Kế toán › `Thu phí`) = **tầng thừa** — đề xuất bỏ tab con, `S-20`/`S-50` làm màn gốc của tab (không đổi số màn/không đổi mã). **Không tự sửa** — ghi nhận để rà sau. Sau QĐ #5 Admin còn 4 tab nhưng **vẫn 5 tab con ở `CSKH`** | Hotline · Marketing · Admin · Bác sĩ | User | **MỞ (ghi nhận)** |
+| **XĐ-32** | **`S-64` Hoa hồng cá nhân — phạm vi role + công thức.** Hiện chỉ đặt cho **Admin chi nhánh** (`R`), nhưng `brief.md:82` ghi *"Nhân viên xem hoa hồng của chính mình"* ⇒ có thể **mọi nhân viên** cần màn này (nếu mở cho 6 role: **134 dòng role · M3b 32/37**). Công thức / % / kỳ chi trả chưa có dữ liệu (`Q-97`); **chưa có thực thể `commission`** ⇒ **blocker wireframe `S-64`** — Giai đoạn 2 nên không chặn đợt này | Admin (hoặc 6 role) / `S-64` | BA | **MỚI — MỞ** |
 
 **Câu hỏi cấp màn đã đóng bằng mô hình mới**
 
@@ -638,19 +630,20 @@
 | Q-93 | `S-25` chỉ còn entry duy nhất = chạm 1 lịch ở `S-23` (Bác sĩ không có `S-25`) |
 | Q-94 | `S-33` = **cấp 3** dưới `S-30` (không còn là cấp 4 dưới `S-31`) |
 | Q-95 | `S-21e` mở từ `S-34`: state mở **1 đơn** hay **cả danh sách đơn** — **vẫn mở** |
-| Q-96 | `S-61` `S-62` `S-63` = **cấp 3** dưới `S-60` |
+| Q-96 | `S-61` `S-62` `S-63` `S-64` = **cấp 3** dưới `S-60` |
 
 ---
 
 ## Bàn giao cho UI Designer
 
-1. **Thứ tự vẽ (Staff — 35 frame = 29 màn nghiệp vụ + 6 auth):** `S-20`/`S-21` (+8 tab **trong cùng frame**) → `S-23`/`S-24`/`S-25` → `S-40`/`S-41` → `S-30` (+3 filter)/`S-31` (+`S-32`/`S-33`) → `S-10` (3 khối) → `S-50`/`S-51`/`S-52` → `S-13`/`S-14`/`S-15`/`S-22`/`S-34` → `S-42`…`S-46` → `S-00`…`S-05`, `S-60`…`S-63`.
+1. **Thứ tự vẽ (Staff — 35 frame = 29 màn nghiệp vụ + 6 auth):** `S-20`/`S-21` (+8 tab **trong cùng frame**) → `S-23`/`S-24`/`S-25` → `S-40`/`S-41` → `S-30` (+3 filter)/`S-31` (+`S-32`/`S-33`) → `S-10` (3 khối) → `S-50`/`S-51`/`S-52` → `S-13`/`S-15`/`S-22`/`S-34` → `S-42`…`S-46` → `S-00`…`S-05`, `S-60`…`S-63`, `S-64` (**Giai đoạn 2**). `S-14` **không còn** — không vẽ.
 2. **Tab bottom nav KHÔNG vẽ thành frame.** Tab con vẽ thành **segmented/tab bar phụ ngay dưới header** của tab đó, mỗi tab con render **frame màn của nó** — không vẽ thêm frame "tab con".
-3. **Màn dùng chung, khác nhau bằng quyền/variant, không nhân bản frame:** `S-10` (6 role) · `S-20` `S-21` (+8 tab) (5 role) · `S-23` `S-25` (Hotline · Kế toán · Admin) · `S-24` (Hotline · Admin) · `S-30` `S-31` `S-33` `S-34` (Bác sĩ · Admin) · `S-13` `S-34` (Dược · Admin/Bác sĩ) · `S-40`…`S-46` (3 role) · `S-50` `S-51` `S-52` (3 role) · `S-60`…`S-63` (6 role).
+3. **Màn dùng chung, khác nhau bằng quyền/variant, không nhân bản frame:** `S-10` (6 role) · `S-20` `S-21` (+8 tab) (5 role) · `S-23` (Bác sĩ **chỉ đọc** · Hotline · Kế toán **chỉ đọc** · Admin **chỉ đọc**) · `S-25` (Hotline · Kế toán **R** · Admin **R**) · `S-24` (Hotline) · `S-30` `S-31` `S-33` (Bác sĩ) · `S-34` (Bác sĩ · Dược sỹ) · `S-13` (Dược sỹ · Admin **R**) · `S-40`…`S-46` (3 role: Hotline · Marketing · Admin — Admin chỉ đọc) · `S-15` (Kế toán · Admin **R**) · `S-22` (Hotline · Kế toán) · `S-50` (Hotline · Kế toán · Admin **R**) · `S-51` `S-52` (Hotline · Kế toán; `S-52` **R**) · `S-60`…`S-63` (6 role) · `S-64` (Admin, Giai đoạn 2).
 4. **`S-30` = 1 frame + 3 filter** (Chờ khám · Đang khám · Đã khám) — **không vẽ 3 frame**.
 5. **`S-34` không có màn chi tiết riêng** → chạm 1 đơn dùng lại frame `S-21` mở sẵn tab Đơn thuốc (chờ Q-95 chốt state).
-6. **`S-14` → `S-31` thẳng** (QĐ-5): `S-31` phải có **CTA `Nhận khám`**; không vẽ màn danh sách trung gian.
+6. **`S-23` → `S-31` thẳng** (QĐ-5): `S-31` phải có **CTA `Nhận khám`**; không vẽ màn danh sách trung gian.
 7. **`S-10` Trang chủ** — 1 frame, 3 khối đúng thứ tự; khối không có quyền **ẩn**; ô Nguồn `[?]` thì **không vẽ thẻ** (không hiện `0` giả); section/shortcut không sinh màn mới.
-8. **Quyền chỉ đọc phải thấy rõ:** Marketing (`S-20`/`S-21`/`S-21a…h`) · Kế toán (`S-21`, `S-23`, `S-25`) · Dược sỹ (`S-13`, `S-34`, `S-21e`) — ẩn mọi action ghi.
+8. **Quyền chỉ đọc phải thấy rõ:** Bác sĩ (`S-23` — lịch hẹn, ẩn mọi action tạo/sửa/huỷ lịch) · Marketing (`S-20`/`S-21`/`S-21a…h`) · Kế toán (`S-21`, `S-23`, `S-25`) · Dược sỹ (`S-13`, `S-34`, `S-21e`) · **Admin chi nhánh — toàn bộ 20 màn nghiệp vụ (QĐ #5)**: ẩn **mọi** action ghi, kể cả `S-21f` thu tiền và `S-21h` ghi kết quả CSKH; chỉ còn `S-61`/`S-62` là ghi (tự phục vụ tài khoản).
 9. **Màn "không có quyền truy cập"** chờ XĐ-12 (chưa có mã).
-10. **Patient App** tạm dừng tới khi XĐ-09 có câu trả lời.
+10. **`S-64` chưa vẽ được**: chưa có thực thể `commission` (`ux/data-model/index.md`) → chỉ dựng khung + `[?]` khi tới Giai đoạn 2 và có `Q-97` (XĐ-32).
+11. **Patient App** tạm dừng tới khi XĐ-09 có câu trả lời.

@@ -81,7 +81,8 @@ def wrap(text, px, fs):
 
 
 def h_card(nd, w):
-    return 34 + len(wrap(nd.get("desc", ""), w - 32, 12)) * 17 + 14
+    # master Screen cần tối thiểu 86 (padding 16 + 2 dòng mô tả) — thấp hơn sẽ bị cắt chữ
+    return max(86, 34 + len(wrap(nd.get("desc", ""), w - 40, 12)) * 17 + 14)
 
 
 def build(tree):

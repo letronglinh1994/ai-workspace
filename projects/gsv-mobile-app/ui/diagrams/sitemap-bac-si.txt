@@ -1,0 +1,42 @@
+# Cây sitemap Bác sĩ — nguồn: ux/sitemap-by-role.md §1 (bản 4, 27/11)
+# Cú pháp: <thụt lề 2 dấu cách><tên> | <kind> | <ghi chú> | <type>
+# kind: tab · man · tabman · filter · section · dialog · toast · popup · link
+# type: Main · List · Detail · Login · Section · Dialog · Toast · Popup
+# Luật gộp: 1 tab = 1 node Main (không tạo node màn trùng tên); tab con = 1 màn List ngay dưới Main.
+# Nhãn node cấp 2 = NHÃN TAB (thứ người dùng thấy), tên màn đầy đủ ghi ở ghi chú + tài liệu.
+# Magnet ghi đè khi cần: "magnet A>B" trong ghi chú của node `link` (A = cạnh nguồn, B = cạnh đích).
+
+S-01 · Đăng nhập | login | auth · W · 1 điểm vào → 4 main screen | Login
+  S-10 · Trang chủ | tab | cấp 1 · R · tab 1 · 3 khối cố định · không có màn con | Main
+    Thống kê | section | ca chờ · đang · đã khám
+    Shortcut | section | S-23 · S-30 · S-20 · S-34
+    Section | section | lịch hẹn hôm nay · ca hôm nay · đơn đã kê
+  Khám bệnh | tab | cấp 1 · 3 tab con = 3 màn List · không có màn chính riêng | Main
+    S-23 · Lịch khám | man | cấp 2 · R · tab Lịch khám (mặc định) · màn Lịch hẹn (theo ngày): khách đã đặt lịch, lọc bác sĩ + ngày | List
+      S-31 · Ca khám | link | chạm 1 lịch hẹn → S-31 (nhận khám) · đi thẳng QĐ-5 · magnet RIGHT>TOP
+    S-30 · DS chờ khám | man | cấp 2 · R · tab DS chờ khám · màn Danh sách khám: list task theo ngày của bác sĩ · 1 màn + 3 filter | List
+      Chờ khám | filter | mặc định
+      Đang khám | filter |
+      Đã khám | filter |
+      S-31 · Ca khám | man | cấp 3 · RW · CTA Nhận khám · entry: S-23 · S-30 | Detail
+        S-32 · Kê đơn | man | cấp 4 · W · kê đơn sau khám · entry: S-31 + nút Kê đơn ở S-21e | Detail
+      S-33 · Bệnh án | man | cấp 3 · R · tra cứu + xem bệnh án | Detail
+    S-34 · Đơn thuốc | man | cấp 2 · R · tab Đơn thuốc · màn Đơn đã kê | List
+      S-21 · Hồ sơ khách hàng | link | chi tiết 1 đơn → tab S-21e trong hồ sơ KH · from-parent · magnet BOTTOM>BOTTOM
+
+  S-20 · Danh sách khách hàng | tab | cấp 1 · R · tab 3 · tab = màn List (gộp) | Main
+    S-21 · Hồ sơ khách hàng | man | cấp 3 · RW · 8 tab trong màn · màn duy nhất (IA §4.4) | Detail
+      S-32 · Kê đơn | link | nút Kê đơn ở tab S-21e → hyperlink lên luồng chính · from-parent · magnet RIGHT>TOP
+      S-21a · Thông tin | tabman | cấp 4 · RW · xem/sửa thông tin cơ bản | Section
+      S-21b · Lịch hẹn | tabman | cấp 4 · RW · không có nút Đặt lịch (QĐ-5) | Section
+      S-21c · Dịch vụ & điều trị | tabman | cấp 4 · R · gói + tiến trình · dữ liệu [?] | Section
+      S-21d · Khám bệnh | tabman | cấp 4 · RW · lịch sử ca khám | Section
+      S-21e · Đơn thuốc | tabman | cấp 4 · RW · nút Kê đơn → S-32 (hyperlink vẽ từ S-21) | Section
+      S-21f · Thanh toán | tabman | cấp 4 · R · công nợ · bác sĩ không thu tiền | Section
+      S-21g · Tiền sử | tabman | cấp 4 · R · dị ứng · bệnh nền · dữ liệu [?] | Section
+      S-21h · CSKH & khiếu nại | tabman | cấp 4 · R · không ghi kết quả CSKH | Section
+
+  S-60 · Tài khoản | tab | cấp 1 · R · tab 4 · tab = màn đầu tiên của nhánh (gộp) | Main
+    S-61 · Đổi mật khẩu | man | cấp 3 · W · đổi mật khẩu tài khoản | Detail
+    S-62 · Cài đặt | man | cấp 3 · RW · thông báo · bảo mật → S-05 · ngôn ngữ | List
+    S-63 · Trợ giúp / phiên bản | man | cấp 3 · R · hotline hỗ trợ + phiên bản app | Detail

@@ -47,7 +47,6 @@
 
 | Màn | Trường | Đọc/Ghi | Control | Ghi chú |
 |---|---|---|---|---|
-| S-14 Ca khám hôm nay | `status` · `customer_id` · `exam_type` · `exam_date` · `doctor_id` · `paid_amount` | R | list row · filter bác sĩ | Drill từ thẻ trên `S-10` Trang chủ; giữ `Trạng thái`, `Bệnh nhân`, `Loại khám`, `Đã TT` (screen-inventory §4) |
 | S-21d Tab Khám bệnh | `ma_kham` · `exam_date` · `exam_type` · `status` · `doctor_id` · `diagnosis` · `conclusion` · `paid_amount` | R | list row | Web 15 cột → mobile giữ 4 cột trên dòng, phần còn lại mở chi tiết |
 | S-30 Danh sách khám | `stt` · `status` · `customer_id` · `exam_type` · `paid_amount` · `doctor_id` | R | list row · badge | Chỉ ca của bác sĩ đăng nhập; "thứ tự chờ" = `stt` derived, công thức chưa có (gap-vs-ba M-S6) |
 | S-31 Ca khám | `ma_kham` · `customer_id` · `exam_type` · `exam_date` · `status` · `pre_exam_note` · `amount` · `total_after_discount` · `paid_amount` · `diagnosis` · `conclusion` · `record_status` · `draft_saved_at` | RW (riêng `record_status`, `draft_saved_at` chỉ đọc) | form · `Mẫu câu` · chip · nút `Kê đơn` | 5 nhóm nội dung khám + ICD-10 + chỉ định + ảnh **chưa có trường** (Q-51) → wireframe chỉ vẽ field có trong từ điển, phần thiếu để khối "chờ dữ liệu" |
@@ -127,6 +126,18 @@
 | P-10 Trang chủ (badge chuông + thẻ thông báo mới) | `unread_count` · `type` | R | badge · card | Web có `Chuông thông báo` + badge (modules.md §2) → mobile giữ badge ở header |
 | P-54 Cài đặt thông báo | `audience` · `type` | RW | toggle theo loại | Danh mục loại khách được bật/tắt chưa có (Q-90) → **blocker** cho danh sách toggle |
 | S-62 Cài đặt (thông báo) | `audience` · `type` | RW | toggle theo loại | Push Staff: việc CSKH · khiếu nại mới · lịch hẹn sắp tới · cảnh báo kho (brief §9) |
+
+## Hoa hồng cá nhân — **chưa có thực thể** (blocker)
+
+> `S-64` (mới — QĐ #6) hiển thị **hoa hồng của chính nhân viên đang đăng nhập**. Phân hệ báo cáo hoa hồng trên web **chưa khảo sát** (`brief.md:85` — báo cáo thống kê = *Một phần*, chỉ giữ "Dashboard tổng quan + hoa hồng cá nhân") ⇒ **chưa có thực thể `commission`** trong từ điển (10 thực thể hiện tại không phủ màn này).
+> 7 trường dưới đây là **đề xuất tối thiểu để màn có hình dạng**, toàn bộ đánh dấu `[?]` + **Q-97** — không suy diễn công thức / đơn vị / miền trạng thái.
+> **Blocker:** **không dựng wireframe `S-64`** cho tới khi có bảng trường thật; `S-64` cũng là **Giai đoạn 2** theo `brief.md:192` nên không chặn đợt wireframe hiện tại.
+
+| Màn | Trường | Đọc/Ghi | Control | Ghi chú |
+|---|---|---|---|---|
+| S-64 Hoa hồng cá nhân (kỳ & phạm vi) | `commission_period` · `branch_id` | R | chip kỳ · selector chi nhánh | Kỳ hoa hồng (tháng · kỳ lương · tuỳ chọn) chưa chốt — Q-97; `branch_id` chỉ hiện khi nhân viên thuộc >1 chi nhánh (như `S-02`) |
+| S-64 Hoa hồng cá nhân (số liệu) | `revenue_base` · `commission_rate` · `commission_amount` | R | card số tiền · list row | Doanh số tính hoa hồng · % hoa hồng · số tiền — công thức, đơn vị, cách làm tròn đều **chưa có bằng chứng** (Q-97). Không bịa `0` khi chưa có dữ liệu |
+| S-64 Hoa hồng cá nhân (chi trả) | `payout_status` · `paid_at` | R | chip trạng thái · dòng ngày | Miền giá trị `payout_status` chưa có; `paid_at` rỗng = chưa chi trả (Q-97) |
 
 ## Chưa map (sau đợt 2)
 

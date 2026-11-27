@@ -1,0 +1,32 @@
+# Cây sitemap Kế toán — nguồn: ux/sitemap-by-role.md §3 (22 mã · 14 màn thật)
+# Cú pháp: <thụt lề 2 dấu cách><tên> | <kind> | <ghi chú> | <type>
+# Nhãn node cấp 2 = NHÃN TAB; tên màn đầy đủ ở ghi chú. 0 link chéo.
+
+S-01 · Đăng nhập | login | auth · W · 1 điểm vào → 4 tab | Login
+  S-10 · Trang chủ | tab | cấp 1 · R · tab 1 · 3 khối §0b · không có màn con | Main
+    Thống kê | section | doanh thu tạm tính · chờ thu
+    Shortcut | section | S-50 · S-20 · S-23 · S-15
+    Section | section | cần thu · doanh thu
+  Thu phí | tab | cấp 1 · R · tab 2 · 2 tab con (mặc định: Cần thu) | Main
+    S-50 · Cần thu | man | cấp 2 · R · tab con Cần thu (mặc định) · màn Cần thu | List
+      S-51 · Thu nhanh | man | cấp 3 · W · thu tiền tại quầy [?] XĐ-10 | Detail
+        S-52 · Biên nhận | man | cấp 4 · R · xem/chia sẻ biên nhận [?] Q-14 | Detail
+    S-15 · Doanh thu | man | cấp 2 · R · tab con Doanh thu · màn Doanh thu tạm tính [?] Q-21 | List
+  Khách hàng | tab | cấp 1 · R · tab 3 · 2 tab con (mặc định: Danh sách) | Main
+    S-20 · Danh sách | man | cấp 2 · R · tab con Danh sách (mặc định) · màn Danh sách khách hàng | List
+      S-21 · Hồ sơ khách hàng | man | cấp 3 · R · 8 tab trong màn · CHỈ ĐỌC · tab hiện: XĐ-06 | Detail
+        S-21a · Thông tin | tabman | cấp 4 · R · xem thông tin cơ bản | Section
+        S-21b · Lịch hẹn | tabman | cấp 4 · R · xem lịch sử lịch hẹn | Section
+        S-21c · Dịch vụ & điều trị | tabman | cấp 4 · R · gói + tiến trình · dữ liệu [?] | Section
+        S-21d · Khám bệnh | tabman | cấp 4 · R · lịch sử ca khám | Section
+        S-21e · Đơn thuốc | tabman | cấp 4 · R · xem đơn (chỉ đọc) | Section
+        S-21f · Thanh toán | tabman | cấp 4 · R · tab trọng tâm: công nợ · thu từ đây? XĐ-10 | Section
+        S-21g · Tiền sử | tabman | cấp 4 · R · lý do xem [?] · XĐ-06 | Section
+        S-21h · CSKH & khiếu nại | tabman | cấp 4 · R · xem lịch sử CSKH · XĐ-06 | Section
+      S-22 · Tạo khách hàng | man | cấp 3 · W · tạo khách mới · quyền [?] XĐ-03 | Detail
+    S-23 · Lịch hẹn | man | cấp 2 · R · tab con Lịch hẹn · màn Lịch hẹn (theo ngày) · chỉ đọc | List
+      S-25 · Chi tiết lịch hẹn | man | cấp 3 · R · xem chi tiết · không sửa/huỷ · KHÔNG có S-24 | Detail
+  S-60 · Tài khoản | tab | cấp 1 · R · tab 4 · tab = màn đầu tiên (gộp) | Main
+    S-61 · Đổi mật khẩu | man | cấp 3 · W | Detail
+    S-62 · Cài đặt | man | cấp 3 · RW · thông báo · bảo mật → S-05 · ngôn ngữ | List
+    S-63 · Trợ giúp / phiên bản | man | cấp 3 · R · hotline + phiên bản app | Detail

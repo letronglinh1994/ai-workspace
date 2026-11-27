@@ -74,7 +74,8 @@ TAB_TO_MODULE = {
     "Vận hành › Doanh thu": "Thu phí",
 }
 
-# Số chốt 26/11/2026 — mọi con số trong ux/sitemap-metrics.md phải bằng khối này.
+# Số chốt 27/11/2026 (bản 4 — QĐ #5 Admin thu về brief + QĐ #6 thêm S-64).
+# Mọi con số trong ux/sitemap-metrics.md phải bằng khối này.
 EXPECT = {
     "M1": 7,
     "M2_code": 43,
@@ -82,17 +83,17 @@ EXPECT = {
     "M2c": 29,
     "M2d_code": 72,
     "M2d_frame": 64,
-    "M3_shared": 6,
+    "M3_shared": 5,
     "M3_total": 7,
-    "M3b_shared": 37,
+    "M3b_shared": 31,
     "M3b_total": 37,
     "auth_rows": 6,
-    "role_rows": 138,
-    "perm_rows": 144,
-    "role_frames": 98,
+    "role_rows": 129,
+    "perm_rows": 135,
+    "role_frames": 89,
     "filters": 3,
     "sub_rows": 40,
-    "cross_rows": 2,
+    "cross_rows": 1,
 }
 
 WIDTH = 74
@@ -381,7 +382,7 @@ def main():
              d["filters"], d["levels"][2], d["levels"][3], d["levels"][4]))
     P("%-18s %3d mã (không gồm auth) · union %d mã · %d màn thật · %d dòng tab trong màn"
       % ("tổng dòng role", role_rows, len(role_ids), len(role_frames), sub_rows))
-    P("filter chỉ đếm 1 lần ở §1 (Bác sĩ) — Admin dùng lại filter của `S-30`, không đếm lại")
+    P("filter chỉ đếm 1 lần ở §1 (Bác sĩ) — Admin **không còn** `S-30` sau QĐ #5 nên filter của `S-30` chỉ thuộc Bác sĩ")
     P("dòng `Loại = Link chéo` = %d (%s) — KHÔNG đếm; bảng `## Link chéo` trong md là mô tả"
       % (cross_rows, " · ".join("%s/%s" % (r, x["id"]) for r in ROLE_ORDER
                                 for x in per_role[r]["rows"] if x["kind"] == "Link chéo")))

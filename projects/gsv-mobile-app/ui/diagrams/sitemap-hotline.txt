@@ -1,0 +1,44 @@
+# Cây sitemap Hotline / Lễ tân — nguồn: ux/sitemap-by-role.md §2 (29 mã · 21 màn thật)
+# Cú pháp: <thụt lề 2 dấu cách><tên> | <kind> | <ghi chú> | <type>
+# Nhãn node cấp 2 = NHÃN TAB; tên màn đầy đủ ở ghi chú. Magnet ghi đè: "magnet A>B".
+
+S-01 · Đăng nhập | login | auth · W · 1 điểm vào → 5 tab | Login
+  S-10 · Trang chủ | tab | cấp 1 · R · tab 1 · 3 khối §0b · không có màn con | Main
+    Thống kê | section | lịch hẹn hôm nay · khách mới · cần thu
+    Shortcut | section | S-20 · S-23 · S-40 · S-50
+    Section | section | việc CSKH · khiếu nại · cần thu
+  Khách hàng | tab | cấp 1 · R · tab 2 · 2 tab con (mặc định: Danh sách) | Main
+    S-20 · Danh sách | man | cấp 2 · R · tab con Danh sách (mặc định) · màn Danh sách khách hàng | List
+      S-21 · Hồ sơ khách hàng | man | cấp 3 · RW · 8 tab trong màn · màn dùng chung 5 role | Detail
+        S-21a · Thông tin | tabman | cấp 4 · RW · xem/sửa thông tin cơ bản | Section
+        S-21b · Lịch hẹn | tabman | cấp 4 · RW · nút Đặt lịch → S-24 (XĐ-11) | Section
+        S-21c · Dịch vụ & điều trị | tabman | cấp 4 · R · gói + tiến trình · dữ liệu [?] | Section
+        S-21d · Khám bệnh | tabman | cấp 4 · R · lịch sử ca khám | Section
+        S-21e · Đơn thuốc | tabman | cấp 4 · R · xem đơn · không có nút kê đơn | Section
+        S-21f · Thanh toán | tabman | cấp 4 · RW · công nợ · thu tiền ở S-50/S-51 | Section
+        S-21g · Tiền sử | tabman | cấp 4 · R · dị ứng · bệnh nền · dữ liệu [?] | Section
+        S-21h · CSKH & khiếu nại | tabman | cấp 4 · RW · ghi kết quả CSKH | Section
+        S-24 · Đặt lịch hẹn | link | nút Đặt lịch ở tab S-21b → S-24 · from-parent · magnet RIGHT>RIGHT · đi ra cạnh phải S-21, vào cạnh phải S-24 (khe cột 3–4; tránh arrowhead của S-23→S-24)
+      S-22 · Tạo khách hàng | man | cấp 3 · W · tạo khách tại quầy · 9 field, 2 bắt buộc | Detail
+    S-23 · Lịch hẹn | man | cấp 2 · RW · tab con Lịch hẹn · màn Lịch hẹn (theo ngày) · danh sách / lưới giờ | List
+      S-24 · Đặt lịch hẹn | man | cấp 3 · W · wizard 4 bước | Detail
+      S-25 · Chi tiết lịch hẹn | man | cấp 3 · RW · xem/sửa/huỷ + gửi xác nhận | Detail
+  CSKH | tab | cấp 1 · R · tab 3 · 5 tab con (mặc định: Việc) | Main
+    S-40 · Việc | man | cấp 2 · R · tab con Việc (mặc định) · màn Worklist CSKH · 5 loại việc | List
+      S-41 · Chi tiết việc | man | cấp 3 · RW · gọi/nhắn + ghi kết quả | Detail
+    S-42 · Khiếu nại | man | cấp 2 · R · tab con Khiếu nại · màn Khiếu nại (danh sách) | List
+      S-43 · Chi tiết khiếu nại | man | cấp 3 · RW · đổi trạng thái + ghi xử lý | Detail
+    S-44 · Sau điều trị | man | cấp 2 · R · tab con Sau điều trị · màn Chăm sóc sau điều trị | List
+      S-21 · Hồ sơ khách hàng | link | chạm khách → S-21 · magnet RIGHT>TOP · vào cạnh trên S-21 (hành lang khe cột 2–3; nguồn nằm dưới đích nên BOTTOM đi xuyên tâm S-21)
+    S-45 · Sinh nhật | man | cấp 2 · R · tab con Sinh nhật · màn Sinh nhật khách hàng | List
+      S-21 · Hồ sơ khách hàng | link | chạm khách → S-21 · magnet RIGHT>TOP · vào cạnh trên S-21 (chung trunk trên với S-44 — 1 arrowhead duy nhất)
+    S-46 · Khách không đến | man | cấp 2 · R · tab con Khách không đến · màn Khách hẹn không đến | List
+      S-21 · Hồ sơ khách hàng | link | chạm khách → S-21 · magnet RIGHT>RIGHT · vào cạnh phải S-21 (hành lang khe cột 3–4)
+  Thu phí | tab | cấp 1 · R · tab 4 · 1 tab con (mặc định: Cần thu) | Main
+    S-50 · Cần thu | man | cấp 2 · R · tab con Cần thu (mặc định) · màn Cần thu | List
+      S-51 · Thu nhanh | man | cấp 3 · W · thu tiền 1 khoản tại quầy [?] XĐ-10 | Detail
+        S-52 · Biên nhận | man | cấp 4 · R · xem/chia sẻ biên nhận [?] Q-14 | Detail
+  S-60 · Tài khoản | tab | cấp 1 · R · tab 5 · tab = màn đầu tiên (gộp) | Main
+    S-61 · Đổi mật khẩu | man | cấp 3 · W | Detail
+    S-62 · Cài đặt | man | cấp 3 · RW · thông báo · bảo mật → S-05 · ngôn ngữ | List
+    S-63 · Trợ giúp / phiên bản | man | cấp 3 · R · hotline + phiên bản app | Detail

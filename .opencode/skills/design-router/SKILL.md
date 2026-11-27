@@ -83,6 +83,10 @@ figma.currentPage.findAll(n => n.type === 'COMPONENT_SET').length;
     │   ├── SKILL.md
     │   ├── scripts/                   (mermaid2figma.py, render.py, …)
     │   └── references/                (flowchart.md, troubleshooting.md)
+    ├── sitemap-figmadesign/           ← vẽ sitemap diagram trên Figma Design: cột theo cấp + Screen + connector
+    │   ├── SKILL.md
+    │   ├── scripts/sitemap_plan.py    (cây DSL → toạ độ + JS dựng)
+    │   └── references/                (builder.js · build-recipe.md · tree-dsl.md)
     ├── ux-sitemap/                    ← sitemap tối giản: 3 tầng · ít chạm · không màn trung gian
     ├── ux-writing/                    ← microcopy theo state: CTA · empty · error · voice & tone
     └── ux-app-audit/                  ← research Mobbin + MVP scoring + board Figma
@@ -128,6 +132,7 @@ Thêm nhánh dữ liệu:
 | `.opencode/skills/ui-design/ui-audit/SKILL.md` | UI Design | **Audit UI trong Figma**: 2 chế độ — màn hình/page (structure, layout, typography, instance ratio, states, contrast 3 nền, light/dark) và DS health (token, alias, mode, legacy, variant thừa, doc lệch). Đo bằng `use_figma`, thang 25 điểm + severity, ghi `projects/<slug>/review/`. |
 | `.opencode/skills/ui-design/ui-naming/SKILL.md` | UI Design | **Đặt tên layer trong Figma**: page · section · layout · frame màn · container · component/set/instance · auto layout · text · icon · image · input · button · navigation · table · card · form · chart · overlay · modal · sidebar · header · footer. Bắt buộc khi dựng/sửa màn, component, wireframe và khi audit; kèm script đo tỉ lệ tên đạt chuẩn + rename an toàn. Chuẩn nội dung: `design-system/references/layer-naming.md`. |
 | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` | UX Design | **Nối luồng trong file Figma Design**: (A) board workflow bằng **component có sẵn** (Task Card, Avatar AI/Human, Role chip, connector master; 5 phase + legend; style đã duyệt) — dùng khi file có kit; (B) Mermaid → frame/text/vector khi chưa có kit. Dùng khi cần trả lời "màn A action gì thì sang màn B", hoặc dựng lại board workflow. Script: `scripts/mermaid2figma.py`. |
+| `.opencode/skills/ux-design/sitemap-figmadesign/SKILL.md` | UX Design | **Vẽ sitemap diagram trong file Figma Design**: cột theo cấp 1→2→3→4, `Screen` instance + connector thật (clone connector mẫu — API không có `createConnector`), cùng cấp cùng cột, con đầu tiên cùng hàng cha để line thẳng, filter/section là chip, link chéo nét đứt. Script `sitemap_plan.py`: cây DSL → toạ độ + tự kiểm chồng/lạc cột + sinh JS dựng 1 lần. Kèm bảng bẫy (section user đè lên, tag tràn khung, clipsContent). |
 | `.opencode/skills/ux-design/ux-data-dictionary/SKILL.md` | UX Design | **Từ điển dữ liệu kiểu SQL**: mỗi lần khảo sát hệ thống thật (web/app/API/DB) phải lập bảng trường — key · nhãn · kiểu · độ dài · null · enum/FK · kiểm tra · control UI · nguồn · trạng thái; kèm mapping màn ↔ trường và script audit coverage. Bắt buộc trước wireframe. |
 | `.opencode/skills/ux-design/ux-sitemap/SKILL.md` | UX Design | **Sitemap tối giản, lấy người dùng làm trọng tâm**: 1 tab = 1 việc · tối đa 3 tầng · tab con ≤ 4 + tab mặc định · việc chính ≤ 3 chạm · không màn trung gian/hub rỗng · cùng nghiệp vụ = 1 mã + 1 frame · section/shortcut/filter **không phải màn** · số liệu khớp `count-sitemap.py` · cấm tự đổi mô hình đã chốt. Kèm bảng chống phức tạp hoá + test 3 câu + checklist 8 điểm. |
 | `.opencode/skills/ux-design/ux-writing/SKILL.md` | UX Design | **Microcopy theo trạng thái**: CTA gọi kết quả · label luôn hiển thị · error 2 phần (chuyện gì + làm gì tiếp) · empty 3 dòng Title/Description/Action · loading · success · notification · voice & tone · câu hỏi dữ liệu nhạy cảm. Bắt buộc khi wireframe/spec màn có form, danh sách, luồng đặt/huỷ. |
@@ -153,6 +158,7 @@ Thêm nhánh dữ liệu:
 | "đặt tên layer", "naming", "rename layer", "Frame 123", "tên layer", "cấu trúc layer", "section/container/header đặt tên sao", "dọn tên frame" | `.opencode/skills/ui-design/ui-naming/SKILL.md` |
 | "flow", "nối flow", "luồng", "sơ đồ màn hình", "màn A sang màn B", "điều kiện Yes/No", "mermaid", "state machine", "workflow board", "board 5 phase" | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
 | "dữ liệu gì", "trường nào", "field", "schema", "từ điển dữ liệu", "kiểu dữ liệu", "định dạng", "bắt buộc không", "enum", "data model", "kiểm hệ thống thật", "check web có field gì" | `.opencode/skills/ux-design/ux-data-dictionary/SKILL.md` |
+| "vẽ sitemap", "sitemap lên Figma", "diagram sitemap", "Space draw diagram", "sơ đồ cây màn hình", "chia cột theo cấp", "nối màn bằng connector" | `.opencode/skills/ux-design/sitemap-figmadesign/SKILL.md` |
 | "sitemap", "cây màn hình", "cấu trúc màn", "tab nào", "tab con", "cấp màn", "số màn", "màn mồ côi", "điều hướng", "app có mấy màn", "đơn giản hoá sitemap", "ít thao tác" | `.opencode/skills/ux-design/ux-sitemap/SKILL.md` |
 | "copy", "microcopy", "chữ hiển thị", "CTA", "nút ghi gì", "empty state", "trạng thái trống", "thông báo lỗi", "error message", "toast", "notification" | `.opencode/skills/ux-design/ux-writing/SKILL.md` |
 
@@ -172,6 +178,7 @@ Thêm nhánh dữ liệu:
 | Layer/page/section/frame/component đặt tên thế nào, tên nào bị cấm, rename có an toàn không? | `.opencode/skills/design-system/references/layer-naming.md` (cách dùng: `ui-design/ui-naming`) |
 | Luồng đi từ màn nào sang màn nào, action nào, điều kiện rẽ nhánh ra sao? | `.opencode/skills/ux-design/flows-figmadesign/SKILL.md` |
 | Người dùng đi qua những màn nào, mấy tầng, mấy chạm, màn nào là màn thật? | `.opencode/skills/ux-design/ux-sitemap/SKILL.md` |
+| Sơ đồ cây màn hình đặt ở đâu trên canvas, chia cột/hàng thế nào, nối line ra sao? | `.opencode/skills/ux-design/sitemap-figmadesign/SKILL.md` |
 | Thực thể này có trường nào, kiểu gì, dài bao nhiêu, bắt buộc không, enum gồm gì, lấy từ đâu? | `.opencode/skills/ux-design/ux-data-dictionary/SKILL.md` |
 | Màn này viết chữ gì cho CTA / empty / error / loading / success? Giọng điệu ra sao? | `.opencode/skills/ux-design/ux-writing/SKILL.md` |
 | Lỗi này vi phạm heuristic nào? | `.opencode/skills/ui-design/ui-audit/references/usability-heuristics.md` |

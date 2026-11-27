@@ -1,0 +1,15 @@
+# Cây sitemap Dược sỹ — nguồn: ux/sitemap-by-role.md §4 (7 mã · 7 màn thật · toàn bộ chỉ đọc)
+# Cú pháp: <thụt lề 2 dấu cách><tên> | <kind> | <ghi chú> | <type>
+# Nhãn node cấp 2 = NHÃN TAB; tên màn đầy đủ ở ghi chú.
+
+S-01 · Đăng nhập | login | auth · W · 1 điểm vào → 3 tab | Login
+  S-10 · Trang chủ | tab | cấp 1 · R · tab 1 · CHỈ khối cảnh báo tồn kho · ẩn mọi khối khác | Main
+    Tồn kho | section | hết hàng · sắp hết
+  Kho | tab | cấp 1 · R · tab 2 · 2 tab con (mặc định: Tồn kho) | Main
+    S-13 · Tồn kho | man | cấp 2 · R · tab con Tồn kho (mặc định) · màn Cảnh báo tồn kho · chỉ đọc [?] XĐ-25 | List
+    S-34 · Đơn thuốc | man | cấp 2 · R · tab con Đơn thuốc · màn Đơn đã kê · chỉ đọc | List
+      S-21 · Hồ sơ khách hàng | link | chi tiết 1 đơn → tab S-21e (chỉ đọc) · external · ngoài 7 mã của role
+  S-60 · Tài khoản | tab | cấp 1 · R · tab 3 · tab = màn đầu tiên (gộp) | Main
+    S-61 · Đổi mật khẩu | man | cấp 3 · W | Detail
+    S-62 · Cài đặt | man | cấp 3 · RW · thông báo · bảo mật → S-05 · ngôn ngữ | List
+    S-63 · Trợ giúp / phiên bản | man | cấp 3 · R · hotline + phiên bản app | Detail

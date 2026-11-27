@@ -124,9 +124,8 @@ Chi nhánh ──┬── Nhân viên (vai trò)
 | S-03 | Quên mật khẩu | 0 | luồng khôi phục `[?]` Q-01 | — | M-S1 |
 | S-04 | Khoá phiên | 0 | Face ID/vân tay, fallback mật khẩu | — | M-S1 |
 | S-05 | Cài đặt bảo mật | 1 | bật sinh trắc học, thời gian tự khoá | — | M-S1 |
-| **S-10** | **Trang chủ** | 1 | 3 khối cố định theo quyền: (1) **thống kê** của vai trò · (2) **shortcut** module · (3) **section** theo tính năng; pull-to-refresh; nội dung lấy từ các màn đã có (`S-13` `S-14` `S-15` `S-23` `S-40` `S-42` `S-45` `S-50`) — **không có màn con, không có màn mới** | `/home` | M-S2 |
+| **S-10** | **Trang chủ** | 1 | 3 khối cố định theo quyền: (1) **thống kê** của vai trò · (2) **shortcut** module · (3) **section** theo tính năng; pull-to-refresh; nội dung lấy từ các màn đã có (`S-13` `S-15` `S-23` `S-40` `S-42` `S-45` `S-50`) — **không có màn con, không có màn mới** | `/home` | M-S2 |
 | S-13 | Cảnh báo tồn kho | 2 | hết hàng / sắp hết, **chỉ đọc** | widget `/home` | M-S2 — tab con `Tồn kho` của tab `Kho` (Dược sỹ, D3); Admin chỉ vào từ section `S-10` (**ngoài tab**) |
-| S-14 | Ca khám hôm nay | 2 | danh sách ca, lọc theo bác sĩ | `/examination` | M-S2/M-S6 |
 | S-15 | Doanh thu tạm tính | 2 | số tạm tính + nhãn thời điểm `[?]` Q-21 | `/report/fin` (chưa khảo sát) | M-S2 |
 | **S-20** | **Danh sách khách hàng** | 1 | search SĐT/tên/mã, filter chi nhánh, infinite scroll | `/customer` | M-S3/M-S4 |
 | S-21 | Hồ sơ khách hàng | 3 | header (tên, mã KH, hạng `[?]`, chi nhánh) + 8 tab cuộn ngang | `/customer` chi tiết | M-S3 |
@@ -161,6 +160,7 @@ Chi nhánh ──┬── Nhân viên (vai trò)
 | S-61 | Đổi mật khẩu | 2 | mật khẩu cũ/mới | `Đổi mật khẩu` | M-S1 |
 | S-62 | Cài đặt | 2 | thông báo, bảo mật, ngôn ngữ | `[?]` | M-S1 |
 | S-63 | Trợ giúp / phiên bản | 2 | hotline, phiên bản app | — | M-S1 |
+| **S-64** | **Hoa hồng cá nhân** | 2 | hoa hồng của chính nhân viên đăng nhập: kỳ · doanh số tính hoa hồng · % · số tiền · trạng thái chi trả — **toàn bộ `[?]` Q-97**, **Giai đoạn 2** (`brief.md:192`) | `[?]` chưa khảo sát phân hệ hoa hồng | M-S2 (Dashboard rút gọn — XĐ-32) |
 
 > **Cột `Tầng` ≠ cột `Cấp` của sitemap.** `Tầng` là lớp gốc của IA (0 = trước phiên · 1 = màn gốc của tab · 2 = danh sách / màn phụ · 3 = chi tiết / form) và **không đổi theo vai trò**.
 > `Cấp` **đổi theo từng vai trò** nên chỉ ghi ở `ux/sitemap-by-role.md`; từ 26/11/2026 **chỉ còn 1 định nghĩa duy nhất** áp cho **cả 6 role** (QĐ-4 — đóng XĐ-21):
@@ -181,23 +181,26 @@ Sinh theo quyền `[Web]` (ma trận `/role`) + `[Đề xuất]`:
 | Kế toán | 4 | ✔ | ✔ | — | — | ✔ | — | — | ✔ |
 | Dược sỹ | 3 | ✔ | — | — | — | — | ✔ | — | ✔ |
 | Marketing | 4 | ✔ | ✔ | — | ✔ | — | — | — | ✔ |
-| Admin chi nhánh | 5 | ✔ | ✔ *(trong `Vận hành`)* | ✔ | ✔ | ✔ *(trong `Vận hành`)* | — *(có `S-13` ngoài tab)* | ✔ | ✔ |
+| Admin chi nhánh | **4** | ✔ | ✔ *(trong `Vận hành`)* | — *(bỏ tab theo QĐ #5)* | ✔ | ✔ *(trong `Vận hành`)* | — *(có `S-13` ngoài tab)* | ✔ | ✔ |
 
 > Quy tắc: nếu vai trò không có quyền với một tab, **ẩn hoàn toàn** (không disable) `[Đề xuất]`. Deep link vào tab bị chặn → màn "Không có quyền truy cập" (**XĐ-12**: chưa có ID).
 > Thứ tự tab trong bảng là thứ tự hiển thị thật của role đó (trái → phải). `Trang chủ` luôn tab 1, `Tài khoản` luôn tab cuối.
 > **`Vận hành` (Admin) là tab NHÓM, không phải module (D3 — đóng XĐ-02):** nó chứa **4 tab con** `Khách hàng` · `Lịch hẹn` · `Cần thu` · `Doanh thu`; mỗi tab con render **frame gốc của module đã có** (`S-20` · `S-23` · `S-50` · `S-15`) ⇒ không sinh module mới, **không tính vào M1** (M1 = 7 vẫn đúng).
 > **`Kho` (Dược sỹ) là nhãn mới của module cũ `Cảnh báo kho` (D3 — đóng XĐ-04)** — cùng module, cùng màn `S-13`; 2 tab con `Tồn kho` (`S-13`) · `Đơn thuốc` (`S-34`).
 > **`Khách hàng` là nhãn mới của module cũ `Tiếp đón`** (đổi toàn cục 26/11/2026, chỉ đổi nhãn). Marketing **thêm** tab này (3 → 4 tab — D2, đóng XĐ-05).
-> Cột `Khách hàng` **5 role** (thêm Marketing); cột `Thu phí` 3 role (Hotline · Kế toán · Admin); cột `Kho` **1 role** (Dược sỹ) ⇒ M3 = **6/7 module dùng chung**.
+> Cột `Khách hàng` **5 role** (thêm Marketing); cột `Thu phí` 3 role (Hotline · Kế toán · Admin); cột `Kho` **1 role** (Dược sỹ); cột `Khám bệnh` **1 role** (Bác sĩ — Admin bỏ tab theo **QĐ #5**) ⇒ M3 = **5/7 module dùng chung** (bản 3 ghi 6/7 vì Admin còn tab `Khám bệnh`).
+>
+> **QĐ #5 (27/11/2026 — đóng XĐ-01): Admin chi nhánh thu về đúng brief.** `brief.md:57` cho role `Quản lý` *"Dashboard rút gọn, hoa hồng cá nhân"*; `brief.md:85` ghi quản trị/phân quyền/danh mục = **Không**; `roles-permissions.md:44` ghi Admin CN *"xem tất cả, **không thao tác chuyên môn**"*. ⇒ Admin **4 tab**, **bỏ tab `Khám bệnh`** (`S-14` `S-30` `S-31` `S-32` `S-33` `S-34`), **bỏ 4 màn ghi** (`S-22` `S-24` `S-51` `S-52`); giữ `Vận hành` (4 tab con) · `CSKH` (5 tab con) · `S-13` ngoài tab — **tất cả `R`**. Số Admin: **28 mã · 20 màn thật · 4 tab · cấp 2/3/4 = 12/8/8**. `S-14` mất role cuối ⇒ **bỏ toàn hệ thống** (đóng F6). Thêm **`S-64` Hoa hồng cá nhân** (QĐ #6) ⇒ role rows **138 → 129**, union **43 mã / 35 frame không đổi**.
 
 > **Mô hình trong tab — 1 quy ước duy nhất cho cả 6 role (`tab → tab con → detail`, QĐ-4 — đóng XĐ-21):**
 > **Tab bottom nav = cấp 1** (không phải màn) → **tab con** (segmented/tab bar phụ ngay dưới header, **không có mã riêng**, mã thuộc về màn của tab con) → **màn của tab con = cấp 2** (có frame) → **detail = cấp 3** → **detail của detail = cấp 4** (`S-32` · `S-52`).
 > - Tab con **≤ 4** và **mỗi tab có tab con phải ghi tab mặc định**. `Trang chủ` (`S-10`) **không có màn con** — 3 khối là preview; "Xem tất cả" mở đúng màn nguồn.
-> - Tab theo role: Bác sĩ 4 · Hotline 5 · Kế toán 4 · Dược sỹ 3 · Marketing 4 · Admin 5. Tab con: `Khám bệnh` 3 (`Lịch khám` `S-14` · `DS chờ khám` `S-30` · `Đơn thuốc` `S-34`) · `Khách hàng` 1–2 (`Danh sách` `S-20` / `Lịch hẹn` `S-23`) · `CSKH` 5 (`Việc` `S-40` · `Khiếu nại` `S-42` · `Sau điều trị` `S-44` · `Sinh nhật` `S-45` · `Khách không đến` `S-46`) · `Thu phí` 2 (`Cần thu` `S-50` / `Doanh thu` `S-15`) · `Kho` 2 (`Tồn kho` `S-13` / `Đơn thuốc` `S-34`) · `Vận hành` 4.
-> - `S-30` = **1 màn + 3 filter** (Chờ khám · Đang khám · Đã khám) — filter là state, không phải màn. `S-34` chi tiết 1 đơn → mở **`S-21e`** = **link chéo**, không phải cấp con, không đếm lại. `S-14` → `S-31` **thẳng** (QĐ-5), là **entry thứ 2** của `S-31`, không phải cha–con.
+> - Tab theo role: Bác sĩ 4 · Hotline 5 · Kế toán 4 · Dược sỹ 3 · Marketing 4 · **Admin 4** (QĐ #5). Tab con: `Khám bệnh` 3 (`Lịch khám` `S-23` · `DS chờ khám` `S-30` · `Đơn thuốc` `S-34`) · `Khách hàng` 1–2 (`Danh sách` `S-20` / `Lịch hẹn` `S-23`) · `CSKH` 5 (`Việc` `S-40` · `Khiếu nại` `S-42` · `Sau điều trị` `S-44` · `Sinh nhật` `S-45` · `Khách không đến` `S-46`) · `Thu phí` 2 (`Cần thu` `S-50` / `Doanh thu` `S-15`) · `Kho` 2 (`Tồn kho` `S-13` / `Đơn thuốc` `S-34`) · `Vận hành` 4.
+> - `S-30` = **1 màn + 3 filter** (Chờ khám · Đang khám · Đã khám) — filter là state, không phải màn. `S-34` chi tiết 1 đơn → mở **`S-21e`** = **link chéo**, không phải cấp con, không đếm lại. `S-23` → `S-31` **thẳng** (QĐ-5), là **entry thứ 2** của `S-31`, không phải cha–con.
+> - `S-23` = **lịch hẹn khách đã đặt** (Bác sĩ **chỉ đọc**, lọc theo bác sĩ + ngày) — **khác** `S-30` (list task theo ngày của bác sĩ).
 > - **D1 (26/11/2026):** `S-11` Lịch hẹn hôm nay và `S-12` Nhắc hẹn hôm nay **bỏ toàn hệ thống** — nguồn thay thế là `S-23` (lọc ngày) và `S-40` (nhóm "hôm nay").
 > - **Ngưỡng `ux-sitemap` bị vượt ở 3 điểm** (ghi nhận, **không tự sửa** — **XĐ-31**): tab `CSKH` có **5 tab con** (ngưỡng 4) · mô hình có **cấp 4** · tab chỉ có **1 tab con** (Bác sĩ/Marketing › `Khách hàng`; Hotline/Kế toán › `Thu phí`) = **tầng thừa** — đề xuất bỏ tab con, `S-20`/`S-50` làm màn gốc của tab (không đổi số màn/không đổi mã).
-> Số liệu gốc + bằng chứng: `ux/sitemap-metrics.md` (M1 7 · M2 **43 mã / 35 frame** · Patient 29 · 2 app **72 mã / 64 frame** · **138 dòng role** + 6 auth = **144**).
+> Số liệu gốc + bằng chứng: `ux/sitemap-metrics.md` (M1 7 · M2 **43 mã / 35 frame** · Patient 29 · 2 app **72 mã / 64 frame** · **129 dòng role** + 6 auth = **135**).
 
 > **Ghi chú tên tab (user chốt 26/11/2026):** tab 1 là **`Trang chủ`** = màn `S-10`, gồm **3 khối theo vai trò** (thống kê · shortcut module · section theo tính năng); tab cuối là **`Tài khoản`** = màn `S-60`. Thuật ngữ **khớp Patient App** (§5.1 dùng `Trang chủ` / `Tài khoản`). Không đổi ID màn, không đổi số tab. Chi tiết nội dung 3 khối: `ux/sitemap-by-role.md §0b`; `Dashboard` là tên cũ của `S-10`, chỉ còn dùng làm alias trong `ux/data-model/screens-fields.md`.
 
@@ -208,10 +211,11 @@ Sinh theo quyền `[Web]` (ma trận `/role`) + `[Đề xuất]`:
 | Từ mọi nơi chạm tên khách | Mở **S-21 Hồ sơ khách hàng** (cùng một màn, không có bản sao theo ngữ cảnh) |
 | Từ S-21 tab Lịch hẹn → "Đặt lịch" | Mở S-24 với khách đã chọn sẵn |
 | Từ S-30 → chọn ca | Mở S-31; kết thúc khám → quay lại **S-30 giữ vị trí cuộn** |
-| Từ **S-14 Lịch khám** (`Khám bệnh` › tab con mặc định) → chạm 1 ca | Mở **S-31 thẳng** (QĐ-5) — không qua danh sách trung gian; `S-31` có CTA **`Nhận khám`** (không dùng "Bắt đầu"); xong → về `S-14` giữ vị trí cuộn |
+| Từ **S-23 Lịch hẹn** (`Khám bệnh` › tab con **`Lịch khám`** mặc định, chỉ đọc) → chạm 1 lịch hẹn | Mở **S-31 thẳng** (QĐ-5) — không qua danh sách trung gian; `S-31` có CTA **`Nhận khám`** (không dùng "Bắt đầu"); xong → về `S-23` giữ vị trí cuộn |
 | **Bác sĩ** không có `S-24` / `S-25` (QĐ-5) | Tab `S-21b` của Bác sĩ **không có nút `Đặt lịch`**; tab `Khách hàng` của Bác sĩ chỉ còn tab con `Danh sách` |
 | Từ S-40 → gọi khách | Mở app điện thoại/Zalo; quay lại **đúng dòng công việc** |
-| Từ thẻ/section trên Trang chủ (S-10) | Drill xuống **đúng màn nguồn** ở dạng danh sách đã lọc sẵn — không tạo màn mới, không thêm bộ lọc mới. Màn nguồn: `S-13` `S-14` `S-15` `S-23` `S-40` `S-42` `S-45` `S-50`. Với **Admin**, `S-50` / `S-15` nằm trong **tab nhóm `Vận hành`** (§4.3); `S-13` là **màn ngoài tab** |
+| Từ thẻ/section trên Trang chủ (S-10) | Drill xuống **đúng màn nguồn** ở dạng danh sách đã lọc sẵn — không tạo màn mới, không thêm bộ lọc mới. Màn nguồn: `S-13` `S-15` `S-23` `S-40` `S-42` `S-45` `S-50`. Với **Admin**, `S-50` / `S-15` nằm trong **tab nhóm `Vận hành`** (§4.3); `S-13` là **màn ngoài tab** |
+| **Admin chi nhánh — chỉ đọc (QĐ #5)** | Không có tab `Khám bệnh`, không có `S-22` `S-24` `S-51` `S-52` ⇒ **không hiện** nút `Đặt lịch` ở `S-21b`, nút thu tiền ở `S-21f`/`S-50`, nút ghi kết quả ở `S-21h`/`S-41`; `S-25` không có action sửa/huỷ. Chỉ `S-61` `S-62` là ghi (tự phục vụ tài khoản) |
 | Trong tab nhóm `Vận hành` (Admin) | 4 tab con là **view của module đã có**; chuyển tab con **không** tạo màn mới, không reset tab bottom nav; mỗi tab con nhớ vị trí cuộn riêng |
 | Sau khi lưu form | Về **chi tiết bản ghi vừa tạo**, không về đầu danh sách |
 | Từ push | Mở đúng bản ghi (lịch hẹn / khiếu nại / việc CSKH), không mở Trang chủ |
@@ -293,20 +297,21 @@ Sinh theo quyền `[Web]` (ma trận `/role`) + `[Đề xuất]`:
 
 | Khối IA | Bác sĩ | Hotline | Kế toán | Dược sỹ | Marketing | Admin CN |
 |---|---|---|---|---|---|---|
-| Trang chủ | ✔ | ✔ | ✔ | ✔ (chỉ cảnh báo) | ✔ | ✔ |
-| Hồ sơ khách hàng | ✔ | ✔ | ✔ (chỉ xem) | ✖ | ✔ | ✔ |
-| Đặt / sửa lịch hẹn | ✔ (xem) | ✔ | ✖ | ✖ | ✖ | ✔ |
-| Khám bệnh / Kê đơn | ✔ | ✖ | ✖ | ✖ (xem đơn) | ✖ | ✖ |
-| Bệnh án | ✔ | ✖ | ✖ | ✖ | ✖ | ✖ |
-| Worklist CSKH | ✖ | ✔ | ✖ | ✖ | ✔ | ✔ |
-| Cần thu / Thu nhanh | ✖ | ✔ | ✔ | ✖ | ✖ | ✔ |
-| Cảnh báo tồn kho | ✖ | ✖ | ✖ | ✔ | ✖ | ✔ |
+| Trang chủ | ✔ | ✔ | ✔ | ✔ (chỉ cảnh báo) | ✔ | ✔ (chỉ đọc) |
+| Hồ sơ khách hàng | ✔ | ✔ | ✔ (chỉ xem) | ✖ | ✔ | ✔ **(chỉ đọc)** |
+| Đặt / sửa lịch hẹn | ✔ (xem) | ✔ | ✖ | ✖ | ✖ | **—** (chỉ xem `S-23`/`S-25`) |
+| Khám bệnh / Kê đơn | ✔ | ✖ | ✖ | ✖ (xem đơn) | ✖ | **—** (QĐ #5) |
+| Bệnh án | ✔ | ✖ | ✖ | ✖ | ✖ | **—** (QĐ #5) |
+| Worklist CSKH | ✖ | ✔ | ✖ | ✖ | ✔ | ✔ **(chỉ đọc)** |
+| Cần thu / Thu nhanh | ✖ | ✔ | ✔ | ✖ | ✖ | **—** (chỉ xem `S-50`) |
+| Cảnh báo tồn kho | ✖ | ✖ | ✖ | ✔ | ✖ | ✔ (chỉ đọc, ngoài tab) |
+| Hoa hồng cá nhân (`S-64`) | — | — | — | — | — | ✔ (Giai đoạn 2 · XĐ-32) |
 
-> Suy ra từ ma trận quyền web `[Web]`; **cần BA xác nhận** — đặc biệt quyền của Kế toán với hồ sơ khách và quyền của Admin chi nhánh với khám bệnh.
+> Suy ra từ ma trận quyền web `[Web]`; **cần BA xác nhận** — đặc biệt quyền của Kế toán với hồ sơ khách.
 >
 > **Đọc kèm §4.3 (D2/D3, 26/11/2026):** `✔` = có **đường vào chính thức** (tab hoặc tab con), không phải deep link. `Hồ sơ khách hàng` của **Marketing** nay ✔ qua tab `Khách hàng` (D2, chỉ đọc); `Cần thu / Thu nhanh` của **Admin** nay ✔ qua tab con `Cần thu` của tab nhóm `Vận hành` (D3); `Cảnh báo tồn kho` của **Admin** ✔ nhưng **ngoài tab** (mở từ section `S-10`, dùng chung màn `S-13` với Dược sỹ).
 >
-> **XĐ-01 (mở, 26/11/2026) — mâu thuẫn Admin:** bảng này ghi `Khám bệnh / Kê đơn ✖` + `Bệnh án ✖` cho Admin, nhưng §4.3 cấp cho Admin **tab `Khám bệnh`** với 3 tab con (`S-14` `S-30` `S-34`) và 5 mã detail (`S-31` `S-32` `S-33`). **Số của Admin trong sitemap (37 mã · 29 màn thật) tính theo §4.3** (Admin *có* tab `Khám bệnh`), không theo bảng dưới. Chốt XĐ-01 xong nếu Admin mất tab này thì số Admin giảm **6 mã** (về 31 mã / 24 màn thật) và M2 = **37/31** — chưa sửa vì chưa có quyết định.
+> **~~XĐ-01~~ — ĐÓNG 27/11/2026 (QĐ #5).** Mâu thuẫn "Admin có tab `Khám bệnh` (§4.3 bản 3) vs §6 ghi ✖" đã chốt theo **§6 + brief**: Admin **không** có `Khám bệnh` / `Kê đơn` / `Bệnh án`, **không** có màn ghi. Hệ quả đã áp: Admin **28 mã · 20 màn thật**, `S-14` **bỏ toàn hệ thống**, role rows **138 → 129**, M3 **5/7**, M3b **31/37**; union M2 **43/35 không đổi** (thêm `S-64`).
 
 ---
 
@@ -327,8 +332,8 @@ Sinh theo quyền `[Web]` (ma trận `/role`) + `[Đề xuất]`:
 
 | Module BA | Màn IA | Dữ liệu sẵn sàng |
 |---|---|---|
-| M-S1 | S-00…S-05, S-60…S-63 | Đủ phần kế thừa; mobile-only phải thiết kế mới |
-| M-S2 | S-10…S-15 | 3/7 khối có dữ liệu (lịch hẹn, nhắc hẹn, cảnh báo kho) |
+| M-S1 | S-00…S-05, S-60…S-64 | Đủ phần kế thừa; mobile-only phải thiết kế mới (`S-64` chưa có dữ liệu — Q-97) |
+| M-S2 | S-10, S-13, S-15 | 3/7 khối có dữ liệu (lịch hẹn, nhắc hẹn, cảnh báo kho) |
 | M-S3 | S-20, S-21a…h, S-22 | 6/8 tab có dữ liệu; thiếu Tiền sử + Dịch vụ |
 | M-S4 | S-23…S-25 | Form đủ; thiếu lưới slot + trạng thái lịch |
 | M-S5 | S-40…S-46 | ~75% (thiếu danh mục kết quả chăm sóc) |
@@ -358,6 +363,7 @@ Chi tiết: `research/web-system/gap-vs-ba.md`.
 | 11 | ~~`S-11` / `S-12` có **chỉ** thuộc Bác sĩ không~~ — **ĐÃ CHỐT:** 2 màn bỏ **toàn hệ thống** (D1), không role nào còn | S-11, S-12 — *không còn trong sitemap* | **[ĐÓNG 26/11/2026 — D1]** |
 | 12 | ~~5 role còn lại chưa áp cây cấp màn mới~~ — **ĐÃ CHỐT:** cả 6 role dùng chung 1 mô hình `tab → tab con → detail` (cấp 1 = tab nav · 2 = tab root/tab con · 3 = detail · 4 = detail của detail) | Hotline, Kế toán, Dược sỹ, Marketing, Admin | **[ĐÓNG 26/11/2026 — QĐ-4]** |
 | 13 | Mô hình đã chốt **vượt 3 ngưỡng** `ux-sitemap`: `CSKH` có **5 tab con** (>4) · tồn tại **cấp 4** (`S-32` `S-52` + 8 tab trong màn) · tab chỉ có **1 tab con** (Bác sĩ/Marketing › `Khách hàng`; Hotline/Kế toán › `Thu phí`) = **tầng thừa** — đề xuất bỏ tab con, `S-20`/`S-50` làm màn gốc của tab (không đổi số màn/không đổi mã). Ghi nhận, không tự sửa | Hotline · Marketing · Admin · Bác sĩ | User — **XĐ-31** |
+| 14 | **`S-64` Hoa hồng cá nhân: chưa có thực thể dữ liệu.** Chưa rõ công thức tính hoa hồng (doanh thu tính trên dịch vụ hay trên hoá đơn đã thu, có trừ chiết khấu/hoàn tiền?), kỳ chốt (tháng? ngày?), tỉ lệ % cố định hay theo bậc, có tách theo chi nhánh/dịch vụ. Từ điển dữ liệu đang khai 7 trường `[?]` (`commission_period` `branch_id` `revenue_base` `commission_rate` `commission_amount` `payout_status` `paid_at`) ⇒ **không được dựng wireframe `S-64`** cho tới khi có câu trả lời | `S-64` | BA + Backend — **Q-97** · ghi nhận **XĐ-32** |
 
 **Giả định đang dùng** (phải xác nhận, không được coi là đã chốt):
 
@@ -370,7 +376,7 @@ Chi tiết: `research/web-system/gap-vs-ba.md`.
 
 ## 10. Bước tiếp theo
 
-1. Chốt 10 câu ở §9 (chặn vẽ wireframe).
+1. Chốt các câu còn mở ở §9 (chặn vẽ wireframe) — ưu tiên #14 (`S-64`, chặn 1 màn) và #10 (tài khoản khách, chặn cả Patient App).
 2. Vẽ **luồng chính** trước: `Tra khách → Đặt lịch` (Staff) và `Đặt lịch → Chờ xác nhận` (Patient).
 3. Wireframe Staff App theo thứ tự: S-20/S-21 → S-23/S-24 → S-40/S-41 → S-30/S-31.
 4. Patient App chỉ bắt đầu sau khi có câu trả lời #10 (tài khoản khách).
