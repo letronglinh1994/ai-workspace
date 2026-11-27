@@ -189,10 +189,13 @@
     var subnav = o.subnav !== undefined ? o.subnav : subnavHtml(loc);
     var dockAttr = dockTab || 'none';
     var back = o.back !== undefined ? o.back : (loc.outside ? loc.outside.back : null);
-    /* Nút back CHỈ hiện khi lịch sử có màn trước (navStack > 1). Vào bằng dock,
-       vào thẳng bằng link/refresh → không có back, không mượn `back` khai báo cứng.
+    /* Nút back: có lịch sử phiên thì lùi đúng màn vừa xem (backTarget).
+       Không có lịch sử (mở thẳng bằng URL, refresh, hoặc bản nhiều trang vừa tải
+       lại) → DÙNG `back` khai báo của màn (màn cha nghiệp vụ) thay vì bỏ luôn nút:
+       trước đây deep link vào S-31/S-61… không có đường về, phải bấm dock.
+       Màn gốc của tab (S-10/S-20/S-23…) không khai báo back → vẫn không có nút.
        Board mode: giữ back khai báo của màn. */
-    if (o.code === paintCode) back = navStack.length > 1 ? backTarget : null;
+    if (o.code === paintCode) back = navStack.length > 1 ? backTarget : back;
     return '<div class="screen" id="' + o.code + '" data-code="' + o.code + '" data-dock="' + dockAttr + '"' + (o.hidden ? ' hidden' : '') + '>' +
       '<div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="statusbar__net">5G</span><span class="statusbar__batt"></span></span></div>' +
       appbar({ title: o.title, sub: o.sub, actions: o.actions, back: back }) +
@@ -2569,9 +2572,31 @@
     if (v && /^S-21[a-h]$/.test(v)) activeCustomerTab = v;
   }
 
+  /* ================= LỊCH SỬ MÀN ĐI THEO URL (chỉ bản nhiều trang) =========
+     Mỗi màn là 1 trang riêng nên `navStack` trong RAM mất khi đổi trang → nút back
+     biến mất. boot.js gắn `?nav=S-10,S-30,S-31` (đường người dùng đã đi) vào mọi
+     link; hàm dưới dựng lại đúng lịch sử đó trước lần paint đầu tiên.
+     app.html không có __WF_PAGE → không chạy, hành vi SPA giữ nguyên. */
+  function seedNav() {
+    if (!window.__WF_PAGE) return;
+    var raw = pageParam('nav');
+    if (!raw) return;
+    var list = raw.split(',');
+    var stack = [];
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var tab = /^S-21[a-h]$/.test(c) ? c : null;
+      var code = tab ? 'S-21' : c;
+      if (ORDER.indexOf(code) < 0) continue;   /* màn không thuộc vai trò → bỏ */
+      stack.push({ code: code, tab: tab, t: (locate(code).tab || {}).id || null });
+    }
+    if (stack.length) navStack = stack.slice(-30);
+  }
+
   window.addEventListener('hashchange', paint);
 
   applyRole(roleFromQuery() || 'bac-si');
   restoreState();
+  seedNav();
   paint();
 })();

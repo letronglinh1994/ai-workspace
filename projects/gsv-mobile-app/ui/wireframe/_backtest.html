@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Back test — bản nhiều trang (dist/pages)</title>
+<style>
+  body { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 16px; }
+  .pass { color: #0a7a3d; }
+  .fail { color: #b3261e; font-weight: 700; }
+  .step { color: #555; margin-top: 10px; font-weight: 700; }
+  #sum { margin-top: 16px; font-weight: 700; }
+  iframe { width: 420px; height: 900px; border: 1px solid #ddd; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Back test — bản nhiều trang (dist/pages)</h1>
+<div id="out"></div>
+<div id="sum">running…</div>
+<iframe id="frame"></iframe>
+<script>
+var out = document.getElementById('out'), sum = document.getElementById('sum'), frame = document.getElementById('frame');
+var pass = 0, fail = 0;
+function log(cls, msg) { var d = document.createElement('div'); d.className = cls; d.textContent = (cls === 'pass' ? 'PASS ' : 'FAIL ') + msg; out.appendChild(d); }
+function ok(msg, cond) { cond ? (pass++, log('pass', msg)) : (fail++, log('fail', msg)); }
+function info(msg) { var d = document.createElement('div'); d.className = 'step'; d.textContent = '— ' + msg; out.appendChild(d); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function doc() { return frame.contentDocument; }
+function live() { return doc().querySelector('.screen:not([hidden])'); }
+function backEl() { return live().querySelector('.appbar a[aria-label="Quay lại"]'); }
+function backHref() { var a = backEl(); return a ? a.getAttribute('href') : null; }
+function go(url) {
+  return new Promise(function (resolve) {
+    frame.onload = function () { setTimeout(resolve, 300); };
+    frame.src = url;
+  });
+}
+/* bấm link nội dung (không phải dock, không phải back) trỏ tới mã màn */
+function clickTo(code) {
+  var links = live().querySelectorAll('.viewport a[href]');
+  for (var i = 0; i < links.length; i++) {
+    var h = links[i].getAttribute('href');
+    if (h.indexOf(code + '.html') === 0) { links[i].click(); return h; }
+  }
+  return null;
+}
+function navParam() {
+  var m = /[?&]nav=([^&]*)/.exec(frame.contentWindow.location.search);
+  return m ? decodeURIComponent(m[1]).replace(/,/g, ',') : null;
+}
+function idNow() { var s = live(); return s ? s.id : null; }
+
+(async function () {
+  try {
+    var BASE = 'dist/pages/';
+
+    info('1. Vào S-10 từ màn chọn vai trò');
+    await go(BASE + 'bac-si/S-10.html');
+    ok('S-10 mở đúng màn', idNow() === 'S-10');
+    ok('S-10 (màn gốc) không có nút back', backHref() === null);
+
+    info('2. S-10 → danh sách khách (S-20)');
+    ok('bấm được link sang S-20', !!clickTo('S-20'));
+    await wait(800);
+    ok('đang ở S-20 (thực tế: ' + idNow() + ')', idNow() === 'S-20');
+    ok('S-20 có back trỏ S-10.html (thực tế: ' + backHref() + ')', !!backHref() && /S-10\.html/.test(backHref()));
+    ok('URL nav=S-10,S-20 (thực tế: ' + navParam() + ')', navParam() === 'S-10,S-20');
+
+    info('3. S-20 → hồ sơ khách (S-21)');
+    clickTo('S-21');
+    await wait(800);
+    ok('đang ở S-21 (thực tế: ' + idNow() + ')', idNow() === 'S-21');
+    ok('S-21 back trỏ S-20.html (thực tế: ' + backHref() + ')', !!backHref() && /S-20\.html/.test(backHref()));
+    ok('URL nav=S-10,S-20,S-21a (thực tế: ' + navParam() + ')', navParam() === 'S-10,S-20,S-21a');
+
+    info('4. Bấm back: S-21 → S-20');
+    backEl().click();
+    await wait(900);
+    ok('đang ở S-20 (thực tế: ' + idNow() + ')', idNow() === 'S-20');
+    ok('back của S-20 trỏ S-10.html, không quay lại S-21 (thực tế: ' + backHref() + ')', !!backHref() && /S-10\.html/.test(backHref()));
+    ok('URL nav=S-10,S-20 (thực tế: ' + navParam() + ')', navParam() === 'S-10,S-20');
+
+    info('5. Bấm back lần 2: S-20 → S-10');
+    backEl().click();
+    await wait(900);
+    ok('đang ở S-10 (thực tế: ' + idNow() + ')', idNow() === 'S-10');
+    ok('S-10 không còn nút back', backHref() === null);
+
+    info('6. Vào sâu rồi bấm dock = bắt đầu lại');
+    clickTo('S-23');
+    await wait(800);
+    ok('đang ở S-23 (thực tế: ' + idNow() + ')', idNow() === 'S-23');
+    var links = live().querySelectorAll('.viewport a[href]');
+    var deepLink = null, deepCode = null;
+    for (var li = 0; li < links.length; li++) {
+      var mm = /^(S-[0-9]+)\.html/.exec(links[li].getAttribute('href'));
+      if (mm && mm[1] !== 'S-23') { deepLink = links[li]; deepCode = mm[1]; break; }
+    }
+    if (deepLink) deepLink.click();
+    await wait(900);
+    ok('vào được màn con ' + deepCode + ' (thực tế: ' + idNow() + ')', !!deepCode && idNow() === deepCode);
+    ok('màn con có back', backHref() !== null);
+    live().querySelector('.dock a').click();
+    await wait(900);
+    ok('dock về màn gốc, không còn back (thực tế: ' + idNow() + ' / ' + backHref() + ')', backHref() === null);
+    ok('URL sau dock không còn nav (thực tế: ' + navParam() + ')', navParam() === null);
+
+    info('7. Mở thẳng URL sâu (không lịch sử) → back về màn cha khai báo');
+    await go(BASE + 'ke-toan/S-51.html');
+    ok('S-51 mở đúng màn (thực tế: ' + idNow() + ')', idNow() === 'S-51');
+    ok('S-51 mở thẳng vẫn có back S-50.html (thực tế: ' + backHref() + ')', !!backHref() && /S-50\.html/.test(backHref()));
+    ok('back của trang mở thẳng KHÔNG kèm nav (tránh vòng lặp)', /nav=/.test(backHref() || '') === false);
+
+    info('8. Màn gốc tab không mọc back');
+    await go(BASE + 'bac-si/S-60.html');
+    ok('S-60 mở đúng', idNow() === 'S-60');
+    ok('S-60 không back', backHref() === null);
+
+    info('9. Tab con trong hồ sơ khách: back 1 bước về màn gốc');
+    await go(BASE + 'bac-si/S-21.html?tab=S-21a&nav=S-10,S-20,S-21a');
+    ok('S-21 mở đúng', idNow() === 'S-21');
+    var tabs = live().querySelectorAll('.subnav .tab');
+    var other = null;
+    for (var i = 0; i < tabs.length; i++) {
+      if (!/tab-active/.test(tabs[i].className)) { other = tabs[i]; break; }
+    }
+    if (other) other.click();
+    await wait(900);
+    ok('đổi tab vẫn ở S-21 (thực tế: ' + idNow() + ')', idNow() === 'S-21');
+    ok('back từ tab mới về S-20.html (thực tế: ' + backHref() + ')', !!backHref() && /S-20\.html/.test(backHref()));
+  } catch (e) {
+    fail++;
+    log('fail', 'EXCEPTION: ' + (e && e.message));
+  }
+  sum.textContent = (fail ? 'FAIL' : 'ALL PASS') + ' / ' + (pass + fail) + ' bước · ' + pass + ' pass · ' + fail + ' fail';
+  sum.className = fail ? 'fail' : 'pass';
+})();
+</script>
+</body>
+</html>

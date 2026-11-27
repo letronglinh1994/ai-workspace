@@ -41,7 +41,7 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 Maze chỉ ghi nhận click khi **mỗi màn là một URL riêng**: bản `app.html` là SPA 1 URL (`?role=…#S-31`) nên Maze báo *“no clicks were detected”*. `build-pages.py` tách mỗi màn thành 1 file HTML:
 
 ```bash
-# build → dist/pages/ (96 trang màn + index + 8 asset)
+# build → dist/pages/ (96 trang màn + index + 9 asset)
 python3 projects/gsv-mobile-app/ui/wireframe/build-pages.py
 
 # build kèm snippet Maze (chèn vào <head> của mọi trang)
@@ -85,7 +85,7 @@ Chi tiết + bảng số trang + danh sách sửa trong `app.js`: `BUILD-PAGES.m
 | `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. Ngưỡng lấy từ `roles.js` (số tab, số màn, frame link chéo). |
 | `audit-wireframe.py` | Chạy Edge headless cho **6 vai trò** → đọc JSON → chấm ngưỡng → bảng tổng hợp PASS/FAIL. `--role <id>` để chạy lẻ. |
 | `boot.js` | **Chỉ bản nhiều trang** (`dist/pages`) nạp. Đổi hash theo màn (`replaceState`), đổi `a[href^="#S-"]` → href thật + state qua query, chặn `hashchange` do app.js tự set → nhảy trang. `app.html` không nạp file này nên hành vi cũ không đổi. |
-| `build-pages.py` | Build **bản nhiều trang** ra `dist/pages/` (96 trang màn + index + 8 asset + `_headers`/`_redirects`/`robots.txt`). Đếm lại số màn từ `roles.js` và so bảng `EXPECTED` — lệch là dừng. |
+| `build-pages.py` | Build **bản nhiều trang** ra `dist/pages/` (96 trang màn + index + 9 asset + `_headers`/`_redirects`/`robots.txt`). Đếm lại số màn từ `roles.js` và so bảng `EXPECTED` — lệch là dừng. |
 | `pages-audit.js` | Đo 1 trang của bản nhiều trang, chỉ chạy khi `?audit=1` → JSON cho `audit-pages.py`. |
 | `audit-pages.py` | Audit bản nhiều trang: tồn tại · DOM (dock, đúng 1 màn hiển thị, inline style, placeholder) · link chết trên đĩa · state qua query · chạy lại 2 bộ test cũ (trên `app.html`). |
 | `maze.js` | Chỗ dán snippet Maze cho bản nhiều trang (rỗng mặc định). |
