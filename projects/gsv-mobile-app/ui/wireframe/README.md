@@ -22,7 +22,7 @@ Không build, không CDN, không mạng. `bac-si.html` cũ chỉ còn **redirect
 Deep link theo màn: `app.html?role=<id>#S-40` · đổi vai trò ngay trong trang: `#role:<id>`.
 Mã vai trò: `bac-si` · `hotline` · `ke-toan` · `duoc-sy` · `marketing` · `admin`.
 
-`preview/` = ảnh chụp review (Edge headless): `picker.png`, `board-<role>.png` ×6, `screen-S-40/50/31.png`. Chụp lại bằng `python3 …/screenshot.py`.
+`preview/` = ảnh chụp review (Edge headless): `picker.png`, `board-<role>.png` ×6, `screen-S-40/50/31.png`, `auth-S-00…S-05.png`. Chụp lại bằng `python3 …/screenshot.py` (thêm `--only auth` nếu chỉ muốn 6 màn auth).
 
 ### Gửi khách review — 1 file duy nhất
 
@@ -35,6 +35,40 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 - Trong file có sẵn: màn chọn 6 vai trò · thanh đổi vai trò · **Xem board** (cả bộ màn của vai trò trên 1 trang) · deep link `#S-xx`.
 - Phải **build lại sau mỗi lần sửa** `app.js` / `demo-data.js` / `roles.js` / `app.css` — `dist/` bị gitignore nên file gửi khách luôn là bản build mới.
 - Copy riêng `bac-si.html` **không dùng được** (file đó chỉ là redirect, thiếu CSS/JS).
+
+### Bản nhiều trang cho Maze / Cloudflare Pages
+
+Maze chỉ ghi nhận click khi **mỗi màn là một URL riêng**: bản `app.html` là SPA 1 URL (`?role=…#S-31`) nên Maze báo *“no clicks were detected”*. `build-pages.py` tách mỗi màn thành 1 file HTML:
+
+```bash
+# build → dist/pages/ (96 trang màn + index + 8 asset)
+python3 projects/gsv-mobile-app/ui/wireframe/build-pages.py
+
+# build kèm snippet Maze (chèn vào <head> của mọi trang)
+python3 projects/gsv-mobile-app/ui/wireframe/build-pages.py --snippet ~/maze-snippet.html
+
+# kiểm bằng Edge headless (lỗi console · link chết · state · dock · inline style)
+python3 projects/gsv-mobile-app/ui/wireframe/audit-pages.py
+```
+
+```
+dist/pages/
+  index.html                    ← chọn vai trò → <role>/S-10.html (không nạp app.js)
+  _headers  _redirects  robots.txt  _manifest.json
+  assets/  daisyui.css app.css picker.css roles.js demo-data.js
+           app.js boot.js pages-audit.js maze.js
+  bac-si/  S-10.html … (13)     hotline/ (21)    ke-toan/ (14)
+  duoc-sy/ (8)   marketing/ (14)   admin/ (20)   auth/S-00…S-05 (6)
+```
+
+- **URL**: `…/bac-si/S-31.html#S-31` — mỗi màn một URL, link trong màn là `href` thật (`S-30.html`, `../auth/S-01.html`), nên Maze bắt được click và back/forward của trình duyệt hoạt động.
+- **State đi theo URL**: `?exam=PK-2711-013` (ca khám) · `?customer=c4&tab=S-21f` (hồ sơ khách + tab) · `?appt=…` · `?due=…` · `?care=…` · `?complaint=…` · `?date=25/11`. Link không khai báo gì thì **giữ state đang mở** — nhảy trang không mất bệnh nhân/ngày đang xem.
+- **`boot.js`** (chỉ bản nhiều trang nạp; `app.html` không nạp) làm 4 việc: đặt hash theo màn bằng `replaceState` · đổi `a[href^="#S-"]` thành href thật + gắn state · chặn `hashchange` do `app.js` tự set (kê đơn/cho về) → nhảy sang trang của màn đó · ẩn nút **Xem board** (board không dùng được khi đã tách trang) và đổi **Đổi vai trò** thành `../index.html`.
+- **Maze snippet**: `--snippet <file>` chèn nguyên văn vào `<head>` mọi trang; hoặc dán trực tiếp vào `dist/assets/maze.js` (mọi trang đều nạp file này). **Không** bật `X-Frame-Options` — Maze nhúng site trong iframe.
+- **Deploy 1 lệnh**: `npx wrangler pages deploy projects/gsv-mobile-app/ui/wireframe/dist/pages --project-name gsv-wireframe` (site có `X-Robots-Tag: noindex` + `robots.txt Disallow: /`).
+- **Giới hạn đã biết**: bản pages **không có** màn board (mỗi màn 1 URL) · `S-21a…h` là tab trong `S-21.html` nên đổi tab = tải lại trang · link **Quay lại** trong app là href thật (không phải lịch sử `navStack` như `app.html`), nên back sau khi "Cho về" về đúng màn trước nhưng không có nút back riêng của app · `dist/` bị gitignore, build lại sau mỗi lần sửa `app.js` / `roles.js` / `demo-data.js` / `app.css`.
+
+Chi tiết + bảng số trang + danh sách sửa trong `app.js`: `BUILD-PAGES.md`.
 
 ## Kiến trúc
 
@@ -50,6 +84,11 @@ python3 projects/gsv-mobile-app/ui/wireframe/build-single.py
 | `app.html` | Shell: `#pagebar` (đổi vai trò, xem board) + `#app`; nạp `roles.js` → `demo-data.js` → `app.js` → `audit.js`. |
 | `audit.js` | Đo trong trình duyệt, chỉ chạy khi `?audit=1`, đổ JSON vào `#audit-report`. Ngưỡng lấy từ `roles.js` (số tab, số màn, frame link chéo). |
 | `audit-wireframe.py` | Chạy Edge headless cho **6 vai trò** → đọc JSON → chấm ngưỡng → bảng tổng hợp PASS/FAIL. `--role <id>` để chạy lẻ. |
+| `boot.js` | **Chỉ bản nhiều trang** (`dist/pages`) nạp. Đổi hash theo màn (`replaceState`), đổi `a[href^="#S-"]` → href thật + state qua query, chặn `hashchange` do app.js tự set → nhảy trang. `app.html` không nạp file này nên hành vi cũ không đổi. |
+| `build-pages.py` | Build **bản nhiều trang** ra `dist/pages/` (96 trang màn + index + 8 asset + `_headers`/`_redirects`/`robots.txt`). Đếm lại số màn từ `roles.js` và so bảng `EXPECTED` — lệch là dừng. |
+| `pages-audit.js` | Đo 1 trang của bản nhiều trang, chỉ chạy khi `?audit=1` → JSON cho `audit-pages.py`. |
+| `audit-pages.py` | Audit bản nhiều trang: tồn tại · DOM (dock, đúng 1 màn hiển thị, inline style, placeholder) · link chết trên đĩa · state qua query · chạy lại 2 bộ test cũ (trên `app.html`). |
+| `maze.js` | Chỗ dán snippet Maze cho bản nhiều trang (rỗng mặc định). |
 | `screenshot.py` | Chụp picker + board 6 vai trò + 3 màn lẻ, tự cắt phần nền trắng đệm ở cuối ảnh board. |
 | `_selftest.html` | 52 bước test thao tác thật: cấu hình 6 vai trò · luồng Bác sĩ (khám → kết thúc khám mở 4 việc → cho về → hồ sơ) · đổi vai trò bằng hash · luồng Hotline (CSKH → thu tiền) · **nút back về màn vừa xem (kể cả dock)** · router chặn màn ngoài quyền. |
 | `_navtest.html` | 568 bước test **điều hướng + nút back** cho cả 6 vai trò, chạy trên `app.html` thật: dock → không back · link nội dung → back về đúng màn vừa xem · back xong **không mọc lại nút back** · đổi tab con không đẩy lịch sử · dock cuối sạch lịch sử. |
@@ -153,9 +192,9 @@ Selftest thao tác + điều hướng (mở bằng Edge/Chrome):
 
 | Nhóm | Màn | Nút chữ | Target (đo/dưới 40) | Contrast (cặp/vi phạm) | Cỡ chữ | Đúng 1 gốc `.screen` |
 |---|---|---|---|---|---|---|
-| Auth shell | 6/6 | 95 | 24/0 | 95/0 | 12 · 14 · 16 · 24 | 6/6 |
+| Auth shell | 6/6 | 95 | 24/0 | 95/0 | 12 · 14 · 16 · 24 | 6/6 · 0 icon tràn nút |
 
-Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp số render · mỗi màn đúng số dock item và **đúng 1 dock active** (0 nếu màn ngoài tab) · mỗi dải tab con đúng 1 tab đang chọn · 0 inline style, 0 mã màu thô trong DOM · 0 chữ placeholder · màn frame link chéo phải render (Dược sỹ `S-21`) · cỡ chữ trong DOM ∈ {12,14,16,18,24} · màn auth phải render đúng **1 phần tử gốc** (bắt lỗi thẻ đóng lệch làm foot bị đẩy ra ngoài khung).
+Ngoài bảng trên, mỗi vai trò còn kiểm: khai báo `roles.js` khớp số render · mỗi màn đúng số dock item và **đúng 1 dock active** (0 nếu màn ngoài tab) · mỗi dải tab con đúng 1 tab đang chọn · 0 inline style, 0 mã màu thô trong DOM · 0 chữ placeholder · màn frame link chéo phải render (Dược sỹ `S-21`) · cỡ chữ trong DOM ∈ {12,14,16,18,24} · màn auth phải render đúng **1 phần tử gốc** (bắt lỗi thẻ đóng lệch làm foot bị đẩy ra ngoài khung) · **icon trong nút không được tràn ra ngoài nút** (svg thiếu cỡ từng phình 196px ở `S-01`).
 
 Lần chạy gần nhất: **PASS — 6 vai trò · 89 màn · auth 6/6 · 0 lỗi, 0 cảnh báo**.
 

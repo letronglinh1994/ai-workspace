@@ -436,6 +436,11 @@ body.single-mode .group, body.single-mode .cap, body.single-mode .note { display
 .select { appearance: none; }
 .btn { min-height: var(--hit); font-size: 14px; font-weight: 600; border-radius: 8px; box-shadow: none; }
 .btn-sm { min-height: var(--hit); font-size: 12px; }
+/* Icon trong nút: DaisyUI không đặt cỡ cho svg, nên svg chỉ có viewBox sẽ phình
+   theo mặc định 300×150 và tràn ra ngoài nút (nút “Đăng nhập bằng Face ID” từng
+   bị icon 196px đè lên nút phía trên). Chốt 20px, không co, và giữ gap chữ–icon. */
+.btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.btn:not(.btn-circle) { gap: 8px; }
 /* Nút phụ kiểu PrebuiltUI “bordered”: nền trong suốt, viền 1px accent, chữ accent.
    Nút icon (.btn-circle) giữ ghost không viền để app bar không bị nặng. */
 .btn.btn-ghost:not(.btn-circle) { background: transparent; border: 1px solid var(--color-accent); color: var(--color-accent); }
@@ -510,10 +515,12 @@ button[data-action]:active { transform: scale(.95); }
 .items-start { align-items: flex-start; }
 .items-end { align-items: flex-end; }
 .justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
 .gap-2 { gap: 8px; }
 .gap-3 { gap: 12px; }
 
 .w-10 { width: 40px; }
+.w-12 { width: 48px; }
 .w-14 { width: 56px; }
 .w-16 { width: 64px; }
 .rounded-full { border-radius: 999px; }

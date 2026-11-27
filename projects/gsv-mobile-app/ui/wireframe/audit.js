@@ -269,6 +269,21 @@
         }
       });
 
+      /* Icon trong nút phải nằm gọn trong nút: svg chỉ có viewBox mà không có
+         width/height sẽ phình 196px và tràn ra ngoài (đã từng xảy ra ở S-01). */
+      Array.prototype.forEach.call(s.querySelectorAll('.btn svg'), function (svg) {
+        var box = svg.closest('.btn');
+        if (!box) return;
+        var rb = box.getBoundingClientRect(), rs = svg.getBoundingClientRect();
+        if (rs.width > rb.width + 1 || rs.height > rb.height + 1) {
+          auth.svgOverflow = auth.svgOverflow || [];
+          auth.svgOverflow.push({
+            screen: id, w: Math.round(rs.width), h: Math.round(rs.height),
+            label: (box.textContent || '').trim().slice(0, 24)
+          });
+        }
+      });
+
       auth.screens.push(info);
     });
 

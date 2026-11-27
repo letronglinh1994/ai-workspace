@@ -16,7 +16,11 @@
 
   function roleFromQuery() {
     var m = /[?&]role=([a-z-]+)/.exec(location.search);
-    return m && ROLES[m[1]] ? m[1] : null;
+    if (m && ROLES[m[1]]) return m[1];
+    /* Bản nhiều trang (build-pages.py): vai trò do trang khai báo, không nằm trên query.
+       app.html không có window.__WF_PAGE nên nhánh này không chạy. */
+    if (window.__WF_PAGE && ROLES[window.__WF_PAGE.role]) return window.__WF_PAGE.role;
+    return null;
   }
 
   function applyRole(id) {
@@ -563,7 +567,7 @@
           '<p class="hint">Không đặt mốc 1/5/15 phút khi chưa chốt — ngưỡng này ảnh hưởng trải nghiệm và chính sách bảo mật.</p>' +
           secHead('Thiết bị & phiên') +
           '<div class="card-box">' +
-          row({ title: 'Thiết bị tin cậy', sub: 'Nhật ký đăng nhập theo thiết bị (brief §6.2)', side: badge('Chờ dữ liệu', 'none') }) +
+          row({ title: 'Thiết bị tin cậy', sub: 'Xem lần đăng nhập gần đây', side: badge('Chờ dữ liệu', 'none') }) +
           '<div class="divide-line"></div>' +
           '<div class="row row--static"><div class="row__main"><span class="row__title">Thu hồi các phiên khác</span>' +
           '<span class="row__sub">Đăng xuất khỏi mọi thiết bị khác</span></div>' +
@@ -1906,12 +1910,16 @@
   function paintPagebar() {
     var bar = document.getElementById('pagebar');
     if (!bar) return;
+    /* Bản nhiều trang: không có board (mỗi màn 1 URL) → ẩn nút Xem board;
+       "Đổi vai trò" trỏ về ../index.html vì trang nằm trong thư mục con. */
+    var paged = !!window.__WF_PAGE;
     bar.innerHTML = '<span class="pagebar__role">' + ROLE.label + '</span>' +
       '<span class="pagebar__meta">' + ROLE.count.tabs + ' tab · ' + ROLE.count.screens + ' màn</span>' +
-      '<a href="index.html">Đổi vai trò</a>' +
-      (boardMode
-        ? '<a href="app.html?role=' + ROLE_ID + location.hash + '">Xem 1 màn</a>'
-        : '<a href="app.html?role=' + ROLE_ID + '&board=1">Xem board</a>');
+      '<a href="' + (paged ? '../index.html' : 'index.html') + '">Đổi vai trò</a>' +
+      (paged ? ''
+        : boardMode
+          ? '<a href="app.html?role=' + ROLE_ID + location.hash + '">Xem 1 màn</a>'
+          : '<a href="app.html?role=' + ROLE_ID + '&board=1">Xem board</a>');
   }
 
   /* Tab/chip đang chọn có thể nằm ngoài vùng nhìn của dải cuộn ngang → kéo vào giữa */
@@ -2469,8 +2477,39 @@
     }
   });
 
+  /* ================= STATE ĐI THEO URL (chỉ bản nhiều trang) =================
+     Mỗi màn là 1 trang riêng nên lựa chọn (ca khám / khách / lịch hẹn / khoản thu /
+     ngày / tab hồ sơ) phải đi theo query: boot.js gắn `?exam=…&customer=…` vào href
+     của link, hàm dưới đọc lại lúc mở trang. app.html không có __WF_PAGE → không chạy. */
+  function pageParam(k) {
+    var m = new RegExp('[?&]' + k + '=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+  }
+
+  function restoreState() {
+    if (!window.__WF_PAGE) return;
+    var v;
+    v = pageParam('exam');
+    if (v) D.exams.forEach(function (e, i) { if (e.ma_kham === v) currentExam = i; });
+    v = pageParam('customer');
+    if (v) D.customers.forEach(function (c, i) { if (c.id === v) currentCustomer = i; });
+    v = pageParam('appt');
+    if (v) D.appointments.forEach(function (a, i) { if (a.id === v) currentAppt = i; });
+    v = pageParam('due');
+    if (v) D.dues.forEach(function (d, i) { if (d.id === v) currentDue = i; });
+    v = pageParam('care');
+    if (v) currentCare = v;
+    v = pageParam('complaint');
+    if (v) currentComplaint = v;
+    v = pageParam('date');
+    if (v && /^\d{2}\/\d{2}$/.test(v)) currentDate = v;
+    v = pageParam('tab');
+    if (v && /^S-21[a-h]$/.test(v)) activeCustomerTab = v;
+  }
+
   window.addEventListener('hashchange', paint);
 
   applyRole(roleFromQuery() || 'bac-si');
+  restoreState();
   paint();
 })();

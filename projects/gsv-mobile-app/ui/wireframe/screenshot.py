@@ -27,6 +27,8 @@ WHITE = (255, 255, 255)
 
 BOARDS = ["bac-si", "hotline", "ke-toan", "duoc-sy", "marketing", "admin"]
 SCREENS = [("hotline", "S-40"), ("hotline", "S-50"), ("bac-si", "S-31")]
+# 6 màn auth dùng chung 6 vai trò → chụp bằng vai trò admin (đủ nhánh chọn chi nhánh)
+AUTH = ["S-00", "S-01", "S-02", "S-03", "S-04", "S-05"]
 
 
 def shoot(name, url, size, trim=False):
@@ -85,6 +87,13 @@ def main():
                 continue
             p = shoot(f"screen-{code}.png", f"file://{HERE}/app.html?role={role}#{code}", "460,990")
             print(f"screen-{code}.png", "->", Image.open(p).size)
+
+    if only in (None, "auth", *AUTH):
+        for code in AUTH:
+            if only not in (None, "auth", code):
+                continue
+            p = shoot(f"auth-{code}.png", f"file://{HERE}/app.html?role=admin#{code}", "460,990")
+            print(f"auth-{code}.png", "->", Image.open(p).size)
 
 
 if __name__ == "__main__":

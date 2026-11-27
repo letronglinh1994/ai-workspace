@@ -148,6 +148,9 @@ def audit_role(role):
             err(f"[{role}] Thiếu màn auth: {', '.join(au['missing'])}")
         if au.get("structureBad"):
             err(f"[{role}] auth render sai cấu trúc (phải đúng 1 gốc .screen): {', '.join(au['structureBad'])}")
+        if au.get("svgOverflow"):
+            for o in au["svgOverflow"][:5]:
+                err(f"[{role}] auth icon tràn khỏi nút {o['w']}×{o['h']} — {o['screen']} “{o['label']}”")
         a_sizes = sorted(float(k) for k in (au.get("sizes") or {}).keys())
         a_off = [s for s in a_sizes if s not in TYPE_SCALE]
         if a_off:
