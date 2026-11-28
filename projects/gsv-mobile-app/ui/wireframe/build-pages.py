@@ -67,7 +67,7 @@ ASSETS = [
 
 HEADERS = """# Cloudflare Pages — bản test nội bộ (Maze / usability)
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
 
 /*.html
   Cache-Control: no-cache
