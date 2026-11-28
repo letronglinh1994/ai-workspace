@@ -179,6 +179,13 @@ npx wrangler pages deploy projects/gsv-mobile-app/ui/wireframe/dist/pages --proj
 - `_redirects`: `/` → `/index.html` (200) · `/<role>` → `/<role>/S-10.html` (200, liệt kê đủ 6 vai trò) · `/auth/` → `/auth/S-00.html`. Cloudflare Pages tự phục vụ `/bac-si/S-10` cho file `S-10.html` nên không cần luật cho từng màn. Không dùng placeholder `/:role/` vì nó cũng khớp `/auth/` và `/assets/`.
 - Không commit `dist/` (đã gitignore) — luôn deploy từ bản build mới.
 
+## 9. Analytics — Microsoft Clarity
+
+- Project Clarity: **Test wf GSV** · id `zkj24bjb92` · site `https://gsv-wireframe.pages.dev`.
+- Snippet nằm ở `clarity-snippet.html`; `build-pages.py` tự chèn nếu không truyền `--snippet`.
+- Kiểm tra: mở site, DevTools → Network phải có `https://www.clarity.ms/tag/zkj24bjb92`.
+- Maze đã gỡ khỏi bản deploy (chỉ còn Clarity).
+
 ## 9. Giới hạn đã biết
 
 - **Board không có** ở bản pages (mỗi màn 1 URL) — vẫn dùng `app.html?role=<id>&board=1` hoặc bản 1 file để review cả bộ.

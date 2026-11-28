@@ -87,7 +87,8 @@
     lock: 'M7 10.5h10a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19v-7A1.5 1.5 0 0 1 7 10.5ZM8.5 10.5V8a3.5 3.5 0 1 1 7 0v2.5',
     send: 'M4 12 20 4l-6 16-2.5-6.5L4 12Z',
     shield: 'M12 3.5 19 6v5.5c0 4-3 6.7-7 9-4-2.3-7-5-7-9V6z',
-    refresh: 'M20 12a8 8 0 1 1-2.5-5.8M20 4.5V10h-5.5'
+    refresh: 'M20 12a8 8 0 1 1-2.5-5.8M20 4.5V10h-5.5',
+    dots: 'M5 12h.01M12 12h.01M19 12h.01'
   };
 
   function ic(name, cls) {
@@ -97,6 +98,28 @@
   function badge(text, kind) {
     var k = { ok: 'badge-success', wait: 'badge-warning', bad: 'badge-error', info: 'badge-info', none: 'badge-neutral' }[kind] || 'badge-neutral';
     return '<span class="badge badge-sm badge-soft ' + k + '">' + text + '</span>';
+  }
+
+  /* Bottom sheet trong khung màn hiện tại (không tràn viewport desktop) */
+  function openSheet(screenId, title, sub, rowsHtml) {
+    var host = document.getElementById(screenId);
+    if (!host) return null;
+    var back = document.createElement('div');
+    back.className = 'sheet-backdrop';
+    back.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' +
+      '<div class="sheet__title">' + title + '</div>' +
+      (sub ? '<p class="muted mt-8">' + sub + '</p>' : '') +
+      '<div class="card-box">' + rowsHtml + '</div>' +
+      '</div>';
+    host.appendChild(back);
+    back.addEventListener('click', function (e2) {
+      if (e2.target === back || e2.target.closest('[data-close]')) { back.remove(); return; }
+      if (e2.target.closest('[data-action], a')) {
+        /* Không xoá ngay: xoá trước khi default chạy sẽ huỷ điều hướng của thẻ <a> */
+        setTimeout(function () { back.remove(); }, 0);
+      }
+    });
+    return back;
   }
 
   function statusKind(s) {
@@ -186,8 +209,12 @@
     var loc = locate(o.code);
     var dockTab = o.dock !== undefined ? o.dock
       : (loc.cross ? loc.cross.dock : (loc.outside ? loc.outside.dock : (loc.tab ? loc.tab.id : null)));
-    var subnav = o.subnav !== undefined ? o.subnav : subnavHtml(loc);
+    var isRoot = !!(loc.tab && loc.tab.root === o.code);
+    var isSubRoot = !!(loc.sub && loc.sub.root === o.code);
+    var isDetail = !(isRoot || isSubRoot);
+    var subnav = o.subnav !== undefined ? o.subnav : (isDetail ? '' : subnavHtml(loc));
     var dockAttr = dockTab || 'none';
+    var hideDock = o.hideDock !== undefined ? o.hideDock : isDetail;
     var back = o.back !== undefined ? o.back : (loc.outside ? loc.outside.back : null);
     /* Nút back: có lịch sử phiên thì lùi đúng màn vừa xem (backTarget).
        Không có lịch sử (mở thẳng bằng URL, refresh, hoặc bản nhiều trang vừa tải
@@ -196,24 +223,46 @@
        Màn gốc của tab (S-10/S-20/S-23…) không khai báo back → vẫn không có nút.
        Board mode: giữ back khai báo của màn. */
     if (o.code === paintCode) back = isMenuRoot(o.code) ? null : (navStack.length > 1 ? backTarget : back);
+    var appbarHtml = o.appbar !== undefined ? o.appbar : appbar({ title: o.title, sub: o.sub, actions: o.actions, back: back });
     return '<div class="screen" id="' + o.code + '" data-code="' + o.code + '" data-dock="' + dockAttr + '"' + (o.hidden ? ' hidden' : '') + '>' +
       '<div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="statusbar__net">5G</span><span class="statusbar__batt"></span></span></div>' +
-      appbar({ title: o.title, sub: o.sub, actions: o.actions, back: back }) +
+      appbarHtml +
       subnav +
       '<main class="viewport ' + (o.pad === false ? 'viewport--flush' : 'viewport--pad') + '">' + o.body + '</main>' +
       (o.foot || '') +
-      dock(dockTab) +
+      (hideDock ? '' : dock(dockTab)) +
       '</div>';
   }
 
   /* ================= trạng thái trong phiên ================= */
   var currentExam = 0;
-  var examStarted = {};
+  /* Trạng thái ca khám phải sống qua điều hướng nhiều trang (mỗi màn 1 URL) */
+  var WFS = (function () {
+    try { return JSON.parse(sessionStorage.getItem('gsv-wf-exam') || '{}'); } catch (e) { return {}; }
+  })();
+  var examStarted = WFS.started || {};
+  /* Việc đã chỉ định trong ca khám — lưu lại để hiện ở ca đã kết thúc */
+  var examActs = WFS.acts || {};
+  var examDone = WFS.done || {};
+  /* Đơn thuốc đã kê gắn với ca khám: { ma_kham: {items:[], total:0} } */
+  var examRx = WFS.rx || {};
+  function saveWFS() {
+    try {
+      sessionStorage.setItem('gsv-wf-exam', JSON.stringify({
+        started: examStarted, acts: examActs, done: examDone, rx: examRx,
+        lines: (typeof lines !== 'undefined' ? lines : undefined)
+      }));
+    } catch (e) { }
+  }
+  Object.keys(examDone).forEach(function (ma) {
+    var ex = (D.exams || []).filter(function (x) { return x.ma_kham === ma; })[0];
+    if (ex) ex.status = 'Đã thực hiện';
+  });
   /* 4 việc sau khám của S-31 — trạng thái mở/đóng của khối "Sau khi khám" */
   var examFinishOpen = false;
   var examServiceOpen = false;
   var currentDate = '27/11';
-  var lines = D.drugLines.slice();
+  var lines = (WFS.lines && WFS.lines.length ? WFS.lines : D.drugLines).slice();
   var searchTerm = '';
   /* S-33 Bệnh án — tra cứu theo từ khoá + chẩn đoán (brief §6.2 FR-30) */
   var baSearch = '';
@@ -258,9 +307,11 @@
 
   var book = {
     step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải',
-    tele: 'Đỗ Thị Huệ', services: ['Chăm sóc da'], date: '2026-11-28', time: '',
-    duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC', editing: null
+    tele: 'Đỗ Thị Huệ', services: [], serviceMode: 'default', service: '',
+    date: '2026-11-28', time: '09:00',
+    duration: '30 phút', note: '', branch: 'GSV', editing: null
   };
+  var bookSearch = '';
   /* Admin chi nhánh chỉ được đổi giờ/thời lượng lịch hẹn (Q-104) — sửa ngay trên
      S-25 bằng khối nhỏ, không mở wizard S-24 (wizard là quyền đặt lịch của Lễ tân). */
   var adminShift = null;
@@ -611,11 +662,18 @@
         if (SECTIONS[k]) blocks.push(SECTIONS[k]());
       });
 
+      var ROLE_PREFIX = { 'bac-si': 'BS.', 'hotline': 'CSKH.', 'ke-toan': 'KT.', 'duoc-sy': 'DS.', 'marketing': 'MKT.', 'admin': 'ADMIN.' };
+      var cleanName = txt(D.staff.display_name || D.staff.full_name).replace(/^(BS CK1|BS|CSKH|KTV|KT|DS|MKT|ADMIN)\.?\s+/i, '');
+      var homeAppbar = '<header class="appbar appbar--home">' +
+        '<div class="avatar avatar-placeholder appbar__avatar"><div class="bg-base-300 w-10 rounded-full"><span class="text-sm font-semibold">' + initials(cleanName) + '</span></div></div>' +
+        '<div class="appbar__text"><h1 class="appbar__title">' + (ROLE_PREFIX[ROLE_ID] || '') + ' ' + cleanName + '</h1>' +
+        '<span class="appbar__sub">' + D.staff.branch + '</span></div>' +
+        '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="2 thông báo mới: 1 việc chăm sóc, 1 khiếu nại" aria-label="Thông báo">' + ic('bell') + '</button>' +
+        '</header>';
+
       return shell({
         code: 'S-10',
-        title: 'Xin chào, ' + txt(D.staff.display_name),
-        sub: D.today.label + ' · ' + D.staff.branch,
-        actions: '<button class="btn btn-ghost btn-circle" data-action="toast" data-msg="2 thông báo mới: 1 việc chăm sóc, 1 khiếu nại" aria-label="Thông báo">' + ic('bell') + '</button>',
+        appbar: homeAppbar,
         body: blocks.join('')
       });
     }
@@ -632,21 +690,19 @@
         return (c.full_name + ' ' + c.phone + ' ' + c.ma_kh).toLowerCase().indexOf(q) >= 0;
       });
 
-      var body =
-        '<div class="pad pad--flush-b">' +
+      var body = '<div class="list-wrap">' +
         '<label class="input flex items-center gap-2"><span class="opacity-60">' + ic('search') + '</span>' +
         '<input class="grow" placeholder="Tìm tên hoặc số điện thoại" value="' + searchTerm + '" data-action="search"></label>' +
         '<div class="sec-head"><span class="muted">Sắp xếp: Ngày tạo</span>' + badge(D.staff.branch, 'none') + '</div>' +
+        (list.length ? rows(list.map(function (c) {
+          return row({ avatar: initials(c.full_name), title: c.full_name, sub: c.phone, href: '#S-21a', attrs: ' data-customer="' + c.id + '"' });
+        })) : empty({
+          center: true,
+          title: 'Không tìm thấy khách hàng',
+          desc: 'Không có khách nào khớp “' + searchTerm + '”. Thử số điện thoại khác, hoặc tìm theo tên và mã khách.',
+          cta: { action: 'clear-search', label: 'Xoá từ khoá' }
+        })) +
         '</div>';
-
-      body += list.length ? rows(list.map(function (c) {
-        return row({ avatar: initials(c.full_name), title: c.full_name, sub: c.phone, href: '#S-21a', attrs: ' data-customer="' + c.id + '"' });
-      })) : empty({
-        center: true,
-        title: 'Không tìm thấy khách hàng',
-        desc: 'Không có khách nào khớp “' + searchTerm + '”. Thử số điện thoại khác, hoặc tìm theo tên và mã khách.',
-        cta: { action: 'clear-search', label: 'Xoá từ khoá' }
-      });
 
       var foot = ROLE.can.createCustomer
         ? '<div class="foot"><a class="btn btn-primary" href="#S-22">Tạo khách hàng</a></div>'
@@ -865,13 +921,14 @@
       var label = currentDate === '27/11' ? 'Thứ Năm, 27/11/2026' : 'Tháng 11, ' + currentDate + '/2026';
       var rowHref = ROLE_ID === 'bac-si' ? '#S-31' : '#S-25';
 
-      var body = '<div class="datestrip">' + DATE_TABS.map(function (t) {
+      var strip = '<div class="datestrip">' + DATE_TABS.map(function (t) {
         var on = t.d === currentDate.split('/')[0];
         return '<button class="datestrip__item' + (on ? ' datestrip__item--on' : '') + '" data-action="date" data-date="' + t.d + '/11" aria-pressed="' + (on ? 'true' : 'false') + '"><span>' + t.wd + '</span><span class="datestrip__day">' + t.d + '</span></button>';
       }).join('') + '</div>';
 
+      var listHtml;
       if (list.length) {
-        body += rows(list.map(function (a) {
+        listHtml = rows(list.map(function (a) {
           var c = cust(a.customer);
           return row({
             title: c.full_name,
@@ -883,7 +940,7 @@
           });
         })) + '<p class="hint">' + (ROLE_ID === 'bac-si' ? 'Chạm một lịch hẹn để mở ca khám.' : 'Chạm một lịch hẹn để xem chi tiết.') + '</p>';
       } else {
-        body += empty({
+        listHtml = empty({
           center: true,
           title: 'Ngày này chưa có lịch hẹn',
           desc: (ROLE_ID === 'bac-si'
@@ -892,6 +949,7 @@
           cta: { action: 'date-today', label: 'Về hôm nay' }
         });
       }
+      var body = strip + '<div class="list-wrap">' + listHtml + '</div>';
 
       return shell({
         code: 'S-23',
@@ -906,6 +964,7 @@
   /* ---- S-24 Đặt lịch hẹn (wizard 3 bước theo M-S4) ---- */
   var TIME_SLOTS = ['06:00', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'];
   var DURATIONS = ['15 phút', '30 phút', '60 phút', '90 phút', '120 phút'];
+  var GSV_SERVICES = ['Chăm sóc da', 'Điều trị nám', 'Laser sẹo rỗ', 'Triệt lông', 'Phun xăm', 'Tư vấn da liễu'];
 
   SCREENS['S-24'] = {
     title: 'Đặt lịch hẹn',
@@ -921,20 +980,29 @@
       var body = '<div class="card-box card-box--pad">' + steps + '</div>';
 
       if (step === 1) {
-        body += '<div class="card-box">' + rows(D.customers.map(function (c) {
-          return row({
-            title: c.full_name, sub: c.ma_kh + ' · ' + c.phone,
-            href: '#S-24', on: book.customer === c.id,
-            attrs: ' data-action="book-customer" data-id="' + c.id + '"',
-            side: book.customer === c.id ? ic('check', 'row__chev') : ''
-          });
-        })) + '</div>' +
+        var bq = bookSearch.trim().toLowerCase();
+        var bookList = D.customers.filter(function (c) {
+          if (!bq) return true;
+          return (c.full_name + ' ' + c.phone + ' ' + c.ma_kh).toLowerCase().indexOf(bq) >= 0;
+        });
+        body += '<div class="card-box card-box--pad">' +
+          '<label class="input flex items-center gap-2"><span class="opacity-60">' + ic('search') + '</span>' +
+          '<input class="grow" placeholder="Tìm khách theo tên, SĐT hoặc mã" value="' + bookSearch + '" data-action="book-search"></label>' +
+          '</div>' +
+          (bookList.length ? '<div class="card-box">' + bookList.map(function (c) {
+            var on = book.customer === c.id;
+            return '<div class="row" data-action="book-customer" data-id="' + c.id + '">' +
+              '<div class="row__main"><span class="row__title">' + c.full_name + '</span>' +
+              '<span class="row__sub">' + c.ma_kh + ' · ' + c.phone + '</span></div>' +
+              '<div class="row__side"><span class="radio-dot' + (on ? ' radio-dot--on' : '') + '"></span></div></div>';
+          }).join('') + '</div>'
+            : empty({ center: true, title: 'Không tìm thấy khách', desc: 'Không có khách nào khớp “' + bookSearch + '”. Thử số điện thoại hoặc mã khách.', cta: { action: 'book-search-clear', label: 'Xoá từ khoá' } })) +
           '<a class="btn btn-ghost" href="#S-22">Khách chưa có hồ sơ → tạo nhanh</a>';
       } else if (step === 2) {
-        var services = ['Chăm sóc da', 'Làm đẹp'];
+        var pkgs = D.packages.filter(function (p) { return p.customer === book.customer; });
         body += '<div class="card-box card-box--pad">' +
           '<span class="field__label">Loại lịch hẹn</span>' +
-          '<div class="chipbar chipbar--inset" role="group" aria-label="Loại lịch hẹn">' +
+          '<div class="chips" role="group" aria-label="Loại lịch hẹn">' +
           ['Tư vấn', 'Điều trị'].map(function (t) {
             return '<button class="chip' + (book.type === t ? ' chip--on' : '') + '" aria-pressed="' + (book.type === t ? 'true' : 'false') + '" data-action="book-type" data-value="' + t + '">' + t + '</button>';
           }).join('') + '</div>' +
@@ -943,24 +1011,32 @@
           '<option' + (book.doctor === 'Vũ Thanh Bình' ? ' selected' : '') + '>Vũ Thanh Bình</option></select></label>' +
           '<label class="field"><span class="field__label">KTV / Phụ tá</span><select class="select" name="book_ktv"><option>Vũ Văn Hải</option></select></label>' +
           '<label class="field"><span class="field__label">Tele phụ trách</span><select class="select" name="book_tele"><option>Đỗ Thị Huệ</option></select></label>' +
-          '<label class="field"><span class="field__label">Chi nhánh</span><select class="select" name="book_branch">' +
-          '<option>Phòng khám da liễu ABC</option><option>Nhà Thuốc ABC</option></select></label>' +
-          '<span class="field__label">Dịch vụ quan tâm</span>' +
-          '<div class="chipbar chipbar--inset" role="group" aria-label="Dịch vụ quan tâm">' +
-          services.map(function (s) {
-            var on = book.services.indexOf(s) >= 0;
-            return '<button class="chip' + (on ? ' chip--on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-action="book-service" data-value="' + s + '">' + s + '</button>';
-          }).join('') + '</div>' +
+          '<label class="field"><span class="field__label">Chi nhánh</span><select class="select" name="book_branch"><option>GSV Hà Đông, Hà Nội</option></select></label>' +
+          '<span class="field__label">Dịch vụ</span>' +
+          (pkgs.length
+            ? '<div class="card-box">' + pkgs.map(function (p) {
+                var on = book.serviceMode === 'package' && book.service === p.service;
+                return '<div class="row" data-action="book-service-pick" data-service="' + p.service + '">' +
+                  '<div class="row__main"><span class="row__title">' + p.service + '</span>' +
+                  '<span class="row__sub">Đã dùng ' + p.used + '/' + p.total + ' buổi · còn ' + p.remaining + ' · hạn ' + p.valid_to + '</span></div>' +
+                  '<div class="row__side"><span class="radio-dot' + (on ? ' radio-dot--on' : '') + '"></span></div></div>';
+              }).join('') + '</div>'
+            : '<p class="muted text-sm">Khách chưa có gói dịch vụ nào đã đăng ký.</p>') +
+          '<div class="row" data-action="book-service-mode" data-mode="default">' +
+          '<div class="row__main"><span class="row__title">Dịch vụ khác</span>' +
+          '<span class="row__sub">Chọn từ danh mục dịch vụ mặc định của GSV</span></div>' +
+          '<div class="row__side"><span class="radio-dot' + (book.serviceMode === 'default' ? ' radio-dot--on' : '') + '"></span></div></div>' +
+          (book.serviceMode === 'default'
+            ? '<label class="field"><span class="field__label">Dịch vụ GSV</span><select class="select" name="book_service" data-action="book-service-select">' +
+              GSV_SERVICES.map(function (s) { return '<option' + (book.service === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>'
+            : '') +
           '</div>';
       } else {
         var dateLabel = book.date ? book.date.split('-').reverse().join('/') : '';
         body += '<div class="card-box card-box--pad">' +
           '<label class="field"><span class="field__label">Ngày hẹn</span><input class="input" type="date" name="book_date" value="' + book.date + '"></label>' +
-          '<span class="field__label">Giờ hẹn' + (book.time ? ': ' + book.time : '') + '</span>' +
-          '<div class="slot-grid" role="group" aria-label="Giờ hẹn">' +
-          TIME_SLOTS.map(function (t) {
-            return '<button class="slot' + (book.time === t ? ' slot--on' : '') + '" aria-pressed="' + (book.time === t ? 'true' : 'false') + '" data-action="book-time" data-time="' + t + '">' + t + '</button>';
-          }).join('') + '</div>' +
+          '<label class="field"><span class="field__label">Giờ hẹn</span>' +
+          '<input class="input" type="time" name="book_time" value="' + (book.time || '09:00') + '" data-action="book-time-input"></label>' +
           '<label class="field"><span class="field__label">Thời lượng</span><select class="select" name="book_duration">' +
           DURATIONS.map(function (d) { return '<option' + (book.duration === d ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
           '<label class="field"><span class="field__label">Ghi chú</span><textarea class="textarea" name="book_note" placeholder="Ghi chú cho buổi hẹn">' + book.note + '</textarea></label>' +
@@ -1095,12 +1171,13 @@
   /* ---- S-31 Ca khám ---- */
   SCREENS['S-31'] = {
     title: 'Ca khám',
-    note: 'Nút <b>Bắt đầu khám</b> (đúng nhãn mobile M-S6) → nhập chẩn đoán/kết luận → <b>Kết thúc khám</b> mở 4 việc sau khám. Chỉ <b>kê đơn</b> và <b>cho về = Trạng thái khám Đã thực hiện</b> có bằng chứng; <b>kê dịch vụ</b> và <b>hẹn tái khám</b> đánh dấu <code>[?]</code> chờ BA (Q-98…Q-101).',
+    note: 'Màn chi tiết ca khám: <b>không tab con, không bottom dock</b>. Chưa nhận ca → chỉ <b>Bắt đầu khám</b>; Kê đơn / Huỷ lịch / Đổi lịch nằm trong menu <b>Thêm</b> (⋯). Trong ca → 2 action sticky ở đáy: <b>Chỉ định</b> (mở dialog 4 việc sau khám) và <b>Kết thúc khám</b>.',
     render: function () {
       var e = D.exams[currentExam] || D.exams[0];
       var c = cust(e.customer);
       var started = !!examStarted[e.ma_kham];
       var done = e.status === 'Đã thực hiện';
+      var rxInCa = examRx[e.ma_kham];
 
       function act(title, sub, opt) {
         opt = opt || {};
@@ -1109,21 +1186,39 @@
           '<div class="row__side">' + (opt.unknown ? badge('Chờ BA', 'wait') : ic('chev', 'row__chev')) + '</div></a>';
       }
 
-      var showActions = (started && examFinishOpen) || done;
-      var afterExam = showActions ?
-        secHead('Sau khi khám', null) +
+      /* Ca đã kết thúc: không còn action — chỉ hiện kết luận & những gì bác sĩ đã chỉ định */
+      var doneActs = examActs[e.ma_kham] || {};
+      var rxDone = examRx[e.ma_kham];
+      function ro(title, sub, state, kind) {
+        return '<div class="row"><div class="row__main"><span class="row__title">' + title + '</span>' +
+          '<span class="row__sub">' + sub + '</span></div>' +
+          '<div class="row__side">' + badge(state, kind) + '</div></div>';
+      }
+      var afterExam = done ?
+        secHead('Kết luận & chỉ định') +
         '<div class="card-box">' + rows([
-          done ? '' : act('Cho về — kết thúc ca', 'Trạng thái khám → Đã thực hiện, quay về danh sách chờ', { action: 'exam-checkout' }),
-          act('Kê đơn', 'Mở S-32 — đơn gắn ca khám ' + e.ma_kham, { href: '#S-32' }),
-          act('Kê dịch vụ', 'Chưa có cấu trúc chỉ định dịch vụ trong ca khám (Q-51 · Q-99)', { action: 'exam-service', unknown: true }),
-          act('Hẹn tái khám', 'Mở đặt lịch với khách đã chọn — web chưa có hành động này trong ca khám (Q-100)', { action: 'exam-rebook', unknown: true })
-        ].filter(Boolean)) + '</div>' +
-        (examServiceOpen
-          ? '<div class="alert alert-soft"><span class="text-sm"><b>Kê dịch vụ — chờ dữ liệu.</b> Web không có màn chỉ định dịch vụ trong ca khám (<code>gap-vs-ba.md</code> M-S6 xếp "Thiếu"); danh mục dịch vụ/gói chưa khảo sát (Q-99 · Q-75). Khi có dữ liệu: chọn dịch vụ → số buổi/số lượng → giá → sinh dòng <i>Phải thu</i>.</span></div>' +
-            '<button class="btn btn-ghost btn-sm" data-action="exam-service-close">Đóng</button>'
-          : '') +
-        '<div class="alert alert-soft"><span class="text-sm"><b>Chờ chốt (Q-98…Q-101):</b> web chưa khảo sát màn chi tiết ca khám. "Cho về" không có trong enum <code>Trạng thái khám</code> (chỉ 3 giá trị); kê dịch vụ và hẹn tái khám trong ca khám chưa có bằng chứng — đang vẽ theo mô hình đề xuất từ brief §7 (chỉ định dịch vụ · kê đơn ngay · lưu nháp).</span></div>'
+          ro('Cho về — kết thúc ca', 'Trạng thái khám: Đã thực hiện · ' + e.time, 'Đã thực hiện', 'ok'),
+          ro('Kê đơn', rxDone ? ('Đã kê ' + rxDone.items.length + ' thuốc · ' + money(rxDone.total)) : (doneActs.don ? 'Đã kê đơn gắn ca khám ' + e.ma_kham : 'Không chỉ định trong ca này'), doneActs.don ? 'Đã kê' : 'Không', doneActs.don ? 'ok' : 'none'),
+          ro('Kê dịch vụ', doneActs.dichvu ? 'Đã ghi nhận — chờ BA chốt danh mục' : 'Không chỉ định', doneActs.dichvu ? 'Chờ BA' : 'Không', doneActs.dichvu ? 'wait' : 'none'),
+          ro('Hẹn tái khám', doneActs.taikham ? 'Đã ghi nhận — chờ BA chốt quy trình' : 'Không hẹn', doneActs.taikham ? 'Chờ BA' : 'Không', doneActs.taikham ? 'wait' : 'none')
+        ]) + '</div>' +
+        '<div class="alert alert-soft"><span class="text-sm"><b>Kết luận:</b> ' + (e.chan_doan || '—') + ' · ' + (e.ket_luan || '—') + '</span></div>'
         : '';
+
+      /* Trong ca: hiện đơn thuốc đã kê để bác sĩ thấy ngay, không đợi kết thúc */
+      var rxInExam = (started && !done) ? (
+        secHead('Đơn thuốc trong ca', rxInCa ? '#S-32' : null, 'Sửa đơn') +
+        (rxInCa
+          ? '<div class="card-box">' + rxInCa.items.map(function (l) {
+              return '<div class="row"><div class="row__main"><span class="row__title">' + l.drug + '</span>' +
+                '<span class="row__sub">' + l.qty + ' ' + l.unit + ' · ' + l.usage + '</span></div>' +
+                '<div class="row__side"><span class="row__time">' + money((l.price || 0) * (l.qty || 0)) + '</span></div></div>';
+            }).join('') +
+            '<div class="row row--static"><div class="row__main"><span class="row__title">Tổng đơn</span></div>' +
+            '<div class="row__side"><b>' + money(rxInCa.total) + '</b></div></div></div>'
+          : '<div class="card-box card-box--pad"><span class="text-sm">Chưa kê đơn trong ca này.</span>' +
+            '<a class="btn btn-ghost btn-sm" href="#S-32">Kê đơn</a></div>')
+      ) : '';
 
       var body =
         '<div class="card-box card-box--pad">' +
@@ -1166,26 +1261,32 @@
           '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Đã lưu nháp lúc 10:12">Lưu nháp</button></div>' +
           '</div>' : '') +
 
+        rxInExam +
+
         afterExam +
 
         '<div class="alert alert-soft"><span class="text-sm">Chờ dữ liệu: 5 nhóm nội dung khám, ICD-10, chỉ định cận lâm sàng và ảnh chưa có trường trong từ điển (Q-51) — không dựng field khi chưa chốt.</span></div>';
 
+      var moreBtn = '<button class="btn btn-ghost btn-circle" data-action="exam-more" aria-label="Thêm thao tác">' + ic('dots') + '</button>';
       var foot;
       if (done) {
-        foot = '<div class="foot"><a class="btn btn-primary" href="#S-32">Kê đơn</a></div>';
+        /* Đã kết thúc: không còn thao tác nghiệp vụ, chỉ về danh sách */
+        foot = '<div class="foot"><a class="btn btn-primary" href="#S-30">Về danh sách chờ</a></div>';
       } else if (!started) {
-        foot = '<div class="foot"><a class="btn btn-ghost" href="#S-32">Kê đơn</a>' +
-          '<button class="btn btn-primary" data-action="start-exam">Bắt đầu khám</button></div>';
-      } else if (examFinishOpen) {
-        foot = '<div class="foot"><button class="btn btn-ghost" data-action="close-finish">Huỷ</button></div>';
+        /* Chưa nhận ca: chỉ có 1 action chính; kê đơn / huỷ / đổi lịch nằm trong menu Thêm */
+        foot = '<div class="foot"><button class="btn btn-primary" data-action="start-exam">Bắt đầu khám</button></div>';
       } else {
-        foot = '<div class="foot"><a class="btn btn-ghost" href="#S-32">Kê đơn</a>' +
+        /* Trong ca khám: đúng 2 action sticky ở đáy */
+        foot = '<div class="foot"><button class="btn btn-ghost" data-action="exam-indicate">Chỉ định</button>' +
           '<button class="btn btn-primary" data-action="finish-exam">Kết thúc khám</button></div>';
       }
 
       return shell({
         code: 'S-31', title: 'Ca khám', sub: e.status + ' · STT ' + e.stt,
-        back: '#S-30', body: body, foot: foot
+        back: '#S-30', body: body, foot: foot,
+        actions: done ? '' : moreBtn,
+        subnav: '',
+        hideDock: true
       });
     }
   };
@@ -1193,9 +1294,11 @@
   /* ---- S-32 Kê đơn ---- */
   SCREENS['S-32'] = {
     title: 'Kê đơn',
-    note: 'Cấp 4. 2 entry: từ S-31 và từ nút Kê đơn ở tab Đơn thuốc của S-21e. Lưu đơn xong về S-34.',
+    note: 'Entry từ S-31 (trong ca) hoặc tab Đơn thuốc S-21e. Chọn thuốc bằng sheet có search; số lượng bằng stepper; tổng tiền hiện ở footer. Lưu đơn trong ca → gắn vào ca khám và quay lại S-31.',
     render: function () {
       var e = D.exams[currentExam] || D.exams[0], c = cust(e.customer);
+      var total = lines.reduce(function (s, l) { return s + (l.price || 0) * (l.qty || 0); }, 0);
+
       var body =
         '<div class="card-box card-box--pad">' +
         '<div class="text-base font-semibold">' + c.full_name + '</div>' +
@@ -1204,22 +1307,33 @@
         '<label class="field"><span class="field__label">Chẩn đoán</span><textarea class="textarea" placeholder="Gõ phím @ để mở cửa sổ mẫu câu">' + (e.chan_doan || '') + '</textarea></label>' +
         secHead('Thuốc trong đơn', null) +
         '<div class="stack">' + lines.map(function (l, i) {
+          var lineTotal = (l.price || 0) * (l.qty || 0);
           return '<div class="card-box card-box--pad">' +
             '<div class="flex items-start justify-between gap-2">' +
             '<div class="row__main"><span class="row__title">' + l.drug + '</span><span class="row__sub">' + l.dosage + ' · ' + l.usage + '</span></div>' +
             '<button class="btn btn-ghost btn-sm" data-action="del-line" data-idx="' + i + '">Xoá</button></div>' +
-            '<div class="flex gap-2 items-end">' +
-            '<label class="field flex-1"><span class="field__label">Số lượng (' + l.unit + ')</span><input class="input" inputmode="numeric" value="' + l.qty + '"></label>' +
-            '<label class="field flex-2"><span class="field__label">Cách dùng</span><input class="input" value="' + l.usage + '"></label>' +
-            '</div></div>';
+            '<div class="flex items-end gap-2">' +
+            '<div><span class="field__label">Số lượng (' + l.unit + ')</span>' +
+            '<div class="qty"><button type="button" data-action="qty-dec" data-idx="' + i + '" aria-label="Giảm số lượng">−</button>' +
+            '<input readonly value="' + l.qty + '" aria-label="Số lượng">' +
+            '<button type="button" data-action="qty-inc" data-idx="' + i + '" aria-label="Tăng số lượng">+</button></div></div>' +
+            '<label class="field grow"><span class="field__label">Cách dùng</span><input class="input" value="' + l.usage + '"></label>' +
+            '</div>' +
+            '<div class="line-total">Đơn giá ' + money(l.price) + ' · Thành tiền <b>' + money(lineTotal) + '</b></div>' +
+            '</div>';
         }).join('') + '</div>' +
-        '<button class="btn btn-ghost" data-action="add-line">Thêm thuốc</button>' +
+        '<button class="btn btn-ghost" data-action="add-line">+ Thêm thuốc</button>' +
         '<label class="field"><span class="field__label">Lời dặn của bác sĩ</span><textarea class="textarea" placeholder="Lời dặn chung cho cả đơn"></textarea></label>';
 
       return shell({
         code: 'S-32', title: 'Kê đơn', sub: c.full_name + ' · ' + lines.length + ' thuốc',
         back: '#S-31', body: body,
-        foot: '<div class="foot"><button class="btn btn-ghost" data-action="toast" data-msg="Đã lưu nháp đơn">Lưu nháp</button><button class="btn btn-primary" data-action="save-rx" data-next="#S-34">Lưu đơn</button></div>'
+        foot: '<div class="foot foot--stack">' +
+          '<div class="foot__total"><span>Tổng tiền (' + lines.length + ' thuốc)</span><b>' + money(total) + '</b></div>' +
+          '<div class="foot__actions">' +
+          '<button class="btn btn-ghost" data-action="toast" data-msg="Đã lưu nháp đơn">Lưu nháp</button>' +
+          '<button class="btn btn-primary" data-action="save-rx">Lưu đơn</button>' +
+          '</div></div>'
       });
     }
   };
@@ -1371,13 +1485,15 @@
           '</div></div>';
       }
 
-      var body = '<div class="chipbar chipbar--inset" role="group" aria-label="Lọc theo loại việc">' + chips + '</div>';
-      body += secHead('Quá hạn (' + overdue.length + ')') +
+      var body = '<div class="list-wrap">' +
+        '<div class="chips" role="group" aria-label="Lọc theo loại việc">' + chips + '</div>' +
+        secHead('Quá hạn (' + overdue.length + ')') +
         (overdue.length ? '<div class="card-box">' + overdue.map(item).join('') + '</div>'
-          : '<div class="card-box card-box--pad"><span class="text-sm">Không có việc quá hạn.</span></div>');
-      body += secHead('Hôm nay (' + today.length + ')') +
+          : '<div class="card-box card-box--pad"><span class="text-sm">Không có việc quá hạn.</span></div>') +
+        secHead('Hôm nay (' + today.length + ')') +
         (today.length ? '<div class="card-box">' + today.map(item).join('') + '</div>'
-          : '<div class="card-box card-box--pad"><span class="text-sm">Không có việc đến hạn hôm nay.</span></div>');
+          : '<div class="card-box card-box--pad"><span class="text-sm">Không có việc đến hạn hôm nay.</span></div>') +
+        '</div>';
 
       return shell({
         code: 'S-40', title: 'Worklist CSKH',
@@ -1453,7 +1569,7 @@
         return D.complaintStatuses.indexOf(a.status) - D.complaintStatuses.indexOf(b.status);
       });
 
-      var body = '<div class="chipbar chipbar--inset" role="group" aria-label="Lọc theo trạng thái khiếu nại">' + chips + '</div>' +
+      var body = '<div class="list-wrap"><div class="chips" role="group" aria-label="Lọc theo trạng thái khiếu nại">' + chips + '</div>' +
         (list.length ? rows(list.map(function (k) {
           var c = cust(k.customer);
           return row({
@@ -1464,7 +1580,8 @@
             href: '#S-43',
             attrs: ' data-complaint="' + k.id + '"'
           });
-        })) : empty({ center: true, title: 'Không có khiếu nại ở trạng thái này', desc: 'Chọn trạng thái khác để xem các khiếu nại còn lại.' }));
+        })) : empty({ center: true, title: 'Không có khiếu nại ở trạng thái này', desc: 'Chọn trạng thái khác để xem các khiếu nại còn lại.' })) +
+        '</div>';
 
       return shell({
         code: 'S-42', title: 'Khiếu nại',
@@ -1541,8 +1658,8 @@
         return '<button class="chip' + (on ? ' chip--on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-action="after-range" data-value="' + r + '">' + r + '</button>';
       }).join('');
 
-      var body = '<div class="chipbar chipbar--inset" role="group" aria-label="Loại chăm sóc">' + typeChips + '</div>' +
-        '<div class="chipbar chipbar--inset" role="group" aria-label="Khoảng thời gian">' + rangeChips + '</div>' +
+      var body = '<div class="list-wrap"><div class="chips" role="group" aria-label="Loại chăm sóc">' + typeChips + '</div>' +
+        '<div class="chips" role="group" aria-label="Khoảng thời gian">' + rangeChips + '</div>' +
         (list.length ? rows(list.map(function (a) {
           var c = cust(a.customer);
           return row({
@@ -1553,7 +1670,8 @@
             href: '#S-21a',
             attrs: ' data-customer="' + a.customer + '"'
           });
-        })) : empty({ center: true, title: 'Không có khách cần chăm sóc', desc: 'Trong ' + afterCareRange + ' gần đây không có khách thuộc loại này. Đổi khoảng thời gian để xem thêm.' }));
+        })) : empty({ center: true, title: 'Không có khách cần chăm sóc', desc: 'Trong ' + afterCareRange + ' gần đây không có khách thuộc loại này. Đổi khoảng thời gian để xem thêm.' })) +
+        '</div>';
 
       return shell({
         code: 'S-44', title: 'Chăm sóc sau điều trị',
@@ -1569,7 +1687,7 @@
     note: 'Lọc theo ngày/tháng sinh trong khoảng 26–30/11. Web có 11 cột nhưng 0 dòng; <code>Nguồn chăm sóc</code> · <code>Người xử lý</code> · <code>Xử lý</code> chưa có giá trị → không hiển thị.',
     render: function () {
       var list = birthdays();
-      var body = '<div class="kpi-grid">' +
+      var body = '<div class="list-wrap"><div class="kpi-grid">' +
         kpi('Sinh nhật hôm nay', list.filter(function (b) { return b.day === 27; }).length, 'khách') +
         kpi('Trong khoảng 26–30/11', list.length, 'khách') +
         '</div>' +
@@ -1585,7 +1703,7 @@
             attrs: ' data-customer="' + c.id + '"'
           });
         })) : empty({ center: true, title: 'Không có sinh nhật trong khoảng này', desc: 'Không khách nào có ngày sinh từ 26/11 đến 30/11.' })) +
-        '<p class="hint">Cột <b>Nguồn chăm sóc</b>, <b>Người xử lý</b>, <b>Xử lý</b> của web chưa có dữ liệu → chưa dựng.</p>';
+        '<p class="hint">Cột <b>Nguồn chăm sóc</b>, <b>Người xử lý</b>, <b>Xử lý</b> của web chưa có dữ liệu → chưa dựng.</p></div>';
 
       return shell({ code: 'S-45', title: 'Sinh nhật khách hàng', sub: '26/11 – 30/11/2026 · ' + list.length + ' khách', body: body, pad: false });
     }
@@ -1597,7 +1715,7 @@
     note: 'Nguồn /customer-care/missed-appointment (18 cột giống Nhắc hẹn). Nguồn dữ liệu "không đến" còn <b>[?] Q-49</b> → chỉ dựng cột đọc được từ danh sách mẫu.',
     render: function () {
       var list = D.noShows;
-      var body = (list.length ? rows(list.map(function (n) {
+      var body = '<div class="list-wrap">' + (list.length ? rows(list.map(function (n) {
         var c = cust(n.customer);
         return row({
           avatar: initials(c.full_name),
@@ -1613,7 +1731,7 @@
         title: 'Chưa có khách hẹn không đến',
         desc: 'Không có khách nào bỏ hẹn trong kỳ. Nguồn dữ liệu "không đến" chưa được xác nhận (Q-49).'
       })) +
-        '<p class="hint">Người nhắc · Nguồn nhắc lịch · Ghi chú nhắc hẹn chưa khảo sát được (Q-49) → chỉ hiện người xử lý.</p>';
+        '<p class="hint">Người nhắc · Nguồn nhắc lịch · Ghi chú nhắc hẹn chưa khảo sát được (Q-49) → chỉ hiện người xử lý.</p></div>';
 
       return shell({ code: 'S-46', title: 'Khách hẹn không đến', sub: list.length + ' khách', body: body, pad: false });
     }
@@ -1628,7 +1746,7 @@
       var list = D.dues.filter(function (d) { return d.con_lai > 0; });
       var collect = ROLE.can.collect;
 
-      var body = '<div class="kpi-grid">' +
+      var body = '<div class="list-wrap"><div class="kpi-grid">' +
         kpi('Phải thu', shortMoney(phaiThu), 'đ') +
         kpi('Đã thu', shortMoney(daThu), 'đ') +
         kpi('Còn lại', shortMoney(conLai), 'đ') +
@@ -1647,7 +1765,7 @@
         })) : empty({ center: true, title: 'Không còn khoản nào chờ thu', desc: 'Tất cả khoản của chi nhánh đã thu đủ.' })) +
         '<p class="hint">' + (collect
           ? 'Chạm một khoản để thu tiền. Hình thức thu và field phiếu thu chưa khảo sát (Q-14) → chỉ thu phần đã biết.'
-          : 'Vai trò này chỉ xem công nợ của chi nhánh — không thu tiền.') + '</p>';
+          : 'Vai trò này chỉ xem công nợ của chi nhánh — không thu tiền.') + '</p></div>';
 
       return shell({
         code: 'S-50', title: 'Cần thu',
@@ -1942,6 +2060,12 @@
       if (navStack.length > 30) navStack.shift();
     }
     paintCode = boardMode ? null : entry.code;
+    /* Lưu vị trí cuộn tab của màn đang xem trước khi render lại */
+    var prevScr = document.querySelector('.screen:not([hidden])');
+    if (prevScr) {
+      var prevNav = prevScr.querySelector('.subnav');
+      if (prevNav && prevNav.scrollLeft > 0) saveTabScroll(prevScr.id, prevNav.scrollLeft);
+    }
     var prev = navStack.length > 1 ? navStack[navStack.length - 2] : null;
     backTarget = (prev && ORDER.indexOf(prev.code) >= 0) ? '#' + (prev.tab || prev.code) : null;
 
@@ -1956,7 +2080,7 @@
     document.body.setAttribute('data-role', ROLE_ID);
     paintPagebar();
     if (boardMode) wrapBoard();
-    else revealActiveTab();
+    else { revealActiveTab(); enhanceTabs(); }
   }
 
   function paintPagebar() {
@@ -1974,17 +2098,100 @@
           : '<a href="app.html?role=' + ROLE_ID + '&board=1">Xem board</a>');
   }
 
-  /* Tab/chip đang chọn có thể nằm ngoài vùng nhìn của dải cuộn ngang → kéo vào giữa */
+  /* Giữ vị trí cuộn tab theo màn — đổi tab không reset dải tab */
+  var tabScrollPos = {};
+  function saveTabScroll(id, v) {
+    tabScrollPos[id] = v;
+    try { sessionStorage.setItem('gsv-tabscroll-' + id, String(v)); } catch (e) { }
+  }
+  function readTabScroll(id) {
+    if (tabScrollPos[id] != null) return tabScrollPos[id];
+    try { return parseInt(sessionStorage.getItem('gsv-tabscroll-' + id) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function activeScreenEl() { return document.querySelector('.screen:not([hidden])'); }
+
   function revealActiveTab() {
-    var on = document.querySelector('.screen:not([hidden]) .subnav .tab-active');
-    var wrap = on && on.closest('.subnav');
-    if (!on) {
-      on = document.querySelector('.screen:not([hidden]) .chipbar .chip--on');
-      wrap = on && on.closest('.chipbar');
-    }
-    if (!on || !wrap) return;
-    var left = on.offsetLeft - (wrap.clientWidth - on.offsetWidth) / 2;
-    wrap.scrollLeft = Math.max(0, left);
+    var scr = activeScreenEl();
+    var wrap = scr && scr.querySelector('.subnav');
+    if (!scr || !wrap) return;
+    var saved = readTabScroll(scr.id);
+    if (saved != null) wrap.scrollLeft = saved;
+    var on = wrap.querySelector('.tab-active');
+    if (!on) return;
+    /* Chỉ nudge khi tab active nằm hoàn toàn ngoài vùng nhìn; không căn giữa */
+    var l = on.offsetLeft, r = l + on.offsetWidth;
+    if (l < wrap.scrollLeft) wrap.scrollLeft = Math.max(0, l - 8);
+    else if (r > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = r - wrap.clientWidth + 8;
+      }
+
+  /* Mũi tên cuộn + kéo chuột để cuộn tab trên PC */
+  function enhanceTabs() {
+    var scr = activeScreenEl();
+    if (!scr) return;
+    scr.querySelectorAll('.subnav').forEach(function (wrap) {
+      var list = wrap.querySelector('.tabs');
+      if (!list) return;
+      wrap.classList.add('subnav--scrollable');
+      var btn = wrap.querySelector('.subnav__next');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'subnav__next';
+        btn.setAttribute('aria-label', 'Cuộn tab');
+        btn.innerHTML = ic('chev');
+        wrap.appendChild(btn);
+        btn.addEventListener('click', function () {
+          var atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+          list.scrollTo({ left: atEnd ? 0 : Math.min(list.scrollLeft + 140, list.scrollWidth), behavior: 'smooth' });
+        });
+      }
+      function syncArrow() {
+        var atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+        btn.classList.toggle('subnav__next--back', atEnd);
+        btn.style.display = list.scrollWidth > list.clientWidth + 2 ? 'flex' : 'none';
+        wrap.classList.toggle('subnav--scrollable', btn.style.display !== 'none');
+      }
+      list.addEventListener('scroll', syncArrow, { passive: true });
+      list.addEventListener('scroll', function () {
+        if (list.scrollLeft > 0) saveTabScroll(scr.id, list.scrollLeft);
+      }, { passive: true });
+      syncArrow();
+
+      if (!wrap.dataset.dragBound) {
+        wrap.dataset.dragBound = '1';
+        var down = false, startX = 0, startL = 0, moved = 0;
+        list.addEventListener('pointerdown', function (e) {
+          down = true; startX = e.clientX; startL = list.scrollLeft; moved = 0;
+        });
+        list.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 4) { moved = 1; list.scrollLeft = startL - dx; e.preventDefault(); }
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (evName) {
+          list.addEventListener(evName, function () { down = false; });
+        });
+        list.addEventListener('click', function (e) {
+          if (moved) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+        }, true);
+        /* Không lưu ở đây: scroll event sau khi render (về 0) sẽ ghi đè vị trí đã lưu.
+           Vị trí được lưu tại thời điểm bấm tab và trước khi paint. */
+      }
+    });
+
+    /* Trả lại vị trí cuộn sau khi layout xong (lần đầu scrollWidth có thể = 0) */
+    var restoreId = scr.id;
+    var tries = 0;
+    var iv = setInterval(function () {
+      var w = document.querySelector('#' + restoreId + ' .subnav');
+      var s = readTabScroll(restoreId);
+      if (w && s) {
+        w.scrollLeft = s;
+        if (Math.abs(w.scrollLeft - s) < 2 || ++tries > 12) clearInterval(iv);
+      } else if (++tries > 12) {
+        clearInterval(iv);
+      }
+    }, 80);
   }
 
   function boardGroups() {
@@ -2081,7 +2288,21 @@
        Tab trong màn (S-21a…h) cũng khớp selector này nhưng trùng mã màn nên
        paint() xử lý theo nhánh đổi tab của cùng màn, không đụng tới. */
     var sub = ev.target.closest('.subnav .tab');
-    if (sub && sub.getAttribute('href') !== location.hash) subnavSwitch = true;
+    if (sub && /^#S-21[a-h]$/.test(sub.getAttribute('href'))) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var scTab = document.querySelector('.screen:not([hidden])');
+      var navTab = scTab && scTab.querySelector('.subnav');
+      if (scTab && navTab && navTab.scrollLeft > 0) saveTabScroll(scTab.id, navTab.scrollLeft);
+      activeCustomerTab = sub.getAttribute('href').slice(1);
+      try { history.replaceState(null, '', sub.getAttribute('href')); } catch (e) { }
+      paint();
+      return;
+    }
+    if (sub && sub.getAttribute('href') !== location.hash) {
+      subnavSwitch = true;
+      /* Lưu vị trí cuộn trước khi đổi tab để không bị reset */
+    }
   }, true);
 
   document.addEventListener('click', function (ev) {
@@ -2174,36 +2395,71 @@
     if (a === 'after-type') { ev.preventDefault(); afterCareType = el.getAttribute('data-value'); paint(); return; }
     if (a === 'after-range') { ev.preventDefault(); afterCareRange = el.getAttribute('data-value'); paint(); return; }
 
+    if (a === 'exam-more' || a === 'exam-indicate') {
+      ev.preventDefault();
+      var exSheet = D.exams[currentExam] || D.exams[0];
+      var isMore = a === 'exam-more';
+      var sheetRows =
+        (isMore ? '' : '<a class="row" href="#S-31" data-action="exam-checkout"><div class="row__main"><span class="row__title">Cho về — kết thúc ca</span><span class="row__sub">Trạng thái khám → Đã thực hiện, ở lại xem kết luận</span></div><div class="row__side">' + ic('chev', 'row__chev') + '</div></a>') +
+        '<a class="row" href="#S-32" data-action="exam-mark-don"><div class="row__main"><span class="row__title">Kê đơn</span><span class="row__sub">Mở S-32 — đơn gắn ca khám ' + exSheet.ma_kham + '</span></div><div class="row__side">' + ic('chev', 'row__chev') + '</div></a>' +
+        (isMore
+          ? '<a class="row" href="#S-31" data-action="exam-cancel"><div class="row__main"><span class="row__title">Huỷ lịch</span><span class="row__sub">Huỷ ca khám của khách</span></div><div class="row__side">' + ic('chev', 'row__chev') + '</div></a>' +
+            '<a class="row" href="#S-31" data-action="exam-move"><div class="row__main"><span class="row__title">Đổi lịch</span><span class="row__sub">Dời ca khám sang khung giờ khác</span></div><div class="row__side">' + ic('chev', 'row__chev') + '</div></a>'
+          : '<a class="row" href="#S-31" data-action="exam-mark-dichvu"><div class="row__main"><span class="row__title">Kê dịch vụ</span><span class="row__sub">Chỉ định dịch vụ / cận lâm sàng</span></div><div class="row__side">' + badge('Chờ BA', 'wait') + '</div></a>' +
+            '<a class="row" href="#S-31" data-action="exam-mark-taikham"><div class="row__main"><span class="row__title">Hẹn tái khám</span><span class="row__sub">Đặt lịch lần khám tiếp theo</span></div><div class="row__side">' + badge('Chờ BA', 'wait') + '</div></a>');
+      openSheet('S-31', isMore ? 'Thao tác khác' : 'Chỉ định', isMore ? ('Ca khám ' + exSheet.ma_kham) : 'Chọn việc tiếp theo cho ca khám.', sheetRows);
+      return;
+    }
+    if (a === 'exam-mark-don') {
+      var exDon = D.exams[currentExam] || D.exams[0];
+      var actsDon = examActs[exDon.ma_kham] || (examActs[exDon.ma_kham] = {});
+      actsDon.don = true;
+      saveWFS();
+      return; /* để link #S-32 tự chuyển màn */
+    }
+    if (a === 'exam-mark-dichvu' || a === 'exam-mark-taikham') {
+      ev.preventDefault();
+      var exMk = D.exams[currentExam] || D.exams[0];
+      var actsMk = examActs[exMk.ma_kham] || (examActs[exMk.ma_kham] = {});
+      if (a === 'exam-mark-dichvu') { actsMk.dichvu = true; toast('Đã ghi nhận chỉ định dịch vụ — chờ BA chốt danh mục'); }
+      else { actsMk.taikham = true; toast('Đã ghi nhận hẹn tái khám — chờ BA chốt quy trình'); }
+      saveWFS();
+      paint();
+      return;
+    }
+    if (a === 'exam-cancel' || a === 'exam-move') {
+      ev.preventDefault();
+      toast(a === 'exam-cancel' ? 'Chờ BA: quy trình huỷ lịch trong ca khám' : 'Chờ BA: quy trình đổi lịch trong ca khám');
+      return;
+    }
+
     if (a === 'start-exam') {
       ev.preventDefault();
       examStarted[(D.exams[currentExam] || D.exams[0]).ma_kham] = true;
+      saveWFS();
       examFinishOpen = false;
       examServiceOpen = false;
       paint();
       toast('Đã bắt đầu khám — nhập chẩn đoán và kết luận');
       return;
     }
-    /* Kết thúc khám → mở 4 việc sau khám (S-31) */
-    if (a === 'finish-exam') {
-      ev.preventDefault();
-      examFinishOpen = true;
-      examServiceOpen = false;
-      paint();
-      return;
-    }
+    /* Kết thúc khám / Cho về → đánh dấu Đã thực hiện và ở lại xem kết luận */
     if (a === 'close-finish') { ev.preventDefault(); examFinishOpen = false; examServiceOpen = false; paint(); return; }
     if (a === 'exam-service') { ev.preventDefault(); examServiceOpen = true; paint(); return; }
     if (a === 'exam-service-close') { ev.preventDefault(); examServiceOpen = false; paint(); return; }
-    if (a === 'exam-checkout') {
+    if (a === 'finish-exam' || a === 'exam-checkout') {
       ev.preventDefault();
       var exOut = D.exams[currentExam] || D.exams[0];
       exOut.status = 'Đã thực hiện';
       currentFilter = 'Đã thực hiện';
+      var actsOut = examActs[exOut.ma_kham] || (examActs[exOut.ma_kham] = {});
+      actsOut.choVe = true;
+      examDone[exOut.ma_kham] = true;
+      saveWFS();
       examFinishOpen = false;
       examServiceOpen = false;
-      toast('Đã kết thúc ca khám — chuyển sang Đã thực hiện');
-      navBack = true;   /* "Cho về" = lùi về danh sách chờ, không phải mở màn mới */
-      location.hash = '#S-30';
+      toast('Đã kết thúc ca khám — cho về');
+      if (location.hash !== '#S-31') { location.hash = '#S-31'; }
       paint();
       return;
     }
@@ -2222,10 +2478,35 @@
 
     if (a === 'add-line') {
       ev.preventDefault();
-      var d = D.drugs[lines.length % D.drugs.length];
-      lines.push({ drug: d.drug, unit: d.unit, qty: 10, dosage: d.dosage, usage: d.usage });
+      var pickRows = '<label class="input sheet__search flex items-center gap-2"><span class="opacity-60">' + ic('search') + '</span>' +
+        '<input class="grow" placeholder="Tìm thuốc trong kho" data-action="drug-search"></label>' +
+        D.drugs.map(function (d, idx) {
+          return '<div class="row" data-drug="' + (d.drug + ' ' + d.unit).toLowerCase() + '">' +
+            '<div class="row__main"><span class="row__title">' + d.drug + '</span>' +
+            '<span class="row__sub">' + d.unit + ' · ' + money(d.price) + ' · ' + d.dosage + '</span></div>' +
+            '<div class="row__side"><button class="btn btn-ghost btn-sm" data-action="drug-add" data-idx="' + idx + '">Thêm</button></div>' +
+            '</div>';
+        }).join('');
+      openSheet('S-32', 'Thêm thuốc', 'Chọn thuốc từ kho', pickRows);
+      return;
+    }
+    if (a === 'drug-add') {
+      ev.preventDefault();
+      var di = parseInt(el.getAttribute('data-idx'), 10);
+      var dr = D.drugs[di];
+      lines.push({ drug: dr.drug, unit: dr.unit, qty: 1, price: dr.price, dosage: dr.dosage, usage: dr.usage });
+      saveWFS();
       paint();
-      toast('Đã thêm ' + d.drug);
+      toast('Đã thêm ' + dr.drug);
+      return;
+    }
+    if (a === 'qty-inc' || a === 'qty-dec') {
+      ev.preventDefault();
+      var qi = parseInt(el.getAttribute('data-idx'), 10);
+      if (!lines[qi]) return;
+      lines[qi].qty = Math.max(1, (lines[qi].qty || 1) + (a === 'qty-inc' ? 1 : -1));
+      saveWFS();
+      paint();
       return;
     }
     if (a === 'del-line') {
@@ -2234,14 +2515,27 @@
       if (lines.length <= 1) { toast('Đơn phải có ít nhất 1 thuốc'); return; }
       var name = lines[i].drug;
       lines.splice(i, 1);
+      saveWFS();
       paint();
       toast('Đã xoá ' + name);
       return;
     }
     if (a === 'save-rx') {
       ev.preventDefault();
-      toast('Đã lưu đơn ' + lines.length + ' thuốc — chuyển về danh sách đơn');
-      setTimeout(function () { location.hash = '#S-34'; }, 900);
+      var exRx = D.exams[currentExam] || D.exams[0];
+      var totalRx = lines.reduce(function (s, l) { return s + (l.price || 0) * (l.qty || 0); }, 0);
+      if (examStarted[exRx.ma_kham]) {
+        /* Trong ca khám: đơn thuốc gắn vào ca, chỉ kết thúc ca mới là done */
+        examRx[exRx.ma_kham] = { items: JSON.parse(JSON.stringify(lines)), total: totalRx };
+        var actsRx = examActs[exRx.ma_kham] || (examActs[exRx.ma_kham] = {});
+        actsRx.don = true;
+        saveWFS();
+        toast('Đã lưu đơn vào ca khám');
+        location.hash = '#S-31';
+      } else {
+        toast('Đã lưu đơn ' + lines.length + ' thuốc — chuyển về danh sách đơn');
+        setTimeout(function () { location.hash = '#S-34'; }, 900);
+      }
       return;
     }
 
@@ -2310,16 +2604,23 @@
     if (a === 'book-customer') {
       ev.preventDefault();
       book.customer = el.getAttribute('data-id');
+      if (book.serviceMode === 'package') { book.service = ''; book.serviceMode = 'default'; }
       paint();
       return;
     }
+    if (a === 'book-search-clear') { ev.preventDefault(); bookSearch = ''; paint(); return; }
     if (a === 'book-type') { ev.preventDefault(); book.type = el.getAttribute('data-value'); paint(); return; }
-    if (a === 'book-service') {
+    if (a === 'book-service-pick') {
       ev.preventDefault();
-      var sv = el.getAttribute('data-value');
-      var at = book.services.indexOf(sv);
-      if (at >= 0) book.services.splice(at, 1);
-      else book.services.push(sv);
+      book.serviceMode = 'package';
+      book.service = el.getAttribute('data-service');
+      paint();
+      return;
+    }
+    if (a === 'book-service-mode') {
+      ev.preventDefault();
+      book.serviceMode = 'default';
+      book.service = book.service || GSV_SERVICES[0];
       paint();
       return;
     }
@@ -2334,6 +2635,10 @@
         book.ktv = (field('S-24', 'book_ktv') || {}).value || book.ktv;
         book.tele = (field('S-24', 'book_tele') || {}).value || book.tele;
         book.branch = (field('S-24', 'book_branch') || {}).value || book.branch;
+        if (book.serviceMode === 'default') {
+          book.service = (field('S-24', 'book_service') || {}).value || book.service || GSV_SERVICES[0];
+        }
+        if (!book.service) { toast('Chọn dịch vụ trước khi tiếp tục'); return; }
         book.step = 3;
       }
       paint();
@@ -2347,8 +2652,9 @@
       var parts = String(ae.date || '').split('/');
       book = {
         step: 3, customer: ae.customer, type: ae.type, doctor: ae.doctor, ktv: ae.ktv,
-        tele: ae.tele, services: [ae.service], date: parts.length === 2 ? '2026-' + parts[1] + '-' + parts[0] : '2026-11-28',
-        time: ae.time, duration: ae.duration, note: ae.note || '', branch: D.staff.branch, editing: ae.id
+        tele: ae.tele, services: [], serviceMode: 'default', service: ae.service,
+        date: parts.length === 2 ? '2026-' + parts[1] + '-' + parts[0] : '2026-11-28',
+        time: ae.time || '09:00', duration: ae.duration, note: ae.note || '', branch: D.staff.branch || 'GSV', editing: ae.id
       };
       var wasHash = location.hash;
       location.hash = '#S-24';
@@ -2388,7 +2694,7 @@
       var dd = book.date.slice(8, 10) + '/' + book.date.slice(5, 7);
       var rec = {
         id: book.editing || ('a' + (D.appointments.length + 1)), date: dd, time: book.time, duration: book.duration,
-        customer: book.customer, type: book.type, service: book.services[0] || '',
+        customer: book.customer, type: book.type, service: book.service || '',
         doctor: book.doctor, ktv: book.ktv, tele: book.tele, note: book.note || 'Lịch hẹn tạo tại quầy'
       };
       if (book.editing) {
@@ -2399,7 +2705,8 @@
         currentAppt = D.appointments.length - 1;
         toast('Đã đặt lịch ' + dd + ' · ' + book.time);
       }
-      book = { step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', services: ['Chăm sóc da'], date: '2026-11-28', time: '', duration: '30 phút', note: '', branch: 'Phòng khám da liễu ABC', editing: null };
+      book = { step: 1, customer: null, type: 'Tư vấn', doctor: 'Trần Văn Anh', ktv: 'Vũ Văn Hải', tele: 'Đỗ Thị Huệ', services: [], serviceMode: 'default', service: '', date: '2026-11-28', time: '09:00', duration: '30 phút', note: '', branch: 'GSV', editing: null };
+      bookSearch = '';
       location.hash = '#S-25';
       paint();
       return;
@@ -2506,6 +2813,37 @@
     paint();
     var again = document.querySelector('[data-action="search"]');
     if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+  });
+
+  document.addEventListener('input', function (ev) {
+    var el = ev.target.closest('[data-action="drug-search"]');
+    if (!el) return;
+    var q = el.value.trim().toLowerCase();
+    document.querySelectorAll('.sheet .row[data-drug]').forEach(function (r) {
+      r.style.display = (r.getAttribute('data-drug') || '').indexOf(q) >= 0 ? '' : 'none';
+    });
+  });
+
+  document.addEventListener('input', function (ev) {
+    var el = ev.target.closest('[data-action="book-search"]');
+    if (!el) return;
+    bookSearch = el.value;
+    var pos = el.selectionStart;
+    paint();
+    var again = document.querySelector('[data-action="book-search"]');
+    if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { } }
+  });
+
+  document.addEventListener('input', function (ev) {
+    var el = ev.target.closest('[data-action="book-time-input"]');
+    if (!el) return;
+    book.time = el.value;
+  });
+
+  document.addEventListener('change', function (ev) {
+    var el = ev.target.closest('[data-action="book-service-select"]');
+    if (!el) return;
+    book.service = el.value;
   });
 
   document.addEventListener('input', function (ev) {

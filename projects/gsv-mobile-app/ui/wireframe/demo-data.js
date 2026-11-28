@@ -13,7 +13,7 @@
    · Trạng thái tồn kho   → Hết hàng · Sắp hết hàng ; đơn vị thật: Gói · Hộp ;
                             nhóm thật: Thuốc · Mỹ phẩm
    · Chăm sóc        → loại `Chăm sóc` · `Điều trị` ; khoảng `1 ngày` · `7 ngày` · `1 tháng`
-   · Chi nhánh        → `Phòng khám da liễu ABC` · `Nhà Thuốc ABC`
+   · Chi nhánh        → `GSV` · `GSV`
    · Dịch vụ          → chỉ 2 giá trị thật: `Chăm sóc da` · `Làm đẹp`
    · Bác sĩ / KTV / Tele → Trần Văn Anh · Vũ Thanh Bình · Vũ Văn Hải · Đỗ Thị Huệ
    · Giới tính        → Nam · Nữ
@@ -31,7 +31,7 @@
    -------------------------------------------------------------------------- */
 
 window.GSV = {
-  today: { label: 'Thứ Năm, 27/11/2026', short: '27/11', branch: 'Phòng khám da liễu ABC' },
+  today: { label: 'Thứ Năm, 27/11/2026', short: '27/11', branch: 'GSV Hà Đông, Hà Nội' },
 
   /* Nhân viên đăng nhập theo vai trò — `?role=` quyết định dùng object nào.
      `match_name` = tên không kèm chức danh, dùng để so với cột `Bác sĩ` của lịch hẹn. */
@@ -39,32 +39,32 @@ window.GSV = {
     'bac-si': {
       code: 'NV-0142', full_name: 'BS CK1 Trần Văn Anh', display_name: 'BS Trần Văn Anh',
       match_name: 'Trần Văn Anh', username: 'travan.anh', role: 'Bác sĩ',
-      branch: 'Phòng khám da liễu ABC', phone: '0901 234 567'
+      branch: 'GSV Hà Đông, Hà Nội', phone: '0901 234 567'
     },
     'hotline': {
       code: 'NV-0087', full_name: 'Đỗ Thị Huệ', display_name: 'Đỗ Thị Huệ',
       match_name: 'Đỗ Thị Huệ', username: 'dothi.hue', role: 'Hotline / Lễ tân',
-      branch: 'Phòng khám da liễu ABC', phone: '0908 112 334'
+      branch: 'GSV Hà Đông, Hà Nội', phone: '0908 112 334'
     },
     'ke-toan': {
       code: '[demo] NV-0204', full_name: '[demo] Nguyễn Thu Trang', display_name: '[demo] Nguyễn Thu Trang',
       match_name: '[demo] Nguyễn Thu Trang', username: 'nguyenthu.trang', role: 'Kế toán',
-      branch: 'Phòng khám da liễu ABC', phone: '0913 556 778'
+      branch: 'GSV Hà Đông, Hà Nội', phone: '0913 556 778'
     },
     'duoc-sy': {
       code: '[demo] NV-0119', full_name: '[demo] Lê Hoàng Yến', display_name: '[demo] Lê Hoàng Yến',
       match_name: '[demo] Lê Hoàng Yến', username: 'lehoang.yen', role: 'Dược sỹ',
-      branch: 'Nhà Thuốc ABC', phone: '0932 447 190'
+      branch: 'GSV Hà Đông, Hà Nội', phone: '0932 447 190'
     },
     'marketing': {
       code: '[demo] NV-0166', full_name: '[demo] Phan Minh Khoa', display_name: '[demo] Phan Minh Khoa',
       match_name: '[demo] Phan Minh Khoa', username: 'phanminh.khoa', role: 'Marketing',
-      branch: 'Phòng khám da liễu ABC', phone: '0977 310 542'
+      branch: 'GSV Hà Đông, Hà Nội', phone: '0977 310 542'
     },
     'admin': {
       code: '[demo] NV-0003', full_name: '[demo] Trần Quốc Việt', display_name: '[demo] Trần Quốc Việt',
       match_name: '[demo] Trần Quốc Việt', username: 'tranquoc.viet', role: 'Admin chi nhánh',
-      branch: 'Phòng khám da liễu ABC', phone: '0901 002 003'
+      branch: 'GSV Hà Đông, Hà Nội', phone: '0901 002 003'
     }
   },
 
@@ -76,7 +76,7 @@ window.GSV = {
   customers: [
     {
       id: 'c1', ma_kh: 'KH-10248', full_name: 'Nguyễn Thị Hồng', phone: '0912 345 678',
-      dob: '12/03/1978', age: 48, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      dob: '12/03/1978', age: 48, gender: 'Nữ', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '12 Nguyễn Trãi, P. Bến Thành, Q.1',
       hang: '[demo] Kim cương', nguon_kh: '[demo] Khách tự đến',
       care_staff: 'Đỗ Thị Huệ', created_at: '14/02/2023',
@@ -85,7 +85,7 @@ window.GSV = {
     },
     {
       id: 'c2', ma_kh: 'KH-10251', full_name: 'Lê Quốc Bảo', phone: '0987 654 321',
-      dob: '07/09/1991', age: 35, gender: 'Nam', branch: 'Phòng khám da liễu ABC',
+      dob: '07/09/1991', age: 35, gender: 'Nam', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '45 Cách Mạng Tháng 8, Q.3',
       hang: '[demo] Vàng', nguon_kh: '[demo] Hotline',
       care_staff: 'Đỗ Thị Huệ', created_at: '02/06/2024',
@@ -94,7 +94,7 @@ window.GSV = {
     },
     {
       id: 'c3', ma_kh: 'KH-10260', full_name: 'Phạm Thu Hà', phone: '0903 112 233',
-      dob: '21/11/1985', age: 41, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      dob: '21/11/1985', age: 41, gender: 'Nữ', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hà Nội', address: '88 Lý Tự Trọng, Q.1',
       hang: '[demo] Bạc', nguon_kh: '[demo] Giới thiệu',
       care_staff: 'Đỗ Thị Huệ', created_at: '19/09/2024',
@@ -103,7 +103,7 @@ window.GSV = {
     },
     {
       id: 'c4', ma_kh: 'KH-10266', full_name: 'Vũ Đình Nam', phone: '0938 445 566',
-      dob: '30/06/1969', age: 57, gender: 'Nam', branch: 'Phòng khám da liễu ABC',
+      dob: '30/06/1969', age: 57, gender: 'Nam', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '102 Điện Biên Phủ, Q.3',
       hang: '[demo] Kim cương', nguon_kh: '[demo] Khách tự đến',
       care_staff: 'Đỗ Thị Huệ', created_at: '05/01/2022',
@@ -112,7 +112,7 @@ window.GSV = {
     },
     {
       id: 'c5', ma_kh: 'KH-10270', full_name: 'Đỗ Minh Châu', phone: '0977 889 900',
-      dob: '27/11/1994', age: 32, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      dob: '27/11/1994', age: 32, gender: 'Nữ', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Đà Nẵng', address: '27 Pasteur, Q.1',
       hang: '[demo] Bạc', nguon_kh: '[demo] Hotline',
       care_staff: 'Đỗ Thị Huệ', created_at: '11/03/2025',
@@ -121,7 +121,7 @@ window.GSV = {
     },
     {
       id: 'c6', ma_kh: 'KH-10274', full_name: 'Hoàng Anh Tuấn', phone: '0966 223 344',
-      dob: '17/08/1988', age: 38, gender: 'Nam', branch: 'Phòng khám da liễu ABC',
+      dob: '17/08/1988', age: 38, gender: 'Nam', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '5 Nguyễn Thị Minh Khai, Q.1',
       hang: '[demo] Vàng', nguon_kh: '[demo] Giới thiệu',
       care_staff: 'Đỗ Thị Huệ', created_at: '23/07/2025',
@@ -130,7 +130,7 @@ window.GSV = {
     },
     {
       id: 'c7', ma_kh: 'KH-10281', full_name: 'Nguyễn Bích Trâm', phone: '0945 671 223',
-      dob: '09/12/1996', age: 29, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      dob: '09/12/1996', age: 29, gender: 'Nữ', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '31 Võ Văn Tần, Q.3',
       hang: '[demo] Mới', nguon_kh: '[demo] Khách tự đến',
       care_staff: 'Đỗ Thị Huệ', created_at: '20/11/2026',
@@ -139,7 +139,7 @@ window.GSV = {
     },
     {
       id: 'c8', ma_kh: 'KH-10285', full_name: 'Trần Mỹ Duyên', phone: '0918 224 466',
-      dob: '29/11/1990', age: 35, gender: 'Nữ', branch: 'Phòng khám da liễu ABC',
+      dob: '29/11/1990', age: 35, gender: 'Nữ', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '19 Trần Hưng Đạo, Q.5',
       hang: '[demo] Mới', nguon_kh: '[demo] Hotline',
       care_staff: 'Đỗ Thị Huệ', created_at: '22/11/2026',
@@ -148,7 +148,7 @@ window.GSV = {
     },
     {
       id: 'c9', ma_kh: 'KH-10286', full_name: 'Nguyễn Hải Đăng', phone: '0909 771 235',
-      dob: '26/11/1982', age: 44, gender: 'Nam', branch: 'Phòng khám da liễu ABC',
+      dob: '26/11/1982', age: 44, gender: 'Nam', branch: 'GSV Hà Đông, Hà Nội',
       tinh: 'Thành phố Hồ Chí Minh', address: '64 Nguyễn Văn Cừ, Q.5',
       hang: '[demo] Bạc', nguon_kh: '[demo] Giới thiệu',
       care_staff: 'Đỗ Thị Huệ', created_at: '18/11/2026',
@@ -203,15 +203,15 @@ window.GSV = {
 
   /* S-32 — dòng thuốc đang kê (thuốc bôi / mỹ phẩm điều trị) [demo] */
   drugLines: [
-    { drug: 'Kem chống nắng SPF50+', unit: 'Tuýp', qty: 1, dosage: '1 lần/ngày', usage: 'Sáng, thoa lại sau 3 giờ' },
-    { drug: 'Tretinoin 0.025%', unit: 'Tuýp', qty: 1, dosage: '1 lần/ngày', usage: 'Tối, lượng hạt đậu' },
-    { drug: 'Hydroquinone 4%', unit: 'Tuýp', qty: 1, dosage: '1 lần/ngày', usage: 'Tối, chỉ vùng nám' }
+    { drug: 'Kem chống nắng SPF50+', unit: 'Tuýp', qty: 1, price: 320000, dosage: '1 lần/ngày', usage: 'Sáng, thoa lại sau 3 giờ' },
+    { drug: 'Tretinoin 0.025%', unit: 'Tuýp', qty: 1, price: 180000, dosage: '1 lần/ngày', usage: 'Tối, lượng hạt đậu' },
+    { drug: 'Hydroquinone 4%', unit: 'Tuýp', qty: 1, price: 150000, dosage: '1 lần/ngày', usage: 'Tối, chỉ vùng nám' }
   ],
   drugs: [
-    { drug: 'Azelaic acid 20%', unit: 'Tuýp', dosage: '2 lần/ngày', usage: 'Sáng và tối, vùng mụn' },
-    { drug: 'Clindamycin 1%', unit: 'Lọ', dosage: '2 lần/ngày', usage: 'Sáng và tối, chấm điểm' },
-    { drug: 'Minoxidil 5%', unit: 'Lọ', dosage: '2 lần/ngày', usage: 'Sáng và tối, da đầu khô' },
-    { drug: 'Vitamin C 15%', unit: 'Lọ', dosage: '1 lần/ngày', usage: 'Sáng, trước chống nắng' }
+    { drug: 'Azelaic acid 20%', unit: 'Tuýp', price: 210000, dosage: '2 lần/ngày', usage: 'Sáng và tối, vùng mụn' },
+    { drug: 'Clindamycin 1%', unit: 'Lọ', price: 120000, dosage: '2 lần/ngày', usage: 'Sáng và tối, chấm điểm' },
+    { drug: 'Minoxidil 5%', unit: 'Lọ', price: 260000, dosage: '2 lần/ngày', usage: 'Sáng và tối, da đầu khô' },
+    { drug: 'Vitamin C 15%', unit: 'Lọ', price: 240000, dosage: '1 lần/ngày', usage: 'Sáng, trước chống nắng' }
   ],
 
   /* S-21b — lịch sử lịch hẹn của 1 khách (không có trạng thái — xem ghi chú đầu file) */

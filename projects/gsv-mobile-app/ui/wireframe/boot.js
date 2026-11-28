@@ -169,7 +169,10 @@
     var links = scope.querySelectorAll('a[href^="#S-"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
-      var t = target(a.getAttribute('href').slice(1));
+      var rawHref = a.getAttribute('href');
+      /* Tab nội dung S-21a…h: giữ hash để app.js đổi tab tại chỗ */
+      if (/^#S-21[a-h]$/.test(rawHref)) continue;
+      var t = target(rawHref.slice(1));
       if (!t) continue;                       /* mã lạ → app.js tự về màn gốc */
       var s = stateFor(a, t);
       /* giữ nguyên class / target / data-action — chỉ đổi href */
@@ -199,6 +202,9 @@
     if (jumping) return;
     var code = (location.hash || '').replace('#', '');
     if (!code || code === P.screen) return;      /* bỏ qua hash do chính boot đặt */
+    /* Tab nội dung hồ sơ khách (S-21a…h) là tab trong màn, không phải màn mới:
+       để app.js đổi tab tại chỗ, không nhảy trang (giữ vị trí cuộn + state). */
+    if (/^S-21[a-h]$/.test(code)) return;
     var t = target(code);
     if (!t) return;
     var q = readQ(location.search);
@@ -234,4 +240,13 @@
     if (/\.html(\?|$)/.test(href)) location.replace(href);
     else if (href) location.hash = href;
   }, true);
-})();
+
+  /* 7. Khôi phục vị trí cuộn tab sau khi trang tải xong */
+  window.addEventListener('load', function () {
+    var scr = document.querySelector('.screen:not([hidden])');
+    if (!scr) return;
+    var nav = scr.querySelector('.subnav');
+    var v = 0;
+    try { v = parseInt(sessionStorage.getItem('gsv-tabscroll-' + scr.id) || '0', 10) || 0; } catch (e) { }
+    if (nav && v) nav.scrollLeft = v;
+  });})();

@@ -267,9 +267,9 @@ def build_picker(snippet=""):
         raise SystemExit("index.html còn tham chiếu app.html:\n" + "\n".join(left))
     # Snippet Maze phải có cả ở màn chọn vai trò: participant mở site từ URL gốc,
     # thiếu snippet ở đây là mất heatmap/click path của bước đầu tiên.
-    if snippet and "maze-universal-loader" not in html:
+    if snippet and snippet.strip()[:60] not in html:
         if "</head>" not in html:
-            raise SystemExit("index.html thiếu </head> — không chèn được snippet Maze")
+            raise SystemExit("index.html thiếu </head> — không chèn được snippet analytics")
         html = html.replace("</head>", snippet + "</head>", 1)
     return html
 
@@ -278,7 +278,7 @@ def build_picker(snippet=""):
 def main():
     ap = argparse.ArgumentParser(description="Build wireframe bản nhiều trang")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="thư mục ra (mặc định dist/pages)")
-    ap.add_argument("--snippet", default=None, help="file snippet Maze chèn vào <head>")
+    ap.add_argument("--snippet", default=None, help="file snippet analytics chèn vào <head> (mặc định clarity-snippet.html)")
     args = ap.parse_args()
 
     out = Path(args.out).expanduser().resolve()
@@ -302,6 +302,11 @@ def main():
         raise SystemExit("Số màn không khớp bảng chốt:\n  " + "\n  ".join(bad))
 
     snippet = ""
+    # Mặc định dùng clarity-snippet.html (Clarity project zkj24bjb92) nếu có;
+    # --snippet vẫn override được cho công cụ khác.
+    default_snip = HERE / "clarity-snippet.html"
+    if not args.snippet and default_snip.exists():
+        args.snippet = str(default_snip)
     if args.snippet:
         snip = Path(args.snippet).expanduser()
         if not snip.exists():
