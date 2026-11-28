@@ -195,7 +195,7 @@
        trước đây deep link vào S-31/S-61… không có đường về, phải bấm dock.
        Màn gốc của tab (S-10/S-20/S-23…) không khai báo back → vẫn không có nút.
        Board mode: giữ back khai báo của màn. */
-    if (o.code === paintCode) back = navStack.length > 1 ? backTarget : back;
+    if (o.code === paintCode) back = isMenuRoot(o.code) ? null : (navStack.length > 1 ? backTarget : back);
     return '<div class="screen" id="' + o.code + '" data-code="' + o.code + '" data-dock="' + dockAttr + '"' + (o.hidden ? ' hidden' : '') + '>' +
       '<div class="statusbar"><span>9:41</span><span class="statusbar__right"><span class="statusbar__net">5G</span><span class="statusbar__batt"></span></span></div>' +
       appbar({ title: o.title, sub: o.sub, actions: o.actions, back: back }) +
@@ -1866,6 +1866,19 @@
     return { screen: 'S-10' };
   }
 
+  /* Màn gốc của tab = màn chính (main menu). Theo nguyên tắc UX: header của
+     màn chính KHÔNG đổi — không có nút back, kể cả khi vừa đổi tab hay còn
+     lịch sử phiên. */
+  function isMenuRoot(code) {
+    var l = locate(code);
+    var tab = l && l.tab;
+    if (!tab) return false;
+    if (tab.root === code) return true;
+    var subs = tab.subs || [];
+    for (var i = 0; i < subs.length; i++) { if (subs[i].root === code) return true; }
+    return false;
+  }
+
   function paint() {
     var root = document.getElementById('app');
     boardMode = isBoard();
@@ -2591,6 +2604,8 @@
       stack.push({ code: code, tab: tab, t: (locate(code).tab || {}).id || null });
     }
     if (stack.length) navStack = stack.slice(-30);
+    var last = navStack[navStack.length - 1];
+    if (last && isMenuRoot(last.code)) navStack = [last];
   }
 
   window.addEventListener('hashchange', paint);
