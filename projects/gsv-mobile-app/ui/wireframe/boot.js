@@ -19,6 +19,11 @@
   var P = window.__WF_PAGE;
   if (!P) return;                       /* mở bằng app.html → không làm gì */
 
+  /* Đánh dấu trang thuộc bản nhiều trang. Dùng ATTRIBUTE (không dùng class) vì
+     app.js đặt lại body.className mỗi lần paint. CSS dựa vào đây để chạy
+     full-bleed trên điện thoại — xem app.css mục "Bản nhiều trang". */
+  document.body.setAttribute('data-pages', '1');
+
   var ROLES = window.ROLES || {};
   var ORDER_IDS = window.ROLE_ORDER || [];
   var AUTH_IDS = window.AUTH_SCREENS || [];

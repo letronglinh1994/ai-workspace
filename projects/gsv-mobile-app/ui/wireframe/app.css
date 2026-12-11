@@ -656,3 +656,27 @@ button.row {
 .tabs--scroll { cursor: grab; }
 .tabs--scroll:active { cursor: grabbing; }
 .tabs--scroll .tab { user-select: none; }
+/* ---------- Bản nhiều trang (Maze / Cloudflare) trên màn hẹp ----------
+   Vấn đề thật gặp trên điện thoại: pagebar sticky (thanh meta của bản review)
+   nổi đè lên app bar → mất header + nút back; khung màn 375px cộng padding
+   32px rộng hơn viewport → cắt ngang, dock lệch.
+   Cách sửa: màn hẹp thì khung chiếm trọn viewport, ẩn pagebar (chỉ là công cụ
+   review, không thuộc sản phẩm). app.html (bản 1 file) KHÔNG có data-pages
+   nên giữ nguyên khung điện thoại để review trên desktop. */
+@media (max-width: 620px) {
+  body[data-pages] {
+    padding: 0;
+    overflow-x: hidden;
+    background: var(--color-base-100);
+  }
+  body[data-pages] #app { width: 100%; }
+  body[data-pages] .pagebar { display: none; }
+  body[data-pages] .screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
